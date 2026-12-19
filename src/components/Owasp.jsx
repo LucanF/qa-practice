@@ -1,6 +1,7 @@
 import top10 from '../../content/owasp/top10.json';
 import { QUESTIONS } from '../lib/content.js';
 import { useProgress } from '../lib/progress.js';
+import OwaspGames from './OwaspGames.jsx';
 
 const RESOURCES = [
   { name: 'OWASP Top 10:2025 (official)', url: top10.source, note: 'The list itself, with data, examples and prevention advice for every category.' },
@@ -38,6 +39,9 @@ export default function Owasp() {
         </p>
       </div>
 
+      <OwaspGames />
+
+      <h3 style={{ margin: '28px 0 8px' }}>The 10 risks</h3>
       <div className="cases">
         {top10.items.map((it) => (
           <details className="case owasp" key={it.id}>
