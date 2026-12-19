@@ -121,7 +121,7 @@ textarea { font-family: var(--mono); font-size: 14px; width: 100%; resize: verti
 .case .st.fail { background: var(--badbg); color: var(--bad); }
 .case .code { font-family: var(--mono); font-size: 13px; color: var(--mute); }
 .case-body { padding: 0 14px 14px; display: grid; gap: 12px; }
-.http { background: var(--zone); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; white-space: pre; margin: 0; }
+.http { background: var(--zone); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 12px; }
 .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: 14px; }
 .checks li::before { content: '✓ '; color: var(--ok); font-weight: 700; }
