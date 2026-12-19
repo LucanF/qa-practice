@@ -4,6 +4,27 @@ import { progress, useProgress } from '../lib/progress.js';
 import { shuffle, LETTERS } from '../lib/util.js';
 
 const prepare = (q) => ({ q, order: shuffle(q.options.map((_, i) => i)), pick: null });
+// The session in progress is saved per page, so leaving Exam or Study and coming back resumes it.
+const sessionKey = (key) => `qa-practice-session-v1-${key}`;
+function loadSession(key) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(sessionKey(key)));
+    if (!saved) return null;
+    const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
+    const items = saved.items.filter((it) => byId.has(it.id)).map(({ id, order, pick }) => ({ q: byId.get(id), order, pick }));
+    return items.length ? { ...saved, items, i: Math.min(saved.i, items.length - 1) } : null;
+  } catch {
+    return null;
+  }
+}
+function saveSession(key, s) {
+  try {
+    if (!s || s.done) localStorage.removeItem(sessionKey(key));
+    else localStorage.setItem(sessionKey(key), JSON.stringify({ ...s, items: s.items.map(({ q, order, pick }) => ({ id: q.id, order, pick })) }));
+  } catch {
+    /* storage full or disabled: the session just won't survive leaving the page */
+  }
+}
 const isCorrect = (it) => it.pick !== null && it.order[it.pick] === it.q.answer;
 
 function Setup({ mode, onStart }) {
@@ -159,7 +180,9 @@ export default function Quiz({ mode, mistakesOnly = false }) {
     // Only computed once when the page opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const [s, setS] = useState(initial);
+  const key = mistakesOnly ? 'mistakes' : mode;
+  const [s, setS] = useState(() => loadSession(key) || initial);
+  useEffect(() => saveSession(key, s), [key, s]);
   const exam = mode === 'exam';
 
   const finish = () => {
