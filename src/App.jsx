@@ -4,6 +4,7 @@ import Quiz from './components/Quiz.jsx';
 import Cards from './components/Cards.jsx';
 import ApiLab from './components/ApiLab.jsx';
 import TerminalLab from './components/TerminalLab.jsx';
+import Owasp from './components/Owasp.jsx';
 import Stats from './components/Stats.jsx';
 import Account from './components/Account.jsx';
 
@@ -13,6 +14,7 @@ const ROUTES = [
   { path: 'study', label: 'Study' },
   { path: 'interview', label: 'Interview Qs' },
   { path: 'api-lab', label: 'API Lab' },
+  { path: 'owasp', label: 'OWASP Top 10' },
   { path: 'terminal', label: 'Terminal Lab' },
   { path: 'stats', label: 'Stats' },
 ];
@@ -39,6 +41,7 @@ export default function App() {
   else if (route === 'mistakes') page = <Quiz key="mistakes" mode="study" mistakesOnly />;
   else if (route === 'interview') page = <Cards />;
   else if (route === 'api-lab') page = <ApiLab />;
+  else if (route === 'owasp') page = <Owasp />;
   else if (route === 'terminal') page = <TerminalLab />;
   else if (route === 'stats') page = <Stats />;
   else page = <Home />;

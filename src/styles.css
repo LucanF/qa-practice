@@ -212,3 +212,10 @@ nav.main a[aria-current='page'] { background: #fff; color: #2433b8; box-shadow: 
   .row .t i { transform-origin: left; animation: grow .8s var(--ease) both; }
   .btn, .card, .opt, .stat, nav.main a, .account button, .tabs button, .prog i { transition: transform .2s var(--ease), box-shadow .2s var(--ease), background-color .2s, border-color .2s, color .2s, filter .2s, width .4s var(--ease); }
 }
+.case.owasp > summary { display: flex; gap: 12px; align-items: center; padding: 12px 14px; cursor: pointer; list-style: none; }
+.case.owasp > summary::-webkit-details-marker { display: none; }
+.case.owasp > summary::after { content: '+'; margin-left: auto; font-weight: 700; color: var(--co2); }
+.case.owasp[open] > summary::after { content: '–'; }
+.case.owasp .st { background: color-mix(in srgb, var(--co2) 12%, transparent); color: var(--co2); flex: none; }
+.res { padding-left: 20px; display: grid; gap: 6px; }
+.res .note { margin: 0; }
