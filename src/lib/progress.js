@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react';
 
 const KEY = 'qa-practice-progress-v1';
-const empty = () => ({ seen: {}, wrong: {}, cards: {}, predict: {}, updatedAt: 0 });
+const empty = () => ({ seen: {}, wrong: {}, cards: {}, predict: {}, labs: {}, updatedAt: 0 });
 
 function load() {
   try {
@@ -51,6 +51,10 @@ export const progress = {
   recordPrediction(id, correct) {
     commit({ ...state, predict: { ...state.predict, [id]: correct ? 1 : 0 }, updatedAt: Date.now() });
   },
+  completeLab(id) {
+    if (state.labs[id]) return;
+    commit({ ...state, labs: { ...state.labs, [id]: 1 }, updatedAt: Date.now() });
+  },
   replace(next) {
     commit({ ...empty(), ...next }, { silent: true });
   },
@@ -68,6 +72,7 @@ export function mergeProgress(a, b) {
     wrong: { ...older.wrong, ...newer.wrong },
     cards: { ...older.cards, ...newer.cards },
     predict: { ...older.predict, ...newer.predict },
+    labs: { ...older.labs, ...newer.labs },
     updatedAt: Math.max(a.updatedAt || 0, b.updatedAt || 0),
   };
 }
