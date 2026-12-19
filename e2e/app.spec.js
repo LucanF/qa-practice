@@ -112,3 +112,18 @@ test('Labs dropdown in the header opens both labs', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Terminal Lab' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'API Lab' })).toHaveCount(0);
 });
+
+test('OWASP games: IDOR and SQL injection can be won', async ({ page }) => {
+  await page.goto('/#/owasp');
+  await page.getByLabel('Address bar').fill('/account/orders/1043');
+  await page.getByRole('button', { name: 'Go' }).click();
+  await expect(page.getByTestId('idor-page')).toContainText('Bob');
+  await expect(page.getByText('1/4 badges')).toBeVisible();
+  await page.getByRole('tab', { name: /Log in without a password/ }).click();
+  await page.getByLabel('Email').fill("' OR '1'='1");
+  await page.getByLabel('Password').fill('x');
+  await expect(page.getByTestId('sqli-query')).toContainText("email = '' OR '1'='1'");
+  await page.getByRole('button', { name: 'Log in' }).click();
+  await expect(page.getByText(/Welcome back/)).toBeVisible();
+  await expect(page.getByText('2/4 badges')).toBeVisible();
+});
