@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { TrackSwitcher, useTrack, useLevel, inScope, groupBy } from '../lib/track.jsx';
 import { QUESTIONS, CATEGORIES } from '../lib/content.js';
 import { progress, useProgress } from '../lib/progress.js';
 import { shuffle, LETTERS } from '../lib/util.js';
+import { react, LINES } from '../lib/mascot.js';
 
 const prepare = (q) => ({ q, order: shuffle(q.options.map((_, i) => i)), pick: null });
 // The session in progress is saved per page, so leaving Exam or Study and coming back resumes it.
@@ -142,9 +143,13 @@ function Results({ session, onRestart, onRetry }) {
     if (isCorrect(it)) b.o++;
   }
   const missed = items.filter((it) => !isCorrect(it));
+  const scoreRef = useRef(null);
+  useEffect(() => {
+    react(pct >= 65 ? 'cheer' : 'sad', scoreRef.current, pct >= 65 ? undefined : LINES.low[Math.floor(Math.random() * LINES.low.length)]);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <>
-      <div className="score">
+      <div className="score" ref={scoreRef}>
         <div className="big">{pct}%</div>
         <div>
           <h2 style={{ fontSize: 24, margin: 0 }}>{ok} of {items.length} correct</h2>
@@ -225,12 +230,17 @@ export default function Quiz({ mode, mistakesOnly = false }) {
     setS({ ...s, done: true });
   };
 
-  const choose = (k) => {
+  const choose = (k, el) => {
     if (!s || s.done) return;
     const it = s.items[s.i];
     const deferred = exam && !s.instant;
     if (!deferred && it.pick !== null) return;
-    if (!deferred) progress.recordAnswer(it.q.id, it.order[k] === it.q.answer);
+    const target = el || document.querySelectorAll('.opt')[k];
+    if (!deferred) {
+      const right = it.order[k] === it.q.answer;
+      progress.recordAnswer(it.q.id, right);
+      react(right ? 'happy' : 'sad', target);
+    } else react('think', target, '');
     setS({ ...s, items: s.items.map((x, j) => (j === s.i ? { ...x, pick: k } : x)) });
   };
 
@@ -312,7 +322,7 @@ export default function Quiz({ mode, mistakesOnly = false }) {
             else if (k === it.pick) cls = 'bad';
           } else if (k === it.pick) cls = 'sel';
           return (
-            <button key={k} className={`opt ${cls}`} disabled={show} onClick={() => choose(k)} aria-pressed={k === it.pick}>
+            <button key={k} className={`opt ${cls}`} disabled={show} onClick={(e) => choose(k, e.currentTarget)} aria-pressed={k === it.pick}>
               <b>{LETTERS[k]}</b>
               <span>{q.options[oi]}</span>
             </button>
@@ -320,7 +330,7 @@ export default function Quiz({ mode, mistakesOnly = false }) {
         })}
       </div>
       {show && (
-        <div className="exp" role="status">
+        <div className={`exp ${isCorrect(it) ? 'is-ok' : 'is-bad'}`} role="status">
           <strong>{isCorrect(it) ? 'Correct.' : `Not quite. Answer: ${q.options[q.answer]}.`}</strong> {q.explanation}
         </div>
       )}

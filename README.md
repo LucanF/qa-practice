@@ -11,6 +11,7 @@ Free, open-source practice for software testers. Learn testing, prepare for inte
 | Section | What you do |
 | --- | --- |
 | **Exam** | Timed multiple-choice tests (10, 20, 40 or all questions), feedback after each answer or only at the end, score by topic and a review of your mistakes. |
+| **Silk** | A small pixel-art spider that hangs beside the page, follows your pointer with its eyes and reacts to right and wrong answers. Click it for a testing tip; hide it from the footer. |
 | **Filters** | Pick a track (Web & software QA or Game QA), a role level (Tester or QA lead), a topic (grouped by ISTQB Foundation, Specialist, Game QA and QA lead) and whether to include all questions, only new ones or only the ones you got wrong last time. |
 | **Study** | One question at a time with an explanation, filtered by topic. Keyboard friendly (1–4 / A–D, Enter). |
 | **Interview Qs** | Open interview questions with the key points a strong answer covers. Rate yourself; weak cards come back first. |

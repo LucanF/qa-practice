@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CARDS, CARD_CATEGORIES } from '../lib/content.js';
 import { progress, useProgress } from '../lib/progress.js';
 import { shuffle } from '../lib/util.js';
+import { react } from '../lib/mascot.js';
 import { TrackSwitcher, useTrack, useLevel, inScope, groupBy } from '../lib/track.jsx';
 
 const WEIGHT = { again: 0, ok: 1, good: 2 };
@@ -68,6 +69,8 @@ export default function Cards() {
   const card = deck.list[deck.i];
   const rate = (r) => {
     progress.rateCard(card.id, r);
+    if (r === 'good') react('happy', null, 'You know this one!');
+    else if (r === 'again') react('sad', null, 'It will come back soon.');
     setDeck({ ...deck, i: deck.i + 1, open: false });
   };
 

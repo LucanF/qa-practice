@@ -7,6 +7,7 @@ import TerminalLab from './components/TerminalLab.jsx';
 import Owasp from './components/Owasp.jsx';
 import Profile from './components/Profile.jsx';
 import { useAccount } from './lib/sync.js';
+import Mascot, { useMascotHidden } from './components/Mascot.jsx';
 
 const ROUTES = [
   { path: 'home', label: 'Home' },
@@ -64,6 +65,7 @@ export default function App() {
   const [route, setRoute] = useState(currentRoute);
   // One account hook for the whole app: it restores sign-in and keeps progress syncing on every page.
   const account = useAccount();
+  const [mascotHidden, toggleMascot] = useMascotHidden();
   useEffect(() => {
     const onHash = () => {
       setRoute(currentRoute());
@@ -89,9 +91,14 @@ export default function App() {
       <a className="skip" href="#content">Skip to content</a>
       <header className="top">
         <div className="wrap">
-          <div>
-            <h1><a href="#/home">QA Practice</a></h1>
-            <p>Free, open-source practice for software testers</p>
+          <div className="brand">
+            <h1>
+              <a href="#/home">
+                <span className="visually-hidden">QA Practice</span>
+                <span className="mark" aria-hidden="true">qa<em>practice</em></span>
+              </a>
+            </h1>
+            <span className="tagline">Bug hunting drills for testers</span>
           </div>
           <nav className="main" aria-label="Main">
             {ROUTES.filter((r) => !r.group || r === ROUTES.find((x) => x.group === r.group)).map((r) =>
@@ -110,12 +117,14 @@ export default function App() {
       <main id="content">
         <div className="wrap"><div className="page" key={route}>{page}</div></div>
       </main>
+      <Mascot route={route} />
       <footer>
         <div className="wrap">
           <span>Original content, aligned with public ISTQB syllabi. Not affiliated with ISTQB®.</span>
           <span>
             <a href="https://github.com/LucanF/qa-practice">Source on GitHub</a> · MIT licence ·{' '}
-            <a href="https://github.com/LucanF/qa-practice/blob/main/CONTRIBUTING.md">Add a question</a>
+            <a href="https://github.com/LucanF/qa-practice/blob/main/CONTRIBUTING.md">Add a question</a> ·{' '}
+            <button type="button" className="linklike" onClick={toggleMascot}>{mascotHidden ? 'Show the spider' : 'Hide the spider'}</button>
           </span>
         </div>
       </footer>

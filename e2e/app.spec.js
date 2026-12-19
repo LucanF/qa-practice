@@ -200,3 +200,16 @@ test('answering the last exam question first does not finish the exam', async ({
   await expect(page.getByText(/Question 1 of 10/)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Finish exam (9 unanswered)' })).toBeVisible();
 });
+
+test('the spider reacts to answers and can be hidden', async ({ page }) => {
+  await page.goto('/#/study');
+  await page.getByRole('button', { name: 'Start' }).click();
+  await page.locator('.opt').first().click();
+  await expect(page.locator('.silk')).toHaveClass(/m-(happy|sad)/);
+  await page.getByRole('button', { name: 'Hide the spider' }).click();
+  await expect(page.locator('.silk')).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('.silk')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Show the spider' }).click();
+  await expect(page.locator('.silk')).toHaveCount(1);
+});

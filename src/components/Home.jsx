@@ -22,7 +22,7 @@ export default function Home() {
         <div className="stat"><b>{known}/{CARDS.length}</b><span>interview answers you know</span></div>
         <div className="stat"><b>{predicted}/{API_CASES.length}</b><span>API responses predicted</span></div>
       </div>
-      <div className="grid">
+      <div className="grid home-grid">
         <div className="card">
           <h3>Timed exam</h3>
           <p>A timed multiple-choice test. Pick the topics, the number of questions and whether you see the answers right away or at the end.</p>

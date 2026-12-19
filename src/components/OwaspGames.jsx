@@ -2,12 +2,16 @@ import { useEffect, useState } from 'react';
 import { progress, useProgress } from '../lib/progress.js';
 import { shuffle } from '../lib/util.js';
 import { OWASP_GAMES } from '../lib/activities.js';
+import { react } from '../lib/mascot.js';
 
 // Small, safe, simulated challenges. Nothing here talks to a real server.
 
 function Win({ id, children }) {
-  useEffect(() => progress.completeLab(id), [id]);
-  return <div className="win" role="status">🎉 {children}</div>;
+  useEffect(() => {
+    progress.completeLab(id);
+    react('cheer', null, 'Vulnerability found!');
+  }, [id]);
+  return <div className="win" role="status">{children}</div>;
 }
 
 // ---- A01: change the id in the URL ----
