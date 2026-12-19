@@ -127,3 +127,13 @@ test('OWASP games: IDOR and SQL injection can be won', async ({ page }) => {
   await expect(page.getByText(/Welcome back/)).toBeVisible();
   await expect(page.getByText('2/4 badges')).toBeVisible();
 });
+
+test('Stats lists every lab and counts a won OWASP game', async ({ page }) => {
+  await page.goto('/#/owasp');
+  await page.getByLabel('Address bar').fill('/account/orders/1043');
+  await page.getByRole('button', { name: 'Go' }).click();
+  await page.goto('/#/stats');
+  await expect(page.getByRole('heading', { name: 'Terminal Lab' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'OWASP games' })).toBeVisible();
+  await expect(page.locator('.row', { hasText: 'Badges' })).toContainText('1/4');
+});

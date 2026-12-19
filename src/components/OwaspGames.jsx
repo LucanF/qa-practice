@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { progress, useProgress } from '../lib/progress.js';
 import { shuffle } from '../lib/util.js';
+import { OWASP_GAMES } from '../lib/activities.js';
 
 // Small, safe, simulated challenges. Nothing here talks to a real server.
 
@@ -187,12 +188,13 @@ function SorterGame() {
   );
 }
 
-export const GAMES = [
-  { id: 'owasp-game-idor', title: 'Peek at the order', tag: 'A01', Comp: IdorGame },
-  { id: 'owasp-game-sqli', title: 'Log in without a password', tag: 'A05', Comp: SqliGame },
-  { id: 'owasp-game-xss', title: 'Hijack the reviews', tag: 'A05', Comp: XssGame },
-  { id: 'owasp-game-sorter', title: 'Triage the bug reports', tag: 'All', Comp: SorterGame },
-];
+const COMPONENTS = {
+  'owasp-game-idor': IdorGame,
+  'owasp-game-sqli': SqliGame,
+  'owasp-game-xss': XssGame,
+  'owasp-game-sorter': SorterGame,
+};
+const GAMES = OWASP_GAMES.map((g) => ({ ...g, Comp: COMPONENTS[g.id] }));
 
 export default function OwaspGames() {
   const p = useProgress();
