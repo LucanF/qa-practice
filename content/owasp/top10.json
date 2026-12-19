@@ -1,0 +1,116 @@
+{
+  "edition": "2025",
+  "source": "https://top10.owasp.org/2025/0x00_2025-Introduction/",
+  "items": [
+    {
+      "id": "A01",
+      "title": "Broken Access Control",
+      "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/",
+      "what": "Users can see or change things they should not: another customer's order, an admin page, someone else's account. It has been the #1 risk since 2021, and in 2025 it also covers SSRF (the server being tricked into calling internal URLs).",
+      "test": [
+        "Log in as user A, copy a URL or API call with an id (/orders/1042) and replay it as user B. You should get 403 or 404, never the data.",
+        "Open admin or other-role pages and API endpoints directly while logged in as a normal user, or logged out.",
+        "Change hidden fields, role flags or prices in requests with browser dev tools or a proxy."
+      ]
+    },
+    {
+      "id": "A02",
+      "title": "Security Misconfiguration",
+      "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/",
+      "what": "The code may be fine but the setup is not: default passwords, debug pages left on, directory listing, verbose error pages, missing security headers, open cloud storage.",
+      "test": [
+        "Check responses for security headers (Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options).",
+        "Trigger errors and check they don't show stack traces, framework versions or SQL.",
+        "Try common paths like /admin, /.env, /actuator, /swagger and default credentials on test environments."
+      ]
+    },
+    {
+      "id": "A03",
+      "title": "Software Supply Chain Failures",
+      "url": "https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/",
+      "what": "New in 2025 (it grew out of \"Vulnerable and Outdated Components\"). Your app is built from hundreds of libraries, build tools and CI pipelines; one compromised or outdated piece puts the whole product at risk.",
+      "test": [
+        "Run or read dependency scans (npm audit, Dependabot, OWASP Dependency-Check) and raise bugs for known-vulnerable versions.",
+        "Ask whether the team keeps a software bill of materials (SBOM) and pins dependency versions.",
+        "Check that builds come from the CI pipeline, not from someone's laptop."
+      ]
+    },
+    {
+      "id": "A04",
+      "title": "Cryptographic Failures",
+      "url": "https://top10.owasp.org/2025/A04_2025-Cryptographic_Failures/",
+      "what": "Sensitive data (passwords, card numbers, health data, tokens) is sent or stored without proper protection: plain HTTP, weak hashing, keys in the code, data in URLs or logs.",
+      "test": [
+        "Check every page and API uses HTTPS and that HTTP redirects to HTTPS.",
+        "Look for tokens, passwords or personal data in URLs, local storage, logs and error messages.",
+        "Use a password reset or export feature and check the data you receive isn't more than you need."
+      ]
+    },
+    {
+      "id": "A05",
+      "title": "Injection",
+      "url": "https://top10.owasp.org/2025/A05_2025-Injection/",
+      "what": "User input is treated as code: SQL injection, cross-site scripting (XSS), command injection, template injection. Still very common, now ranked #5.",
+      "test": [
+        "Enter a single quote ' or \" in every field and search box and watch for database errors or broken pages.",
+        "Enter <script>alert(1)</script> or <img src=x onerror=alert(1)> and check it is shown as text, not run.",
+        "Test API parameters too, not just forms: JSON bodies, headers and query strings."
+      ]
+    },
+    {
+      "id": "A06",
+      "title": "Insecure Design",
+      "url": "https://top10.owasp.org/2025/A06_2025-Insecure_Design/",
+      "what": "Flaws in how a feature was designed, which no amount of clean code fixes: unlimited coupon reuse, a password reset that only asks for an email, no limit on attempts.",
+      "test": [
+        "Join threat modelling or refinement: ask \"how could someone abuse this?\" for each story.",
+        "Write abuse cases next to use cases: apply a coupon twice, buy -1 items, skip a checkout step.",
+        "Check business limits exist: rate limits, maximum amounts, one-time links that really expire."
+      ]
+    },
+    {
+      "id": "A07",
+      "title": "Authentication Failures",
+      "url": "https://top10.owasp.org/2025/A07_2025-Authentication_Failures/",
+      "what": "Weaknesses in login and sessions: no protection against password guessing, weak password rules, sessions that never expire, session ids that don't change after login.",
+      "test": [
+        "Try many wrong passwords and check for lockout, delay or CAPTCHA.",
+        "Log out, press Back or replay an old token: the session must be invalid.",
+        "Check error messages don't reveal whether an email is registered (\"wrong password\" vs \"no such user\")."
+      ]
+    },
+    {
+      "id": "A08",
+      "title": "Software or Data Integrity Failures",
+      "url": "https://top10.owasp.org/2025/A08_2025-Software_or_Data_Integrity_Failures/",
+      "what": "The app trusts code or data without checking it hasn't been tampered with: unsigned updates, scripts loaded from CDNs without integrity checks, insecure deserialization of user data.",
+      "test": [
+        "Check third-party scripts use Subresource Integrity (the integrity= attribute) where possible.",
+        "Tamper with cookies or serialized data (for example a base64 JSON cart) and see whether the server trusts the changes.",
+        "Ask how auto-updates and plugins are verified."
+      ]
+    },
+    {
+      "id": "A09",
+      "title": "Security Logging & Alerting Failures",
+      "url": "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/",
+      "what": "Attacks go unnoticed because nothing is logged, logs are never looked at, or no alert fires. The 2025 name adds \"alerting\": a log nobody reads doesn't help.",
+      "test": [
+        "After failed logins, access-denied errors or suspicious input, check the events appear in the logs with time, user and IP.",
+        "Check logs do not contain passwords, full card numbers or tokens.",
+        "Ask who gets alerted, and test that the alert actually fires."
+      ]
+    },
+    {
+      "id": "A10",
+      "title": "Mishandling of Exceptional Conditions",
+      "url": "https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/",
+      "what": "New in 2025. Errors and edge cases are handled badly: the app fails open (lets you in when a check crashes), leaks details in errors, or ends up in a broken state after a timeout.",
+      "test": [
+        "Send unexpected input: huge values, empty bodies, wrong types, unicode, very long strings.",
+        "Simulate failures (slow or down services, timeouts) and check the app fails safely, denying access rather than allowing it.",
+        "Interrupt flows halfway (close the tab during payment) and check the data stays consistent."
+      ]
+    }
+  ]
+}

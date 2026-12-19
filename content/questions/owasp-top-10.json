@@ -1,0 +1,248 @@
+{
+  "category": "OWASP Top 10 (2025)",
+  "order": 11.5,
+  "description": "The 2025 OWASP Top 10 web risks: what each one means and how testers find them.",
+  "syllabus": "OWASP Top 10:2025",
+  "questions": [
+    {
+      "id": "owasp-001",
+      "question": "Which risk is #1 in the OWASP Top 10:2025?",
+      "options": [
+        "Injection",
+        "Broken Access Control",
+        "Security Misconfiguration",
+        "Cryptographic Failures"
+      ],
+      "answer": 1,
+      "explanation": "A01:2025 is Broken Access Control, #1 since 2021. Security Misconfiguration rose to #2 and Injection dropped to #5."
+    },
+    {
+      "id": "owasp-002",
+      "question": "Logged in as Alice, you change /api/orders/1042 to /api/orders/1043 and see Bob's order. Which OWASP category is this?",
+      "options": [
+        "A05 Injection",
+        "A07 Authentication Failures",
+        "A01 Broken Access Control",
+        "A10 Mishandling of Exceptional Conditions"
+      ],
+      "answer": 2,
+      "explanation": "Alice is authenticated correctly; the server just doesn't check she owns order 1043. This is an IDOR, a classic Broken Access Control bug."
+    },
+    {
+      "id": "owasp-003",
+      "question": "In the 2025 list, Server-Side Request Forgery (SSRF) is part of which category?",
+      "options": [
+        "A01 Broken Access Control",
+        "A02 Security Misconfiguration",
+        "It is still its own category, A10",
+        "A05 Injection"
+      ],
+      "answer": 0,
+      "explanation": "SSRF was A10 in 2021. In 2025 it was merged into A01 Broken Access Control, which freed A10 for Mishandling of Exceptional Conditions."
+    },
+    {
+      "id": "owasp-004",
+      "question": "A production error page shows a full stack trace with the framework version. Which category does this fall under first?",
+      "options": [
+        "A04 Cryptographic Failures",
+        "A02 Security Misconfiguration",
+        "A06 Insecure Design",
+        "A09 Security Logging & Alerting Failures"
+      ],
+      "answer": 1,
+      "explanation": "Verbose errors and debug output left on are misconfiguration. It is also linked to A10, but the root cause is a production setting that should be off."
+    },
+    {
+      "id": "owasp-005",
+      "question": "Which response header helps reduce the impact of XSS by limiting where scripts can load from?",
+      "options": [
+        "Content-Security-Policy",
+        "Access-Control-Allow-Origin: *",
+        "X-Powered-By",
+        "Cache-Control: public"
+      ],
+      "answer": 0,
+      "explanation": "A Content-Security-Policy tells the browser which script sources are allowed. A missing CSP is a common A02 finding."
+    },
+    {
+      "id": "owasp-006",
+      "question": "Which category is new in 2025 and grew out of \"Vulnerable and Outdated Components\"?",
+      "options": [
+        "A08 Software or Data Integrity Failures",
+        "A03 Software Supply Chain Failures",
+        "A06 Insecure Design",
+        "A09 Security Logging & Alerting Failures"
+      ],
+      "answer": 1,
+      "explanation": "A03 Software Supply Chain Failures widens the old category to cover the whole chain: dependencies, build systems, CI/CD and distribution."
+    },
+    {
+      "id": "owasp-007",
+      "question": "What is an SBOM, and why does it matter for supply chain security?",
+      "options": [
+        "A load-testing report",
+        "A list of all components and versions in the software, so you can quickly find affected products when a library vulnerability is announced",
+        "A browser security setting",
+        "A type of penetration test"
+      ],
+      "answer": 1,
+      "explanation": "A Software Bill of Materials lists every dependency. When a library like Log4j has a critical bug, an SBOM tells you within minutes whether you're affected."
+    },
+    {
+      "id": "owasp-008",
+      "question": "A login form sends the password in the URL: /login?user=ana&password=Secret1. What is the main risk?",
+      "options": [
+        "None, if the site uses HTTPS",
+        "The password ends up in browser history, server logs and proxies",
+        "The page loads more slowly",
+        "Only SEO is affected"
+      ],
+      "answer": 1,
+      "explanation": "Even over HTTPS, URLs are stored in history and logs. Sensitive data belongs in the request body. This is an A04 Cryptographic Failures (sensitive data exposure) issue."
+    },
+    {
+      "id": "owasp-009",
+      "question": "Which is the best way to store user passwords?",
+      "options": [
+        "Encrypted with AES so admins can recover them",
+        "Hashed with a slow, salted algorithm such as bcrypt or Argon2",
+        "Hashed with MD5",
+        "Base64 encoded"
+      ],
+      "answer": 1,
+      "explanation": "Passwords should be hashed with a slow, salted algorithm so they can't be reversed or cracked quickly. Base64 is encoding, not protection, and MD5 is far too fast."
+    },
+    {
+      "id": "owasp-010",
+      "question": "You type O'Brien in a search box and get a SQL syntax error. What should you report?",
+      "options": [
+        "Nothing, apostrophes are rare",
+        "A possible SQL injection: the input reaches the query without parameterisation",
+        "A usability issue only",
+        "A performance issue"
+      ],
+      "answer": 1,
+      "explanation": "A database error from a single quote strongly suggests the input is pasted into SQL. That's A05 Injection; the fix is parameterised queries."
+    },
+    {
+      "id": "owasp-011",
+      "question": "You submit <img src=x onerror=alert(1)> as a profile name and an alert pops up for every visitor of your profile. What is this?",
+      "options": [
+        "Stored cross-site scripting (XSS)",
+        "CSRF",
+        "Reflected SQL injection",
+        "A broken image, not a security bug"
+      ],
+      "answer": 0,
+      "explanation": "The script is saved and runs for other users: stored XSS, part of A05 Injection in the OWASP Top 10."
+    },
+    {
+      "id": "owasp-012",
+      "question": "A shop lets customers apply the same discount code an unlimited number of times. The code has no bugs; nobody thought about the limit. Which category fits best?",
+      "options": [
+        "A06 Insecure Design",
+        "A05 Injection",
+        "A02 Security Misconfiguration",
+        "A04 Cryptographic Failures"
+      ],
+      "answer": 0,
+      "explanation": "The flaw is in the design, not in the implementation. Insecure Design is found by threat modelling and abuse cases, which testers can bring to refinement."
+    },
+    {
+      "id": "owasp-013",
+      "question": "What is an \"abuse case\"?",
+      "options": [
+        "A test written by a hacker",
+        "A scenario describing how someone could misuse a feature, used to design negative and security tests",
+        "A production incident report",
+        "A load test"
+      ],
+      "answer": 1,
+      "explanation": "For each use case (\"apply a coupon\"), write abuse cases (\"apply it twice\", \"apply it to someone else's cart\"). They are a key tool against A06."
+    },
+    {
+      "id": "owasp-014",
+      "question": "After 50 wrong passwords in a row the account still accepts more attempts with no delay. Which category?",
+      "options": [
+        "A07 Authentication Failures",
+        "A01 Broken Access Control",
+        "A09 Security Logging & Alerting Failures",
+        "A03 Software Supply Chain Failures"
+      ],
+      "answer": 0,
+      "explanation": "No protection against brute force or credential stuffing is an Authentication Failure. Expect lockout, increasing delays, CAPTCHA or MFA."
+    },
+    {
+      "id": "owasp-015",
+      "question": "You log out, then press Back and refresh, and you are still logged in. What is the likely problem?",
+      "options": [
+        "Browser cache only, not a bug",
+        "The session is not invalidated on the server at logout",
+        "A CSS issue",
+        "A performance problem"
+      ],
+      "answer": 1,
+      "explanation": "Logout must end the session on the server, not just delete the cookie in the browser. Otherwise old tokens keep working (A07)."
+    },
+    {
+      "id": "owasp-016",
+      "question": "A page loads a script from a CDN. What protects users if the CDN file is changed by an attacker?",
+      "options": [
+        "Subresource Integrity (an integrity hash on the script tag)",
+        "Minifying the script",
+        "Loading it with async",
+        "Using HTTP/2"
+      ],
+      "answer": 0,
+      "explanation": "With SRI the browser checks the file's hash and refuses to run a modified script. This is an A08 Software or Data Integrity control."
+    },
+    {
+      "id": "owasp-017",
+      "question": "The cart is stored in a cookie as base64 JSON, and changing the price inside it changes what you pay. Which category?",
+      "options": [
+        "A08 Software or Data Integrity Failures",
+        "A02 Security Misconfiguration",
+        "A07 Authentication Failures",
+        "A09 Security Logging & Alerting Failures"
+      ],
+      "answer": 0,
+      "explanation": "The server trusts data the client can modify without verifying its integrity (no signature, no server-side price). That's A08."
+    },
+    {
+      "id": "owasp-018",
+      "question": "Why did the 2025 list rename A09 to \"Security Logging & Alerting Failures\"?",
+      "options": [
+        "To stress that logs only help if someone is alerted and acts on them",
+        "Because logging is no longer required",
+        "Because it was merged with monitoring tools",
+        "Because GDPR banned logging"
+      ],
+      "answer": 0,
+      "explanation": "A log nobody looks at doesn't stop an attack. Testers can check that security events are logged and that the alerts actually reach someone."
+    },
+    {
+      "id": "owasp-019",
+      "question": "A permission check throws an exception when the user service is down, and the code catches it and lets the request through. Which 2025 category is this?",
+      "options": [
+        "A10 Mishandling of Exceptional Conditions",
+        "A05 Injection",
+        "A04 Cryptographic Failures",
+        "A03 Software Supply Chain Failures"
+      ],
+      "answer": 0,
+      "explanation": "\"Failing open\" on errors is exactly what A10, new in 2025, is about. Systems should fail safely and deny access when a check can't be completed."
+    },
+    {
+      "id": "owasp-020",
+      "question": "As a tester, what's the most useful way to use the OWASP Top 10?",
+      "options": [
+        "As a complete security test plan",
+        "As awareness: a checklist of the most common risks to include in test ideas, with the OWASP Testing Guide (WSTG) for the detailed how-to",
+        "Only security specialists should read it",
+        "Only to pass compliance audits"
+      ],
+      "answer": 1,
+      "explanation": "The Top 10 is an awareness document, not a full standard. Use it to shape test ideas and conversations, and use WSTG and ASVS for detailed testing and requirements."
+    }
+  ]
+}

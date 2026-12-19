@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Home from './components/Home.jsx';
 import Quiz from './components/Quiz.jsx';
 import Cards from './components/Cards.jsx';
 import ApiLab from './components/ApiLab.jsx';
 import TerminalLab from './components/TerminalLab.jsx';
+import Owasp from './components/Owasp.jsx';
 import Stats from './components/Stats.jsx';
 import Account from './components/Account.jsx';
 
@@ -12,10 +13,46 @@ const ROUTES = [
   { path: 'exam', label: 'Exam' },
   { path: 'study', label: 'Study' },
   { path: 'interview', label: 'Interview Qs' },
-  { path: 'api-lab', label: 'API Lab' },
-  { path: 'terminal', label: 'Terminal Lab' },
+  { path: 'owasp', label: 'OWASP Top 10' },
+  { path: 'api-lab', label: 'API Lab', group: 'Labs' },
+  { path: 'terminal', label: 'Terminal Lab', group: 'Labs' },
   { path: 'stats', label: 'Stats' },
 ];
+
+function LabsMenu({ items, route }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => setOpen(false), [route]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const close = (e) => {
+      if (e.type === 'keydown' ? e.key === 'Escape' : !ref.current?.contains(e.target)) setOpen(false);
+    };
+    document.addEventListener('mousedown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('mousedown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, [open]);
+  const active = items.some((r) => r.path === route);
+  return (
+    <div className="menu" ref={ref}>
+      <button type="button" aria-expanded={open} aria-haspopup="true" className={active ? 'on' : undefined} onClick={() => setOpen(!open)}>
+        Labs <span aria-hidden="true">▾</span>
+      </button>
+      {open && (
+        <div className="menu-list">
+          {items.map((r) => (
+            <a key={r.path} href={`#/${r.path}`} aria-current={route === r.path ? 'page' : undefined}>
+              {r.label}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 function currentRoute() {
   const r = window.location.hash.replace(/^#\/?/, '').split('?')[0];
@@ -39,6 +76,7 @@ export default function App() {
   else if (route === 'mistakes') page = <Quiz key="mistakes" mode="study" mistakesOnly />;
   else if (route === 'interview') page = <Cards />;
   else if (route === 'api-lab') page = <ApiLab />;
+  else if (route === 'owasp') page = <Owasp />;
   else if (route === 'terminal') page = <TerminalLab />;
   else if (route === 'stats') page = <Stats />;
   else page = <Home />;
@@ -53,11 +91,15 @@ export default function App() {
             <p>Free, open-source practice for software testers</p>
           </div>
           <nav className="main" aria-label="Main">
-            {ROUTES.map((r) => (
+            {ROUTES.filter((r) => !r.group || r === ROUTES.find((x) => x.group === r.group)).map((r) =>
+              r.group ? (
+                <LabsMenu key={r.group} items={ROUTES.filter((x) => x.group === r.group)} route={route} />
+              ) : (
               <a key={r.path} href={`#/${r.path}`} aria-current={route === r.path || (route === 'mistakes' && r.path === 'study') ? 'page' : undefined}>
                 {r.label}
               </a>
-            ))}
+              ),
+            )}
           </nav>
           <Account />
         </div>
