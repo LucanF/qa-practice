@@ -1,6 +1,6 @@
 import { QUESTIONS, CARDS, CATEGORIES, API_CASES, API_GROUPS } from '../lib/content.js';
 import { useProgress } from '../lib/progress.js';
-import { LAB_TASKS } from '../terminal/tasks.js';
+import { ACTIVITIES } from '../lib/activities.js';
 
 const pct = (n, d) => (d ? Math.round((n / d) * 100) : 0);
 
@@ -44,6 +44,9 @@ export default function Stats() {
   const apiTried = API_CASES.filter((c) => p.predict[c.id] !== undefined);
   const apiRight = apiTried.filter((c) => p.predict[c.id] === 1).length;
 
+  const labItems = ACTIVITIES.flatMap((a) => a.items);
+  const labsDone = labItems.filter((t) => p.labs?.[t.id]).length;
+
   return (
     <>
       <h2>Your stats</h2>
@@ -54,7 +57,7 @@ export default function Stats() {
         <div className="stat"><b>{attempts}</b><span>question attempts in total</span></div>
         <div className="stat"><b>{rated.length}/{CARDS.length}</b><span>interview cards rated</span></div>
         <div className="stat"><b>{pct(apiRight, apiTried.length)}%</b><span>API predictions correct</span></div>
-        <div className="stat"><b>{LAB_TASKS.filter((t) => p.labs?.[t.id]).length}/{LAB_TASKS.length}</b><span>terminal tasks done</span></div>
+        <div className="stat"><b>{labsDone}/{labItems.length}</b><span>lab tasks and game badges</span></div>
       </div>
 
       <h3>Weakest topics</h3>
@@ -102,14 +105,18 @@ export default function Stats() {
         note="Bars count responses you predicted correctly."
       />
 
-      <h3 style={{ margin: '28px 0 8px' }}>Terminal Lab</h3>
-      <Bars
-        rows={[...new Set(LAB_TASKS.map((t) => t.group))].map((g) => {
-          const list = LAB_TASKS.filter((t) => t.group === g);
-          return { name: g, total: list.length, done: list.filter((t) => p.labs?.[t.id]).length };
-        })}
-        note="Tasks finished in the Terminal Lab."
-      />
+      {ACTIVITIES.map((a) => (
+        <div key={a.name}>
+          <h3 style={{ margin: '28px 0 8px' }}><a href={a.href}>{a.name}</a></h3>
+          <Bars
+            rows={[...new Set(a.items.map((t) => t.group))].map((g) => {
+              const list = a.items.filter((t) => t.group === g);
+              return { name: g, total: list.length, done: list.filter((t) => p.labs?.[t.id]).length };
+            })}
+          />
+        </div>
+      ))}
+      <p className="note">Labs and games are counted once you finish each task or win each game.</p>
     </>
   );
 }
