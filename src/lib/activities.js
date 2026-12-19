@@ -11,6 +11,6 @@ export const OWASP_GAMES = [
 ];
 
 export const ACTIVITIES = [
-  { name: 'Terminal Lab', href: '#/terminal', items: LAB_TASKS },
-  { name: 'OWASP games', href: '#/owasp', items: OWASP_GAMES.map((g) => ({ ...g, group: 'Badges' })) },
+  { name: 'Terminal Lab', icon: '💻', href: '#/terminal', items: LAB_TASKS },
+  { name: 'OWASP games', icon: '🛡️', href: '#/owasp', items: OWASP_GAMES.map((g) => ({ ...g, group: 'Badges' })) },
 ];

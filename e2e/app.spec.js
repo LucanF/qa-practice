@@ -137,3 +137,18 @@ test('Stats lists every lab and counts a won OWASP game', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'OWASP games' })).toBeVisible();
   await expect(page.locator('.row', { hasText: 'Badges' })).toContainText('1/4');
 });
+
+test('Profile shows level, badges and stats; old #/stats links still work', async ({ page }) => {
+  await page.goto('/#/study');
+  await page.getByRole('button', { name: 'Start' }).click();
+  await page.locator('.opt').first().click();
+  await page.getByRole('link', { name: 'Profile' }).click();
+  await expect(page.getByRole('heading', { name: 'Guest tester' })).toBeVisible();
+  await expect(page.locator('.badge.got', { hasText: 'First steps' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your stats' })).toBeVisible();
+  await page.getByRole('button', { name: 'Reset progress…' }).click();
+  await page.getByRole('button', { name: 'Yes, reset everything' }).click();
+  await expect(page.locator('.badge.got')).toHaveCount(0);
+  await page.goto('/#/stats');
+  await expect(page.getByRole('heading', { name: 'Guest tester' })).toBeVisible();
+});
