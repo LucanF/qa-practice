@@ -165,3 +165,14 @@ test('track switcher filters topics and is remembered', async ({ page }) => {
   await page.getByRole('radio', { name: /Web & software/ }).click();
   await expect(page.getByLabel('Topic').locator('option', { hasText: 'Game QA' })).toHaveCount(0);
 });
+
+test('answering the last exam question first does not finish the exam', async ({ page }) => {
+  await page.goto('/#/exam');
+  await page.getByLabel('Questions').selectOption('10');
+  await page.getByRole('button', { name: 'Start' }).click();
+  await page.locator('.dots button').last().click();
+  await page.locator('.opt').first().click();
+  await page.getByRole('button', { name: 'Next unanswered' }).click();
+  await expect(page.getByText(/Question 1 of 10/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Finish exam (9 unanswered)' })).toBeVisible();
+});

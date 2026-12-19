@@ -215,6 +215,15 @@ export default function Quiz({ mode, mistakesOnly = false }) {
   };
 
   const next = () => setS({ ...s, i: Math.min(s.i + 1, s.items.length - 1) });
+  // In an exam, reaching the last question only finishes once every question has an answer;
+  // otherwise it jumps to the first unanswered one. Use "Finish exam" to hand in early.
+  const firstOpen = (state) => state.items.findIndex((x, j) => x.pick === null && j !== state.i);
+  const advance = () => {
+    if (s.i < s.items.length - 1) return next();
+    const open = exam ? firstOpen(s) : -1;
+    if (open >= 0) setS({ ...s, i: open });
+    else finish();
+  };
 
   useEffect(() => {
     if (!s || s.done) return undefined;
@@ -228,8 +237,7 @@ export default function Quiz({ mode, mistakesOnly = false }) {
         const shown = it.pick !== null;
         if (!exam && !shown) return;
         e.preventDefault();
-        if (s.i === s.items.length - 1) finish();
-        else next();
+        advance();
       }
     };
     window.addEventListener('keydown', onKey);
@@ -265,6 +273,7 @@ export default function Quiz({ mode, mistakesOnly = false }) {
   const show = it.pick !== null && s.instant;
   const answered = s.items.filter((x) => x.pick !== null).length;
   const last = s.i === n - 1;
+  const openLeft = exam ? s.items.filter((x, j) => x.pick === null && j !== s.i).length : 0;
 
   return (
     <>
@@ -297,9 +306,9 @@ export default function Quiz({ mode, mistakesOnly = false }) {
       )}
       <div className="nav2">
         {exam && <button className="btn ghost" disabled={!s.i} onClick={() => setS({ ...s, i: s.i - 1 })}>Previous</button>}
-        <button className="btn ghost" onClick={finish}>{exam ? 'Finish exam' : 'Stop'}</button>
-        <button className="btn push" disabled={!exam && !show} onClick={() => (last ? finish() : next())}>
-          {last ? (exam ? 'Finish' : 'See results') : 'Next'}
+        <button className="btn ghost" onClick={finish}>{exam ? (n - answered ? `Finish exam (${n - answered} unanswered)` : 'Finish exam') : 'Stop'}</button>
+        <button className="btn push" disabled={!exam && !show} onClick={advance}>
+          {last ? (exam ? (openLeft ? 'Next unanswered' : 'Finish') : 'See results') : 'Next'}
         </button>
       </div>
       {exam && (
