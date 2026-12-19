@@ -8,17 +8,18 @@ export const CATEGORIES = Object.values(questionFiles).sort(byOrder).map((f) => 
   name: f.category,
   description: f.description,
   syllabus: f.syllabus,
+  track: f.track || 'shared',
   count: f.questions.length,
 }));
 
 export const QUESTIONS = Object.values(questionFiles)
   .sort(byOrder)
-  .flatMap((f) => f.questions.map((q) => ({ ...q, category: f.category })));
+  .flatMap((f) => f.questions.map((q) => ({ ...q, category: f.category, track: f.track || 'shared' })));
 
-export const CARD_CATEGORIES = Object.values(cardFiles).sort(byOrder).map((f) => f.category);
+export const CARD_CATEGORIES = Object.values(cardFiles).sort(byOrder).map((f) => ({ name: f.category, track: f.track || 'shared' }));
 export const CARDS = Object.values(cardFiles)
   .sort(byOrder)
-  .flatMap((f) => f.cards.map((c) => ({ ...c, category: f.category })));
+  .flatMap((f) => f.cards.map((c) => ({ ...c, category: f.category, track: f.track || 'shared' })));
 
 export const API_CASES = suite.cases;
 export const API_GROUPS = [...new Set(suite.cases.map((c) => c.group))];

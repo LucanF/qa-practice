@@ -1,0 +1,107 @@
+{
+  "category": "Game QA",
+  "order": 9,
+  "track": "game",
+  "cards": [
+    {
+      "id": "iq-game-001",
+      "question": "Why do you want to work in game QA?",
+      "keyPoints": [
+        "Show genuine interest in games and in quality, not just \"I like playing games\"",
+        "Mention genres or games you know deeply and what you'd notice as a tester",
+        "Talk about patience with repetitive work and attention to detail",
+        "Show you understand it's testing a product, often an unfinished one, not playing for fun"
+      ]
+    },
+    {
+      "id": "iq-game-002",
+      "question": "How would you write a bug report for a crash that only happens sometimes?",
+      "keyPoints": [
+        "Clear title: what, where, when (for example \"Crash when opening map during boss fight in Level 3\")",
+        "Build number, platform and hardware, repro rate (for example 3/10)",
+        "Exact steps, plus what you tried that did NOT trigger it",
+        "Video, save file, crash dump or logs; expected vs actual result; severity"
+      ]
+    },
+    {
+      "id": "iq-game-003",
+      "question": "How would you test a new jump mechanic?",
+      "keyPoints": [
+        "Functional: it triggers reliably, with correct height and distance, on every input method",
+        "Edge cases: jumping at walls, corners, ledges, slopes, moving platforms, water, while taking damage",
+        "Combinations: jump plus dash, attack or interact; spamming the button; pausing mid-jump",
+        "Feel and gameplay: responsiveness, animation, sound, camera; performance while jumping in busy scenes"
+      ]
+    },
+    {
+      "id": "iq-game-004",
+      "question": "What is platform certification and how do you prepare for it?",
+      "keyPoints": [
+        "Console makers (Sony TRC, Xbox XR, Nintendo Lotcheck) have requirements a game must pass to release",
+        "Typical checks: save data, suspend/resume, controller and account sign-out, error messages, trophies/achievements, storage full",
+        "Run a pre-cert pass with a checklist for each platform well before submission",
+        "Track failures as high priority, because a failed submission delays the release"
+      ]
+    },
+    {
+      "id": "iq-game-005",
+      "question": "How do you test the performance of a game?",
+      "keyPoints": [
+        "Measure FPS and frame-time (spikes, 1% lows), not just the average",
+        "Stress the worst scenes: many enemies, effects, big open areas, split-screen",
+        "Load times, memory over long sessions (soak tests), crashes and thermal throttling on mobile",
+        "Test on minimum spec hardware and every target platform; compare against budgets"
+      ]
+    },
+    {
+      "id": "iq-game-006",
+      "question": "How would you test an online multiplayer mode?",
+      "keyPoints": [
+        "Matchmaking, lobbies, invites, joining and leaving mid-match, host migration",
+        "Bad network: latency, packet loss, jitter, disconnects and reconnects",
+        "Sync and fairness: desyncs, rubber-banding, hit registration, cheating and exploits",
+        "Load: many players or bots at once; server restarts; cross-play between platforms"
+      ]
+    },
+    {
+      "id": "iq-game-007",
+      "question": "A designer says a bug is \"working as intended\". What do you do?",
+      "keyPoints": [
+        "Re-read the design doc and ask for clarification rather than argue",
+        "If it still hurts players, explain the impact with evidence (video, playtest feedback, data)",
+        "Suggest re-filing it as a design or feedback item instead of a bug",
+        "Accept the decision once it's made and document it for the rest of the team"
+      ]
+    },
+    {
+      "id": "iq-game-008",
+      "question": "How do you avoid missing bugs when you replay the same level for the hundredth time?",
+      "keyPoints": [
+        "Use checklists and test plans for coverage, then exploratory sessions with a specific charter",
+        "Change approach: different characters, settings, speed runs, \"break it\" mindsets",
+        "Pair test, or swap areas with other testers for fresh eyes",
+        "Take breaks and log what you covered, so gaps are visible"
+      ]
+    },
+    {
+      "id": "iq-game-009",
+      "question": "What would you check when testing localisation?",
+      "keyPoints": [
+        "Every string is translated, with no placeholders or hard-coded text",
+        "Text fits: truncation and overflow, especially in German and Russian; fonts support every character",
+        "Formats: dates, numbers, currencies; right-to-left languages if supported",
+        "Context and culture: correct meaning, voice-over sync with subtitles, ratings-sensitive content"
+      ]
+    },
+    {
+      "id": "iq-game-010",
+      "question": "How do severity and priority work for game bugs?",
+      "keyPoints": [
+        "Severity is the impact: crash, blocker or progression stop is critical; visual glitch is minor",
+        "Priority is how soon to fix it, which depends on release dates, how many players hit it and certification",
+        "A minor bug can be high priority (for example a typo in the title screen or a cert-related issue)",
+        "Always explain the player impact and repro rate so the team can triage"
+      ]
+    }
+  ]
+}

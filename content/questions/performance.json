@@ -1,6 +1,7 @@
 {
   "category": "Performance testing",
   "order": 10,
+  "track": "shared",
   "description": "Load, stress, spike, soak, metrics like percentiles and throughput, and bottlenecks.",
   "syllabus": "ISTQB CT-PT (concepts)",
   "questions": [

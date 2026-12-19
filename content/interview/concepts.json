@@ -1,6 +1,7 @@
 {
   "category": "Concepts",
   "order": 6,
+  "track": "shared",
   "cards": [
     {
       "id": "iq-concepts-001",

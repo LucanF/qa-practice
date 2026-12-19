@@ -1,6 +1,7 @@
 {
   "category": "Mobile testing",
   "order": 13,
+  "track": "shared",
   "description": "Interruptions, networks, permissions, devices, app stores and mobile-specific risks.",
   "syllabus": "ISTQB CT-MAT (concepts)",
   "questions": [

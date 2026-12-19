@@ -1,6 +1,7 @@
 {
   "category": "SQL for testers",
   "order": 16,
+  "track": "web",
   "description": "Queries testers use to verify data: filtering, joins, grouping and NULLs.",
   "syllabus": "General practice",
   "questions": [

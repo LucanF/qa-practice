@@ -1,6 +1,7 @@
 {
   "category": "OWASP Top 10 (2025)",
   "order": 11.5,
+  "track": "web",
   "description": "The 2025 OWASP Top 10 web risks: what each one means and how testers find them.",
   "syllabus": "OWASP Top 10:2025",
   "questions": [

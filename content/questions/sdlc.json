@@ -1,6 +1,7 @@
 {
   "category": "Testing in the SDLC",
   "order": 2,
+  "track": "shared",
   "description": "Test levels, test types, DevOps, shift-left, maintenance and acceptance testing.",
   "syllabus": "ISTQB CTFL v4.0 – Chapter 2",
   "questions": [
