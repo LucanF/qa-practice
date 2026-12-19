@@ -5,8 +5,8 @@ import Cards from './components/Cards.jsx';
 import ApiLab from './components/ApiLab.jsx';
 import TerminalLab from './components/TerminalLab.jsx';
 import Owasp from './components/Owasp.jsx';
-import Stats from './components/Stats.jsx';
-import Account from './components/Account.jsx';
+import Profile from './components/Profile.jsx';
+import { useAccount } from './lib/sync.js';
 
 const ROUTES = [
   { path: 'home', label: 'Home' },
@@ -16,7 +16,7 @@ const ROUTES = [
   { path: 'owasp', label: 'OWASP Top 10' },
   { path: 'api-lab', label: 'API Lab', group: 'Labs' },
   { path: 'terminal', label: 'Terminal Lab', group: 'Labs' },
-  { path: 'stats', label: 'Stats' },
+  { path: 'profile', label: 'Profile' },
 ];
 
 function LabsMenu({ items, route }) {
@@ -56,11 +56,14 @@ function LabsMenu({ items, route }) {
 
 function currentRoute() {
   const r = window.location.hash.replace(/^#\/?/, '').split('?')[0];
+  if (r === 'stats') return 'profile';
   return ROUTES.some((x) => x.path === r) || r === 'mistakes' ? r : 'home';
 }
 
 export default function App() {
   const [route, setRoute] = useState(currentRoute);
+  // One account hook for the whole app: it restores sign-in and keeps progress syncing on every page.
+  const account = useAccount();
   useEffect(() => {
     const onHash = () => {
       setRoute(currentRoute());
@@ -78,7 +81,7 @@ export default function App() {
   else if (route === 'api-lab') page = <ApiLab />;
   else if (route === 'owasp') page = <Owasp />;
   else if (route === 'terminal') page = <TerminalLab />;
-  else if (route === 'stats') page = <Stats />;
+  else if (route === 'profile') page = <Profile account={account} />;
   else page = <Home />;
 
   return (
@@ -96,12 +99,12 @@ export default function App() {
                 <LabsMenu key={r.group} items={ROUTES.filter((x) => x.group === r.group)} route={route} />
               ) : (
               <a key={r.path} href={`#/${r.path}`} aria-current={route === r.path || (route === 'mistakes' && r.path === 'study') ? 'page' : undefined}>
+                {r.path === 'profile' && account.user?.photoURL && <img className="nav-avatar" src={account.user.photoURL} alt="" referrerPolicy="no-referrer" />}
                 {r.label}
               </a>
               ),
             )}
           </nav>
-          <Account />
         </div>
       </header>
       <main id="content">
