@@ -104,3 +104,11 @@ test('OWASP Top 10 page lists all 10 categories with links', async ({ page }) =>
   await page.getByText('Broken Access Control').click();
   await expect(page.getByRole('link', { name: /Read A01:2025/ })).toHaveAttribute('href', /top10\.owasp\.org\/2025\/A01/);
 });
+
+test('Labs dropdown in the header opens both labs', async ({ page }) => {
+  await page.goto('/#/home');
+  await page.getByRole('button', { name: 'Labs' }).click();
+  await page.getByRole('link', { name: 'Terminal Lab' }).click();
+  await expect(page.getByRole('heading', { name: 'Terminal Lab' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'API Lab' })).toHaveCount(0);
+});
