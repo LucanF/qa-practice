@@ -1,5 +1,6 @@
 import { QUESTIONS, CARDS, CATEGORIES, API_CASES, API_GROUPS } from '../lib/content.js';
 import { useProgress } from '../lib/progress.js';
+import { LAB_TASKS } from '../terminal/tasks.js';
 
 const pct = (n, d) => (d ? Math.round((n / d) * 100) : 0);
 
@@ -53,6 +54,7 @@ export default function Stats() {
         <div className="stat"><b>{attempts}</b><span>question attempts in total</span></div>
         <div className="stat"><b>{rated.length}/{CARDS.length}</b><span>interview cards rated</span></div>
         <div className="stat"><b>{pct(apiRight, apiTried.length)}%</b><span>API predictions correct</span></div>
+        <div className="stat"><b>{LAB_TASKS.filter((t) => p.labs?.[t.id]).length}/{LAB_TASKS.length}</b><span>terminal tasks done</span></div>
       </div>
 
       <h3>Weakest topics</h3>
@@ -98,6 +100,15 @@ export default function Stats() {
           return { name: g, total: list.length, done: list.filter((c) => p.predict[c.id] === 1).length };
         })}
         note="Bars count responses you predicted correctly."
+      />
+
+      <h3 style={{ margin: '28px 0 8px' }}>Terminal Lab</h3>
+      <Bars
+        rows={[...new Set(LAB_TASKS.map((t) => t.group))].map((g) => {
+          const list = LAB_TASKS.filter((t) => t.group === g);
+          return { name: g, total: list.length, done: list.filter((t) => p.labs?.[t.id]).length };
+        })}
+        note="Tasks finished in the Terminal Lab."
       />
     </>
   );

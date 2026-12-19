@@ -143,3 +143,22 @@ th { color: var(--mute); font-weight: 600; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 h4 { font-family: "Space Grotesk", Inter, sans-serif; font-size: 15px; margin: 0 0 6px; color: var(--mute); }
 .status-code { font-family: var(--mono); margin-right: 4px; }
+
+/* Terminal Lab */
+.lab { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) { .lab { grid-template-columns: 1fr; } }
+.term { background: #0b1020; color: #d7e0ff; border-radius: 12px; padding: 14px; font-family: var(--mono); font-size: 14px; min-height: 420px; display: flex; flex-direction: column; cursor: text; }
+.term-out { flex: 1; overflow-y: auto; max-height: 60vh; }
+.term pre { margin: 0 0 4px; white-space: pre-wrap; word-break: break-word; font-size: 14px; }
+.term pre.cmd { color: #8fb3ff; }
+.term pre.err { color: #ff9b8f; }
+.term-in { display: flex; gap: 8px; align-items: center; }
+.term-in label { color: #7ee2a8; white-space: nowrap; }
+.term-in input { flex: 1; background: transparent; border: 0; color: inherit; font: inherit; padding: 4px 0; min-height: 32px; }
+.term-in input:focus-visible { outline: none; }
+.tasks h3 { margin: 14px 0 6px; font-size: 15px; }
+.tasks ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; }
+.tasks li.done { color: var(--mute); }
+.tasks li.current { font-weight: 600; }
+.tasks details { font-weight: 400; margin-top: 4px; }
+.tasks summary { cursor: pointer; color: var(--co2); }

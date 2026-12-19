@@ -85,3 +85,15 @@ test('leaving an exam and coming back resumes it', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Start' })).toHaveCount(0);
   await expect(page.locator('h2, .q').first()).toHaveText(question);
 });
+
+test('Terminal Lab runs commands and ticks off tasks', async ({ page }) => {
+  await page.goto('/#/terminal');
+  const input = page.getByLabel('Terminal command');
+  await input.fill('pwd');
+  await input.press('Enter');
+  await expect(page.locator('.term pre.out').last()).toHaveText('/home/tester');
+  await expect(page.getByText('1/10 tasks done')).toBeVisible();
+  await input.fill('cat logs/app.log | grep ERROR | wc -l');
+  await input.press('Enter');
+  await expect(page.locator('.term pre.out').last()).toHaveText('2');
+});
