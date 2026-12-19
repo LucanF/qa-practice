@@ -1,0 +1,154 @@
+{
+  "category": "Game QA lead",
+  "order": 32,
+  "track": "game",
+  "level": "lead",
+  "description": "Certification planning, compliance matrices, test matrices, milestones, triage, live ops, crunch and outsourcing.",
+  "syllabus": "Game QA lead practice",
+  "questions": [
+    {
+      "id": "lead-game-001",
+      "question": "A console game must be submitted for certification on 1 June to hit a launch date. How should a QA lead plan?",
+      "options": [
+        "Plan only for success; resubmissions are rare",
+        "Submit on 1 June and start testing after",
+        "Let certification find the bugs",
+        "Plan backward from the date: internal pre-cert passes, time for fixes, a buffer for at least one resubmission, and a code-lock point"
+      ],
+      "answer": 3,
+      "explanation": "Failed submissions are common enough that schedules include a buffer. Platform holders also have fixed turnaround times that must be built in."
+    },
+    {
+      "id": "lead-game-002",
+      "question": "What is a compliance matrix in game QA?",
+      "options": [
+        "A tracking sheet mapping each platform requirement to its test cases, status, owner and evidence for each platform and SKU",
+        "The game's difficulty settings",
+        "A list of the team's working hours",
+        "A chart of frame rates"
+      ],
+      "answer": 0,
+      "explanation": "With several platforms and regions, a matrix makes sure every requirement is covered and the evidence is ready before submission."
+    },
+    {
+      "id": "lead-game-003",
+      "question": "The game ships on 3 platforms, 2 hardware models each, and in 12 languages. What should a lead do about the test matrix?",
+      "options": [
+        "Skip languages until after release",
+        "Test only the developers' favourite platform",
+        "Test every feature in every combination",
+        "Prioritise combinations by risk: full coverage on the main configuration, targeted checks on others (e.g. each language on one platform, each platform in a few languages)"
+      ],
+      "answer": 3,
+      "explanation": "Full combinatorial coverage is impossible. Pairwise ideas and risk-based selection keep coverage meaningful within the schedule."
+    },
+    {
+      "id": "lead-game-004",
+      "question": "A crunch period is starting. What is a QA lead's responsibility toward the team?",
+      "options": [
+        "Hide overtime from management",
+        "Protect sustainable pace where possible: prioritise ruthlessly, rotate tedious tasks, watch for burnout, and escalate unrealistic plans with data",
+        "Stop all testing to avoid stress",
+        "Require everyone to work weekends without discussion"
+      ],
+      "answer": 1,
+      "explanation": "Tired testers miss bugs. Leads use risk-based prioritisation and honest reporting to reduce unnecessary crunch and look after people."
+    },
+    {
+      "id": "lead-game-005",
+      "question": "In a live-service game, a hotfix must go out today for an exploit. How should the lead scope testing?",
+      "options": [
+        "Only test the fix on one platform and skip the rest",
+        "Ship without testing because it's urgent",
+        "Verify the fix, run focused regression around the changed area and a smoke test of critical flows (login, store, matchmaking), and monitor after release",
+        "Run the full multi-week regression pass"
+      ],
+      "answer": 2,
+      "explanation": "Hotfixes balance speed and risk. Focused regression plus monitoring and the ability to roll back is the usual approach."
+    },
+    {
+      "id": "lead-game-006",
+      "question": "How can crash telemetry help a game QA lead?",
+      "options": [
+        "It shows the game's review score",
+        "It replaces all manual testing",
+        "It's only useful for marketing",
+        "It shows which crashes happen most often in real play, on which hardware and builds, so the team fixes the highest-impact ones first"
+      ],
+      "answer": 3,
+      "explanation": "Automated crash reporting turns thousands of player sessions into data. Leads use it to prioritise and to verify fixes after release."
+    },
+    {
+      "id": "lead-game-007",
+      "question": "Which build milestone typically means all features are in and the focus switches to fixing bugs?",
+      "options": [
+        "Gold",
+        "Alpha (feature complete) moving into beta (content complete, bug fixing)",
+        "Pre-production",
+        "Concept"
+      ],
+      "answer": 1,
+      "explanation": "Exact definitions vary by studio, but alpha usually means feature complete and beta content complete. Gold/RTM is the final release build."
+    },
+    {
+      "id": "lead-game-008",
+      "question": "What makes a good bug triage meeting in a game team?",
+      "options": [
+        "The right decision makers attend (production, design, engineering, QA), bugs are pre-filtered, and each one leaves with an owner, priority and target milestone",
+        "QA reads every open bug aloud",
+        "Only testers attend",
+        "Decisions are postponed to the next meeting"
+      ],
+      "answer": 0,
+      "explanation": "Triage is about decisions, not discussion. Pre-filtering and clear outputs keep it short and useful."
+    },
+    {
+      "id": "lead-game-009",
+      "question": "A lead needs to decide whether to outsource localisation QA. What should drive the decision?",
+      "options": [
+        "Only the number of testers available internally",
+        "Whether the vendor is the cheapest",
+        "Outsourcing is never allowed for LQA",
+        "Languages needed, availability of native speakers, budget, schedule peaks and the vendor's experience with similar games"
+      ],
+      "answer": 3,
+      "explanation": "Many studios outsource LQA and compliance testing to specialist vendors. The lead stays accountable for scope, quality and communication."
+    },
+    {
+      "id": "lead-game-010",
+      "question": "Before a big multiplayer launch, what should the QA lead make sure is tested beyond functional features?",
+      "options": [
+        "Localisation of the end user licence agreement only",
+        "Only the tutorial level",
+        "Only the credits",
+        "Server load and scalability, matchmaking under load, login queues, and failure handling for overloaded services"
+      ],
+      "answer": 3,
+      "explanation": "Launch-day failures are usually load-related. Load tests, scaled beta tests and failure drills reduce the risk of a broken launch."
+    },
+    {
+      "id": "lead-game-011",
+      "question": "Designers and QA disagree on whether a behaviour is a bug or 'working as intended'. How should a lead resolve it?",
+      "options": [
+        "Close the bug to avoid conflict",
+        "Escalate every case to the studio head",
+        "Check the design documentation, involve the design owner, and if it's intended but harms players, log it as feedback or a design issue",
+        "Overrule the designers"
+      ],
+      "answer": 2,
+      "explanation": "Leads keep the process clear: who owns the decision, where it's recorded, and how player-impacting feedback still gets heard."
+    },
+    {
+      "id": "lead-game-012",
+      "question": "How should a QA lead measure the value of a playtest programme?",
+      "options": [
+        "Playtests can't be measured",
+        "By the actionable findings it produces (confusion points, balance, difficulty spikes) and whether design changes followed",
+        "By how many bugs testers logged during it",
+        "By the number of playtesters only"
+      ],
+      "answer": 1,
+      "explanation": "Playtests answer design questions. Good leads define the questions first and track what changed as a result."
+    }
+  ]
+}

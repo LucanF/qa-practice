@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { TrackSwitcher, useTrack, inTrack } from '../lib/track.jsx';
+import { TrackSwitcher, useTrack, useLevel, inScope, groupBy } from '../lib/track.jsx';
 import { QUESTIONS, CATEGORIES } from '../lib/content.js';
 import { progress, useProgress } from '../lib/progress.js';
 import { shuffle, LETTERS } from '../lib/util.js';
@@ -31,19 +31,28 @@ const isCorrect = (it) => it.pick !== null && it.order[it.pick] === it.q.answer;
 function Setup({ mode, onStart }) {
   const p = useProgress();
   const track = useTrack();
+  const level = useLevel();
   const [topic, setTopic] = useState('all');
   const [count, setCount] = useState(20);
-  const cats = CATEGORIES.filter((c) => inTrack(c, track));
-  const all = QUESTIONS.filter((q) => inTrack(q, track));
+  const [only, setOnly] = useState('all');
+  const cats = CATEGORIES.filter((c) => inScope(c, track, level));
+  const all = QUESTIONS.filter((q) => inScope(q, track, level));
   useEffect(() => {
     if (topic !== 'all' && !cats.some((c) => c.name === topic)) setTopic('all');
-  }, [track]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [track, level]); // eslint-disable-line react-hooks/exhaustive-deps
   const [instant, setInstant] = useState(true);
   const [seconds, setSeconds] = useState(60);
   const pool = (t) => all.filter((q) => t === 'all' || q.category === t);
+  const matches = (v) => (q) => (v === 'new' ? !p.seen[q.id] : v === 'wrong' ? p.wrong[q.id] === 1 : true);
+  const chosen = pool(topic).filter(matches(only));
+  const ONLY = [
+    ['all', 'All questions'],
+    ['new', 'Not answered yet'],
+    ['wrong', 'Wrong last time'],
+  ];
 
   const start = () => {
-    let list = shuffle(pool(topic));
+    let list = shuffle(chosen);
     if (mode === 'exam') list = list.slice(0, count);
     onStart({ items: list.map(prepare), instant: mode === 'study' || instant, end: mode === 'exam' && seconds ? Date.now() + seconds * 1000 * list.length : 0 });
   };
@@ -61,8 +70,18 @@ function Setup({ mode, onStart }) {
         <label htmlFor="topic">Topic</label>
         <select id="topic" value={topic} onChange={(e) => setTopic(e.target.value)}>
           <option value="all">All topics ({all.length})</option>
-          {cats.map((c) => (
-            <option key={c.name} value={c.name}>{c.name} ({c.count})</option>
+          {groupBy(cats).map(([g, list]) => (
+            <optgroup key={g} label={g}>
+              {list.map((c) => (
+                <option key={c.name} value={c.name}>{c.name} ({c.count})</option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+        <label htmlFor="only">Include</label>
+        <select id="only" value={only} onChange={(e) => setOnly(e.target.value)}>
+          {ONLY.map(([v, label]) => (
+            <option key={v} value={v}>{label} ({pool(topic).filter(matches(v)).length})</option>
           ))}
         </select>
         {mode === 'exam' && (
@@ -87,8 +106,9 @@ function Setup({ mode, onStart }) {
             </select>
           </>
         )}
-        <button className="btn" onClick={start}>Start</button>
+        <button className="btn" onClick={start} disabled={!chosen.length}>Start</button>
       </div>
+      {!chosen.length && <p className="note">No questions match these filters. Try another topic or include all questions.</p>}
       {mode === 'study' && (
         <div className="rows">
           {cats.map((c) => {

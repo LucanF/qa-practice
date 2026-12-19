@@ -1,0 +1,202 @@
+{
+  "category": "Lead: strategy, risk & estimation",
+  "order": 30,
+  "track": "shared",
+  "level": "lead",
+  "description": "Risk-based testing, test strategy, SMART exit criteria, estimation, metrics, process improvement and cost of quality.",
+  "syllabus": "ISTQB CTAL-TM v3.0 (concepts)",
+  "questions": [
+    {
+      "id": "lead-str-001",
+      "question": "In risk-based testing, how is the level of a product risk usually determined?",
+      "options": [
+        "By the number of test cases already written",
+        "By how long the feature took to develop",
+        "By the developer's seniority",
+        "By combining the likelihood of the problem happening with the impact if it does"
+      ],
+      "answer": 3,
+      "explanation": "Risk level = likelihood × impact (or a matrix of both). High-risk areas get earlier, deeper and more varied testing; low-risk areas may get only light checks."
+    },
+    {
+      "id": "lead-str-002",
+      "question": "A payment feature is high impact but the code is a stable, well-tested library. A new recommendation widget is low impact but brand new and complex. How should a lead think about them?",
+      "options": [
+        "Always test the payment feature first and skip the widget",
+        "Always test new code first, whatever the impact",
+        "Rate each on both likelihood and impact; they may land at similar risk levels for different reasons and need different kinds of testing",
+        "Test both identically to be fair"
+      ],
+      "answer": 2,
+      "explanation": "Risk has two dimensions. Knowing why something is risky (likely to fail vs costly if it fails) tells you which test types and depth make sense."
+    },
+    {
+      "id": "lead-str-003",
+      "question": "Which is a good example of a SMART exit criterion?",
+      "options": [
+        "We test as much as possible",
+        "Quality is good enough",
+        "All high-risk requirements have passing tests and there are no open critical defects, checked at the release review on 12 March",
+        "Testing is complete when the team feels confident"
+      ],
+      "answer": 2,
+      "explanation": "SMART = Specific, Measurable, Achievable, Relevant, Time-bound. Vague exit criteria lead to arguments at release time."
+    },
+    {
+      "id": "lead-str-004",
+      "question": "What does the Goal-Question-Metric (GQM) approach help a test lead do?",
+      "options": [
+        "Choose metrics that answer real questions linked to a goal, instead of collecting numbers because they are easy",
+        "Calculate a test budget",
+        "Generate test cases automatically",
+        "Rank testers by performance"
+      ],
+      "answer": 0,
+      "explanation": "Start from the goal (e.g. 'reduce escaped defects'), ask questions ('where do escaped defects come from?'), then pick metrics that answer them."
+    },
+    {
+      "id": "lead-str-005",
+      "question": "A three-point estimate has optimistic = 4 days, most likely = 6 days, pessimistic = 14 days. Using the common weighted (PERT) formula (O + 4M + P) / 6, what is the estimate?",
+      "options": [
+        "7 days",
+        "6 days",
+        "8 days",
+        "24 days"
+      ],
+      "answer": 0,
+      "explanation": "(4 + 4×6 + 14) / 6 = 42 / 6 = 7 days. The pessimistic value pulls the estimate above the most likely one, reflecting real-world risk."
+    },
+    {
+      "id": "lead-str-006",
+      "question": "Which estimation technique asks several experts to estimate independently, then discuss the differences and estimate again until the numbers converge?",
+      "options": [
+        "Ratio-based estimation",
+        "Extrapolation from metrics",
+        "Function point counting",
+        "Wideband Delphi (and its Agile form, Planning Poker)"
+      ],
+      "answer": 3,
+      "explanation": "Independent estimates avoid anchoring on the loudest voice. Discussion of the outliers surfaces hidden assumptions."
+    },
+    {
+      "id": "lead-str-007",
+      "question": "A lead estimates testing as 30% of development effort because that ratio held on the last five similar projects. What technique is this?",
+      "options": [
+        "Wideband Delphi",
+        "Three-point estimation",
+        "Ratio-based (metrics-based) estimation",
+        "Exploratory estimation"
+      ],
+      "answer": 2,
+      "explanation": "Ratio-based estimation works when you have historical data from similar projects. It's quick but misleading if the new project differs a lot."
+    },
+    {
+      "id": "lead-str-008",
+      "question": "What is a 'regression-averse' test strategy?",
+      "options": [
+        "A strategy run by external consultants",
+        "A strategy focused on avoiding regressions, typically through reuse of existing tests and extensive regression automation",
+        "A strategy based on requirements only",
+        "A strategy that never runs regression tests"
+      ],
+      "answer": 1,
+      "explanation": "Typical strategies include analytical (e.g. risk-based), model-based, methodical (checklists), process-compliant, directed/consultative, regression-averse and reactive. Most real projects combine several."
+    },
+    {
+      "id": "lead-str-009",
+      "question": "What is the main difference between a test policy, a test strategy and a test plan?",
+      "options": [
+        "They are three names for the same document",
+        "Only the test plan is needed in Agile",
+        "The policy states the organisation's goals for testing, the strategy describes the general approach, and the plan describes how a specific project or release will be tested",
+        "The plan is organisation-wide, the policy is per project"
+      ],
+      "answer": 2,
+      "explanation": "From general to specific: policy (why), strategy (how in general), plan (what, who, when for this project)."
+    },
+    {
+      "id": "lead-str-010",
+      "question": "Testing found many defects early but the defect discovery rate is now flat and low, and all planned tests have run. What does this usually suggest to a test lead?",
+      "options": [
+        "The testers have stopped working",
+        "The software has no defects left",
+        "Testing should stop immediately",
+        "The product may be stabilising, but check coverage of risks first: a flat curve can also mean tests are no longer finding new kinds of problems"
+      ],
+      "answer": 3,
+      "explanation": "Defect trend charts are useful indicators, not proof. Combine them with risk coverage and the variety of testing before deciding the product is ready."
+    },
+    {
+      "id": "lead-str-011",
+      "question": "Defect Detection Percentage (DDP) for a test phase is calculated as:",
+      "options": [
+        "Defects fixed ÷ defects found × 100",
+        "Critical defects ÷ all defects × 100",
+        "Defects found ÷ test cases run × 100",
+        "Defects found in the phase ÷ (defects found in the phase + defects found afterwards) × 100"
+      ],
+      "answer": 3,
+      "explanation": "DDP measures how good testing was at finding defects before the next stage, for example before release. It requires tracking escaped defects."
+    },
+    {
+      "id": "lead-str-012",
+      "question": "In the IDEAL model for process improvement, what is the correct order of phases?",
+      "options": [
+        "Initiating, Diagnosing, Establishing, Acting, Learning",
+        "Identifying, Designing, Executing, Assessing, Launching",
+        "Initiating, Designing, Estimating, Acting, Logging",
+        "Investigating, Deciding, Evaluating, Applying, Leading"
+      ],
+      "answer": 0,
+      "explanation": "IDEAL: set up the improvement (Initiating), assess the current state (Diagnosing), plan (Establishing), implement (Acting), then review and learn (Learning)."
+    },
+    {
+      "id": "lead-str-013",
+      "question": "What is the difference between model-based and analytical approaches to test process improvement?",
+      "options": [
+        "Model-based compares the process against a reference model (e.g. TMMi, TPI NEXT); analytical uses the project's own data and root-cause analysis",
+        "There is no difference",
+        "Analytical requires certification, model-based doesn't",
+        "Model-based uses UML diagrams; analytical uses spreadsheets"
+      ],
+      "answer": 0,
+      "explanation": "Models give a maturity roadmap; analytical approaches (causal analysis, GQM, metrics) target the problems the team actually has. Many organisations combine them."
+    },
+    {
+      "id": "lead-str-014",
+      "question": "A team wants to introduce a new test management tool across the company. What is a recommended first step after selection?",
+      "options": [
+        "Roll it out to all teams on the same day",
+        "Run a pilot project to check the tool fits real work, learn its costs and define how it will be used before wider rollout",
+        "Let each tester configure it however they like",
+        "Buy the maximum number of licences up front"
+      ],
+      "answer": 1,
+      "explanation": "Pilots reveal integration, training and process issues early. Rolling out with guidelines, training and support follows a successful pilot."
+    },
+    {
+      "id": "lead-str-015",
+      "question": "Which costs are part of the 'cost of quality'?",
+      "options": [
+        "Only the cost of tools",
+        "Prevention, appraisal (testing, reviews), internal failure (fixing before release) and external failure (fixing after release, support, reputation)",
+        "Only bugs found by customers",
+        "Only the testers' salaries"
+      ],
+      "answer": 1,
+      "explanation": "The cost of quality model helps argue for testing: money spent on prevention and appraisal usually reduces much larger external failure costs."
+    },
+    {
+      "id": "lead-str-016",
+      "question": "A stakeholder asks why the team should spend effort on test automation. Which argument is strongest?",
+      "options": [
+        "Automation removes the need for testers",
+        "A cost-benefit view: automation costs to build and maintain, and pays back through faster, repeatable regression on stable, frequently run areas",
+        "Every test should be automated by policy",
+        "Automation finds all defects"
+      ],
+      "answer": 1,
+      "explanation": "Leads must show realistic ROI, including maintenance costs. Automation fits stable, repetitive checks; exploratory and usability testing stay manual."
+    }
+  ]
+}

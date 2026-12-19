@@ -1,0 +1,153 @@
+{
+  "category": "Game certification & compliance",
+  "order": 18.1,
+  "track": "game",
+  "description": "Platform requirements, user and save handling, suspend/resume, network loss, privileges, ratings and release candidates.",
+  "syllabus": "Public platform requirements (e.g. XBOX Requirements) / Game QA practice",
+  "questions": [
+    {
+      "id": "game-cert-001",
+      "question": "What is the purpose of a pre-certification (pre-cert) pass by the studio's own QA?",
+      "options": [
+        "To test only gameplay balance",
+        "To find and fix platform requirement failures before the build is submitted, because a failed submission costs time and money",
+        "To replace the platform holder's certification",
+        "To translate the game"
+      ],
+      "answer": 1,
+      "explanation": "Platform holders test submissions against their requirements. Internal pre-cert passes with the same checklists reduce the risk of a failed submission and a slipped release date."
+    },
+    {
+      "id": "game-cert-002",
+      "question": "According to the public Xbox certification documentation, what has historically been the most common reason titles fail certification?",
+      "options": [
+        "Title stability: crashes or hangs during the test pass",
+        "Wrong font size in the credits",
+        "Too many achievements",
+        "Missing a day-one patch"
+      ],
+      "answer": 0,
+      "explanation": "Microsoft publishes its top failing test cases; stability (crashes, hangs, unresponsive titles) has long been at the top. Long, varied test passes and soak tests target it."
+    },
+    {
+      "id": "game-cert-003",
+      "question": "During gameplay, the user signs out of their platform profile from the system menu. What must the game do?",
+      "options": [
+        "Keep playing as if nothing happened and save to the signed-out profile",
+        "Detect the sign-out, stop using that user's data and return to a safe state (for example the title screen) without crashing or corrupting saves",
+        "Delete the user's save to be safe",
+        "Crash, because this is a platform problem"
+      ],
+      "answer": 1,
+      "explanation": "User and profile changes during play are classic certification test cases on consoles and PC stores. The game must handle them gracefully and protect save data."
+    },
+    {
+      "id": "game-cert-004",
+      "question": "The console is put into suspend (rest mode / quick resume) for several hours, then resumed. What should a tester check?",
+      "options": [
+        "Nothing; suspend is handled entirely by the console",
+        "Only that the logo appears",
+        "That the game restarts from the title screen every time",
+        "The game resumes correctly, reconnects online services if needed, and handles expired sessions or changed network state"
+      ],
+      "answer": 3,
+      "explanation": "Suspend/resume is a frequent source of hangs and broken online state. Testers vary the time suspended and change the network while suspended."
+    },
+    {
+      "id": "game-cert-005",
+      "question": "The power is cut while the game shows a 'Saving…' icon. What is the expected behaviour on the next launch?",
+      "options": [
+        "The game must refuse to start",
+        "The player must reinstall the game",
+        "The previous valid save (or a backup) loads; the game never loads a half-written save or crashes",
+        "The save is lost and that is acceptable"
+      ],
+      "answer": 2,
+      "explanation": "Save corruption is one of the most damaging game bugs. Robust games write to a temporary file and swap when complete, or keep backups. Power-loss tests check this."
+    },
+    {
+      "id": "game-cert-006",
+      "question": "A player's account has online multiplayer disabled by parental controls. They choose 'Play online'. What should happen?",
+      "options": [
+        "The game ignores the setting because the user chose online play",
+        "The game crashes",
+        "The game respects the privilege, does not start online play, and shows the platform's own message or resolution flow",
+        "The game starts online play but disables voice chat only"
+      ],
+      "answer": 2,
+      "explanation": "Respecting user privileges (multiplayer, communication, user-generated content) is a platform requirement and a common certification failure."
+    },
+    {
+      "id": "game-cert-007",
+      "question": "Why do platform holders require the game to use their official terms, such as the exact name of a button or a store?",
+      "options": [
+        "It is optional and never checked",
+        "Only for legal trademark reasons that QA can ignore",
+        "Consistent terminology avoids confusing players and is part of the platform's requirements; wrong terms are certification failures",
+        "Because translations are easier"
+      ],
+      "answer": 2,
+      "explanation": "Platform terminology (controller names, buttons, network services) is checked in certification. Localised versions must use the official translated terms too."
+    },
+    {
+      "id": "game-cert-008",
+      "question": "What is the role of age rating systems such as PEGI and ESRB for QA?",
+      "options": [
+        "They only affect the box art, so QA ignores them",
+        "QA assigns the age rating",
+        "QA checks that the content in the build matches what was declared for the rating (violence, language, purchases) and that rating screens and icons are correct per region",
+        "Age ratings only matter for movies"
+      ],
+      "answer": 2,
+      "explanation": "If shipped content differs from what was declared (for example unlockable content not disclosed), the rating can be revoked. QA helps verify declared content and region-specific requirements."
+    },
+    {
+      "id": "game-cert-009",
+      "question": "You disconnect the network cable while the game is uploading a leaderboard score. What is the most important expectation?",
+      "options": [
+        "The game should freeze until the cable is back",
+        "The game shows a clear message, does not hang, and recovers when the connection returns",
+        "The score should be deleted",
+        "The game must close"
+      ],
+      "answer": 1,
+      "explanation": "Network loss at every online touchpoint (matchmaking, purchases, uploads) is a standard compliance test. Hangs or infinite spinners are failures."
+    },
+    {
+      "id": "game-cert-010",
+      "question": "What is a release candidate (RC) build in console development?",
+      "options": [
+        "A build containing debug menus for QA",
+        "A build the team believes is ready to ship and submits for final testing and certification",
+        "The first playable prototype",
+        "A build only for marketing screenshots"
+      ],
+      "answer": 1,
+      "explanation": "An RC must be complete, without debug features or placeholder content. If it fails certification, a new RC is made and the cycle repeats."
+    },
+    {
+      "id": "game-cert-011",
+      "question": "A tester finds that a debug menu can still be opened in the submission build with a button combination. Why is this serious?",
+      "options": [
+        "It's a localisation issue",
+        "It is a nice easter egg and should stay",
+        "Submission builds must not contain debug or test functionality; it is a certification failure and may let players cheat or crash the game",
+        "It only matters for PC games"
+      ],
+      "answer": 2,
+      "explanation": "Release builds must be free of debug UI and test code paths. Leftover debug menus fail certification and can expose unfinished content."
+    },
+    {
+      "id": "game-cert-012",
+      "question": "Why do game QA teams keep a test bench with different console models, storage types and display settings?",
+      "options": [
+        "To make test passes slower",
+        "Only to test controller colours",
+        "Certification and real players cover many hardware configurations; bugs often appear only on one model, storage type, resolution or HDR setting",
+        "Because emulators are not allowed"
+      ],
+      "answer": 2,
+      "explanation": "A test bench mirrors the configurations the platform will test (for example base and pro consoles, external storage, different video modes). Coverage across these is planned, not left to chance."
+    }
+  ]
+}

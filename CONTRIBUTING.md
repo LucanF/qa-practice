@@ -28,7 +28,12 @@ Open the topic file in `content/questions/` and add an object to `questions`:
 - `options`: 2 to 6 answers. The app shuffles them, so the position doesn't matter.
 - `answer`: zero-based index of the correct option in `options`.
 
-To add a **new topic**, create a new file with `category`, `order`, `description`, `syllabus` and `questions`.
+To add a **new topic**, create a new file with `category`, `order`, `description`, `syllabus` and `questions`. Optional fields:
+
+- `track`: `shared` (default), `web` or `game`.
+- `level`: `core` (default, for testers) or `lead` (for QA leads and test managers). Lead topics show under the **QA lead** filter.
+
+Interview files in `content/interview/` accept the same `track` and `level` fields.
 
 ## Add an interview question
 

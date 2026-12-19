@@ -1,0 +1,48 @@
+{
+  "category": "Game QA lead",
+  "order": 21,
+  "track": "game",
+  "level": "lead",
+  "cards": [
+    {
+      "id": "iq-lead-game-001",
+      "question": "How would you plan QA for a multiplatform console launch?",
+      "keyPoints": [
+        "Milestones backwards from launch: pre-cert passes, submission, resubmission buffer",
+        "Compliance matrix per platform and SKU, with owners and evidence",
+        "Test matrix prioritised by risk across hardware, languages and modes",
+        "Plan load/online testing, day-one patch and post-launch monitoring"
+      ]
+    },
+    {
+      "id": "iq-lead-game-002",
+      "question": "How do you run bug triage in a game team?",
+      "keyPoints": [
+        "Pre-filter and group bugs before the meeting",
+        "Right people: production, design, engineering, QA",
+        "Every bug leaves with owner, priority and target milestone (or waiver)",
+        "Track known shippable issues and revisit them before release"
+      ]
+    },
+    {
+      "id": "iq-lead-game-003",
+      "question": "How do you manage an outsourced QA or LQA vendor?",
+      "keyPoints": [
+        "Clear scope, test plans, report templates and severity definitions",
+        "Onboarding with builds, tools and a point of contact",
+        "Regular feedback on report quality; agreed quality metrics",
+        "Stay accountable for coverage and results"
+      ]
+    },
+    {
+      "id": "iq-lead-game-004",
+      "question": "How do you keep a test team healthy during crunch?",
+      "keyPoints": [
+        "Prioritise by risk so effort goes where it matters",
+        "Rotate repetitive work, plan breaks, watch for burnout signs",
+        "Raise unrealistic schedules early with data",
+        "Recognise the team's work and run a retrospective afterwards"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "category": "Game localisation",
+  "order": 18.3,
+  "track": "game",
+  "description": "i18n vs l10n, pseudo-localisation, hard-coded strings, fonts, plurals, RTL, LQA and culturalisation.",
+  "syllabus": "ISTQB CT-GaMe (concepts) – Chapter 7",
+  "questions": [
+    {
+      "id": "game-loc-001",
+      "question": "What is the difference between internationalisation (i18n) and localisation (l10n)?",
+      "options": [
+        "i18n prepares the code to support many languages and regions; l10n adapts the content for a specific language and market",
+        "They are the same thing",
+        "i18n is only for websites, l10n only for games",
+        "i18n is translation, l10n is voice recording"
+      ],
+      "answer": 0,
+      "explanation": "Good i18n (string tables, Unicode, flexible UI) makes l10n cheaper. Testers check both: that the game can handle languages and that each version is correct."
+    },
+    {
+      "id": "game-loc-002",
+      "question": "Before real translations arrive, the team replaces every string with longer accented text like '[Ŝéţţîñĝš___]'. What is this technique and why use it?",
+      "options": [
+        "Encryption of text files",
+        "A localisation sign-off step",
+        "Pseudo-localisation; it reveals hard-coded text, truncation and missing character support early",
+        "Machine translation for release"
+      ],
+      "answer": 2,
+      "explanation": "Pseudo-localisation simulates longer text and special characters. Any string that stays in plain English is hard-coded; any that overflows shows a layout problem."
+    },
+    {
+      "id": "game-loc-003",
+      "question": "After switching to Polish, one menu still shows 'Continue' in English. What is the most likely cause?",
+      "options": [
+        "The audio is not localised",
+        "Polish doesn't have a word for 'Continue'",
+        "The string is hard-coded or missing from the string table",
+        "The font is wrong"
+      ],
+      "answer": 2,
+      "explanation": "Hard-coded and missing strings are among the most common localisation bugs. Report the exact screen, string ID if visible, and language."
+    },
+    {
+      "id": "game-loc-004",
+      "question": "Japanese text shows as empty boxes (□□□). What is the cause?",
+      "options": [
+        "The text is too long",
+        "The font used doesn't contain those characters (missing glyphs)",
+        "The translation is wrong",
+        "The console region is wrong"
+      ],
+      "answer": 1,
+      "explanation": "Missing glyphs ('tofu') mean the font or fallback font lacks the characters. Testers check every language, including rare characters and player-entered names."
+    },
+    {
+      "id": "game-loc-005",
+      "question": "A sentence reads 'You found 1 swords'. What internationalisation issue does this show?",
+      "options": [
+        "The font is missing glyphs",
+        "Plural rules are not handled; languages have different plural forms, so sentences must not be built by simple concatenation",
+        "The voice-over is out of sync",
+        "The text is truncated"
+      ],
+      "answer": 1,
+      "explanation": "Some languages have several plural forms. Building sentences from fragments also breaks word order in other languages. Testers check counts like 0, 1, 2, 5 and 21."
+    },
+    {
+      "id": "game-loc-006",
+      "question": "What is the difference between linguistic QA (LQA) and functional QA (FQA)?",
+      "options": [
+        "LQA checks language quality, consistency and fit in context; FQA checks that the game works as intended",
+        "They are the same",
+        "LQA is done by developers only",
+        "LQA tests online play; FQA tests offline play"
+      ],
+      "answer": 0,
+      "explanation": "LQA testers are usually native speakers who play the game to check translations in context, terminology and cultural fit. Many studios outsource both."
+    },
+    {
+      "id": "game-loc-007",
+      "question": "What is 'culturalisation' in game localisation?",
+      "options": [
+        "Recording music in local styles",
+        "Changing the game's genre for each country",
+        "Adapting content (symbols, gestures, colours, maps, references) so it is appropriate and understood in each market",
+        "Translating only the menus"
+      ],
+      "answer": 2,
+      "explanation": "Some content can be offensive or even illegal in certain regions. Localisation testers flag these issues, not just translation errors."
+    },
+    {
+      "id": "game-loc-008",
+      "question": "What should be tested for Arabic or Hebrew versions besides the translation?",
+      "options": [
+        "Only the voice-over",
+        "Nothing, the layout is the same as English",
+        "Only the font size",
+        "Right-to-left layout: text direction, alignment, mirrored UI where appropriate and mixed RTL/LTR text such as numbers"
+      ],
+      "answer": 3,
+      "explanation": "Right-to-left languages affect text rendering and often the UI layout. Mixed text (an English name in an Arabic sentence) is a common source of bugs."
+    },
+    {
+      "id": "game-loc-009",
+      "question": "A partially localised game has subtitles and UI translated but keeps the original voice-over. What must testers check that a fully localised game also needs?",
+      "options": [
+        "Subtitles match the spoken lines in timing and content, and they appear for all spoken audio",
+        "Only the store page",
+        "That the game has no subtitles",
+        "That the voice-over is translated"
+      ],
+      "answer": 0,
+      "explanation": "In partial localisation the subtitles carry the meaning, so missing or mistimed subtitles are serious. In full localisation, lip sync and audio-subtitle match also need checks."
+    },
+    {
+      "id": "game-loc-010",
+      "question": "Dates show as 03/04 in the UK version. What should a localisation tester confirm?",
+      "options": [
+        "That date, time, number and currency formats follow the selected locale (for example day/month order and decimal separators)",
+        "That dates are removed",
+        "That the console clock is right",
+        "That the date is in English"
+      ],
+      "answer": 0,
+      "explanation": "Formats vary by locale: 03/04 is 3 April in the UK and March 4 in the US. Prices, decimal separators and units also need checking."
+    }
+  ]
+}

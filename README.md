@@ -11,13 +11,17 @@ Free, open-source practice for software testers. Learn testing, prepare for inte
 | Section | What you do |
 | --- | --- |
 | **Exam** | Timed multiple-choice tests (10, 20, 40 or all questions), feedback after each answer or only at the end, score by topic and a review of your mistakes. |
+| **Filters** | Pick a track (Web & software QA or Game QA), a role level (Tester or QA lead), a topic (grouped by ISTQB Foundation, Specialist, Game QA and QA lead) and whether to include all questions, only new ones or only the ones you got wrong last time. |
 | **Study** | One question at a time with an explanation, filtered by topic. Keyboard friendly (1–4 / A–D, Enter). |
 | **Interview Qs** | Open interview questions with the key points a strong answer covers. Rate yourself; weak cards come back first. |
 | **API Lab** | A sandbox REST API (ShopLite) with a suite of happy path and negative tests: run the suite, predict the status codes, or send your own requests. Also available over HTTP and as a Postman collection. |
 
-**Topics (17):** fundamentals, testing in the SDLC, static testing, test design techniques, test management, defect management, tool support, Agile testing, automation basics, performance, security, accessibility, mobile, web, API & HTTP, SQL, and payment-domain scenarios.
+**Topics (25):** fundamentals, testing in the SDLC, static testing, test design techniques, test management, defect management, tool support, Agile testing, automation basics, performance, security, OWASP Top 10, accessibility, mobile, web, API & HTTP, SQL and payment-domain scenarios.
 
-The structure follows the public [ISTQB CTFL v4.0 syllabus](https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/) and the public Agile, Test Automation, Performance, Security and Mobile syllabi. **All questions are original.** Nothing is copied from ISTQB sample or real exams. QA Practice is not affiliated with ISTQB®.
+- **Game QA track:** game testing (mechanics, levels, controllers, milestones), game certification & compliance, game graphics & audio, and game localisation.
+- **QA lead level:** strategy, risk & estimation; people, triage & reporting; and a Game QA lead topic (certification planning, compliance matrices, live ops). Interview cards for QA leads too.
+
+The structure follows the public [ISTQB CTFL v4.0 syllabus](https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/) and the public Agile, Test Automation, Performance, Security, Mobile, [Game Testing (CT-GaMe)](https://www.istqb.org/certifications/game-testing/) and [Advanced Test Management (CTAL-TM v3.0)](https://www.istqb.org/certifications/test-manager) syllabi. Game certification questions are based on concepts from the public [XBOX Requirements](https://devdocs.xbox.com/publishing/certification/xbox-requirements) documentation. **All questions are original.** Nothing is copied from ISTQB sample or real exams. QA Practice is not affiliated with ISTQB®.
 
 ## Your data
 

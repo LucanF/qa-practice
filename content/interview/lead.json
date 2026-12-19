@@ -1,0 +1,88 @@
+{
+  "category": "QA lead",
+  "order": 20,
+  "track": "shared",
+  "level": "lead",
+  "cards": [
+    {
+      "id": "iq-lead-001",
+      "question": "How would you build a test strategy for a new product?",
+      "keyPoints": [
+        "Understand business goals, users, risks and constraints first",
+        "Risk analysis with stakeholders: likelihood and impact",
+        "Choose a mix of approaches (risk-based, automation, exploratory) and test levels",
+        "Define SMART entry/exit criteria, environments, tools, reporting and ownership"
+      ]
+    },
+    {
+      "id": "iq-lead-002",
+      "question": "How do you estimate testing effort?",
+      "keyPoints": [
+        "Break the work down; use more than one technique (e.g. Planning Poker, three-point, history-based ratios)",
+        "State assumptions and risks with the number",
+        "Include non-execution work: environments, data, regression, reporting",
+        "Re-estimate as you learn; track actuals to improve future estimates"
+      ]
+    },
+    {
+      "id": "iq-lead-003",
+      "question": "Which quality metrics would you report to management, and why?",
+      "keyPoints": [
+        "Start from goals (GQM), not from what's easy to count",
+        "Examples: escaped defects/DDP, risk coverage, open critical defects trend, lead time for fixes",
+        "Show trends and context, not single numbers",
+        "Avoid individual metrics that create bad incentives"
+      ]
+    },
+    {
+      "id": "iq-lead-004",
+      "question": "Release is tomorrow and there are still open high-severity bugs. What do you do?",
+      "keyPoints": [
+        "Get the facts: impact, frequency, workaround, affected users",
+        "Present options: fix and delay, release with mitigation, feature flag, phased rollout",
+        "The risk owner decides; QA makes the risk clear and documented",
+        "Plan monitoring and follow-up after the decision"
+      ]
+    },
+    {
+      "id": "iq-lead-005",
+      "question": "How do you develop and motivate a QA team?",
+      "keyPoints": [
+        "Assess skills across testing, technical, domain and soft skills",
+        "Individual development plans, pairing, training and stretch tasks",
+        "Involve testers early and make their impact visible",
+        "Regular feedback and retrospectives; remove blockers"
+      ]
+    },
+    {
+      "id": "iq-lead-006",
+      "question": "How do you introduce test automation in a team that has none?",
+      "keyPoints": [
+        "Start with goals and ROI: which repetitive, stable, high-value checks?",
+        "Pilot on a small scope; pick tools that fit the team's skills and stack",
+        "Build in CI from day one; agree ownership and flakiness policy",
+        "Measure the benefit and scale gradually"
+      ]
+    },
+    {
+      "id": "iq-lead-007",
+      "question": "How do you improve a test process that isn't working?",
+      "keyPoints": [
+        "Diagnose first: retrospectives, root-cause analysis of escaped defects, data",
+        "Use a framework if useful (IDEAL; models like TMMi or TPI NEXT)",
+        "Pick a few improvements, make them measurable, agree owners",
+        "Review results and adjust; avoid changing everything at once"
+      ]
+    },
+    {
+      "id": "iq-lead-008",
+      "question": "How do you work with a difficult stakeholder who sees QA as a bottleneck?",
+      "keyPoints": [
+        "Understand their goals and pressures",
+        "Show testing as risk information, not a gate",
+        "Shift left so feedback comes earlier and faster",
+        "Agree on clear criteria and share data on what testing prevented"
+      ]
+    }
+  ]
+}

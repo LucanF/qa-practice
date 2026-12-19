@@ -2,8 +2,8 @@
   "category": "Game testing",
   "order": 18,
   "track": "game",
-  "description": "Gameplay, platform certification, performance, multiplayer, localisation and game bug reports.",
-  "syllabus": "Game QA practice",
+  "description": "Game mechanics, levels, controllers, lifecycle milestones, playtests and game bug reports.",
+  "syllabus": "ISTQB CT-GaMe (concepts) / Game QA practice",
   "questions": [
     {
       "id": "game-001",
@@ -244,6 +244,186 @@
       ],
       "answer": 0,
       "explanation": "Blockers stop players (or testers) progressing. They get top priority because they also block finding other bugs."
+    },
+    {
+      "id": "game-021",
+      "question": "What is the difference between core mechanics and meta mechanics in a game?",
+      "options": [
+        "Meta mechanics are only found in mobile games",
+        "Core mechanics run on the server and meta mechanics run on the client",
+        "Core mechanics are the moment-to-moment actions (jump, shoot, match tiles); meta mechanics sit around them (progression, upgrades, crafting, daily rewards)",
+        "Core mechanics are visual, meta mechanics are audio"
+      ],
+      "answer": 2,
+      "explanation": "The core loop is what the player does every few seconds. Meta systems give long-term goals. Both need testing, but a bug in meta (an upgrade that never applies) can hide for hours of play."
+    },
+    {
+      "id": "game-022",
+      "question": "In an online game, the server decides whether a hit landed. A tester modifies the client to always report hits, and nothing changes. What does this confirm?",
+      "options": [
+        "Hit detection is not implemented",
+        "The test was invalid because testers must not modify clients",
+        "The hit logic is server-authoritative, so the client cannot cheat it",
+        "The client is broken"
+      ],
+      "answer": 2,
+      "explanation": "Server-authoritative logic is a key anti-cheat defence. Checking which mechanics trust the client (and which must not) is a typical client-server test."
+    },
+    {
+      "id": "game-023",
+      "question": "A player can no longer progress: the door that opens after a cutscene stays shut, but the game doesn't crash and the player can still walk around. What is this usually called?",
+      "options": [
+        "A soft lock",
+        "A memory leak",
+        "A sequence break",
+        "A hard lock"
+      ],
+      "answer": 0,
+      "explanation": "A hard lock freezes the game; a soft lock leaves it running but makes progress impossible. Soft locks are often severe because the player may have to restart or lose a save."
+    },
+    {
+      "id": "game-024",
+      "question": "A speedrunner skips a key item by jumping over a wall, and the next level then breaks because it assumes the item was collected. What is the root issue?",
+      "options": [
+        "A sequence break: the game assumes a fixed order of events that the player can bypass",
+        "A rendering defect",
+        "A localisation defect",
+        "Normal behaviour that never needs a fix"
+      ],
+      "answer": 0,
+      "explanation": "When players reach content out of order, flags and triggers may be missing. Testers try to break intended order on purpose to find these."
+    },
+    {
+      "id": "game-025",
+      "question": "An enemy drop is designed to have a 5% chance. You kill the enemy 20 times and get no drop. What should you conclude?",
+      "options": [
+        "The drop rate is 0%",
+        "The drop is broken; file a blocker",
+        "Nothing yet: 20 tries is far too small a sample; use a much larger sample, debug tools or logs to check the real rate",
+        "The drop rate is exactly 5% because the designers said so"
+      ],
+      "answer": 2,
+      "explanation": "With p = 0.05, getting zero drops in 20 tries happens about 36% of the time. Random systems are tested with large automated samples, seeded randomness or by reading the drop table in debug builds."
+    },
+    {
+      "id": "game-026",
+      "question": "A player finds a way to sell the same item twice by opening the shop and inventory menus at the same time. What kind of bug is this and why is it serious?",
+      "options": [
+        "A localisation bug",
+        "A duplication (dupe) exploit; it can break the in-game economy, especially in online games",
+        "A performance bug",
+        "A cosmetic UI glitch with low impact"
+      ],
+      "answer": 1,
+      "explanation": "Dupes and other economy exploits spread quickly in online communities and can wreck balance and real-money purchases. They are usually rated very high priority."
+    },
+    {
+      "id": "game-027",
+      "question": "During the pre-production stage of a game, what is the most useful testing activity?",
+      "options": [
+        "Load testing the live servers",
+        "Reviewing design documents and testing prototypes to find problems in mechanics before full production",
+        "Final localisation sign-off",
+        "Running full platform certification"
+      ],
+      "answer": 1,
+      "explanation": "Early on there is little finished content, so QA adds most value through reviews of game design documents and playtests of prototypes. Fixing a broken mechanic here is cheap."
+    },
+    {
+      "id": "game-028",
+      "question": "What is a vertical slice?",
+      "options": [
+        "A test that only checks the vertical camera axis",
+        "A crash dump format",
+        "A small, polished section of the game that shows final quality across all disciplines (art, audio, gameplay, UI)",
+        "A type of level geometry"
+      ],
+      "answer": 2,
+      "explanation": "A vertical slice proves the game can reach target quality. For QA it's often the first build where performance, audio and visuals can be judged together."
+    },
+    {
+      "id": "game-029",
+      "question": "What does \"Zero Bug Release\" (ZBR) usually mean in a game schedule?",
+      "options": [
+        "The game literally has no bugs",
+        "Bugs are hidden from the database",
+        "QA stops testing",
+        "A milestone where no known open bugs remain that the team has not either fixed or consciously accepted (waived) for release"
+      ],
+      "answer": 3,
+      "explanation": "No game ships with zero defects. ZBR means every open bug has been fixed or reviewed and accepted as shippable. It's typically just before submitting a release candidate."
+    },
+    {
+      "id": "game-030",
+      "question": "Game designers use a \"trigger\" volume to start a cutscene when the player enters an area. What is the most important negative test?",
+      "options": [
+        "Only walk into it once from the intended path",
+        "Check the trigger in a different language",
+        "Check the trigger's colour in the editor",
+        "Try to enter or leave the area in unexpected ways (from another side, very fast, during another event, with another player) and check the cutscene still starts once and correctly"
+      ],
+      "answer": 3,
+      "explanation": "Triggers are a common source of soft locks and duplicate events. Approaching them from unusual angles, speeds and states is a classic game testing heuristic."
+    },
+    {
+      "id": "game-031",
+      "question": "What is a greybox (blockout) level?",
+      "options": [
+        "A level that failed certification",
+        "An early version of a level made from simple shapes to test layout, flow and scale before art is added",
+        "A hidden debug level shipped with the game",
+        "A level with only grey textures for colour-blind players"
+      ],
+      "answer": 1,
+      "explanation": "Greybox playtests are cheap: if the layout doesn't work, it can be changed before artists spend weeks on it. Testers check pathing, sightlines, scale and that nothing is unreachable."
+    },
+    {
+      "id": "game-032",
+      "question": "Two controllers are connected and player 2 presses Start during player 1's turn. Which kind of testing is this?",
+      "options": [
+        "Localisation testing",
+        "Sound testing",
+        "Soak testing",
+        "Multiple-controller (local multiplayer) input testing"
+      ],
+      "answer": 3,
+      "explanation": "Games must decide who 'owns' menus and inputs when several controllers are connected. Inputs from the wrong player, controller re-assignment and disconnects are common bug sources."
+    },
+    {
+      "id": "game-033",
+      "question": "What should a tester check when a wireless controller's battery runs low during gameplay?",
+      "options": [
+        "Only that the controller vibrates",
+        "That the frame rate stays at 60 FPS",
+        "Nothing: battery is a hardware issue",
+        "That the low battery warning appears, play can continue or pause safely, and the game recovers correctly when the controller dies or is replaced"
+      ],
+      "answer": 3,
+      "explanation": "Low battery and disconnect behaviour is part of controller testing and platform requirements. The player must never lose progress because a controller died."
+    },
+    {
+      "id": "game-034",
+      "question": "A player reports that the character keeps moving slightly with no input. What is a likely cause to investigate?",
+      "options": [
+        "The analogue stick dead zone is too small or missing, so tiny stick drift is treated as input",
+        "The save file is corrupted",
+        "The audio mix is wrong",
+        "The game is localised badly"
+      ],
+      "answer": 0,
+      "explanation": "A dead zone ignores small stick values. Testing with worn controllers, different hardware and adjustable dead zone settings catches this."
+    },
+    {
+      "id": "game-035",
+      "question": "What makes exploratory testing especially valuable in games?",
+      "options": [
+        "Games don't have requirements, so scripted tests are impossible",
+        "Games have huge state spaces and emergent behaviour, so a skilled tester trying unusual combinations finds bugs scripted cases miss",
+        "It doesn't need any bug reports",
+        "Exploratory testing replaces certification testing"
+      ],
+      "answer": 1,
+      "explanation": "Physics, AI, player creativity and system interactions produce situations no one wrote a case for. Teams usually mix test cases (for coverage) with charters for exploratory sessions."
     }
   ]
 }

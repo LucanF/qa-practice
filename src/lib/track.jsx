@@ -31,15 +31,62 @@ export function useTrack() {
 }
 export const inTrack = (item, track) => track === 'all' || item.track === 'shared' || item.track === track;
 
+// Role level: "core" content is for testers, "lead" content is for QA leads and test managers.
+export const LEVELS = [
+  { id: 'all', label: 'All levels' },
+  { id: 'core', label: 'Tester' },
+  { id: 'lead', label: 'QA lead' },
+];
+const LEVEL_KEY = 'qa-practice-level-v1';
+let level = (() => {
+  try {
+    const l = localStorage.getItem(LEVEL_KEY);
+    return LEVELS.some((x) => x.id === l) ? l : 'all';
+  } catch {
+    return 'all';
+  }
+})();
+const levelListeners = new Set();
+export function setLevel(l) {
+  level = l;
+  try {
+    localStorage.setItem(LEVEL_KEY, l);
+  } catch {
+    /* ignore */
+  }
+  levelListeners.forEach((fn) => fn());
+}
+export function useLevel() {
+  return useSyncExternalStore((l) => (levelListeners.add(l), () => levelListeners.delete(l)), () => level);
+}
+export const inLevel = (item, lvl) => lvl === 'all' || item.level === lvl;
+export const inScope = (item, track, lvl) => inTrack(item, track) && inLevel(item, lvl);
+
+// Groups for the topic dropdown, in display order.
+export const GROUPS = ['General', 'ISTQB Foundation', 'Specialist', 'Game QA', 'QA lead'];
+export function groupBy(cats) {
+  return GROUPS.map((g) => [g, cats.filter((c) => c.group === g)]).filter(([, list]) => list.length);
+}
+
 export function TrackSwitcher() {
   const track = useTrack();
+  const lvl = useLevel();
   return (
-    <div className="track" role="radiogroup" aria-label="Track">
-      {TRACKS.map((t) => (
-        <button key={t.id} type="button" role="radio" aria-checked={track === t.id} onClick={() => setTrack(t.id)}>
-          {t.id === 'game' ? '🎮 ' : t.id === 'web' ? '🌐 ' : ''}{t.label}
-        </button>
-      ))}
+    <div className="switchers">
+      <div className="track" role="radiogroup" aria-label="Track">
+        {TRACKS.map((t) => (
+          <button key={t.id} type="button" role="radio" aria-checked={track === t.id} onClick={() => setTrack(t.id)}>
+            {t.id === 'game' ? '🎮 ' : t.id === 'web' ? '🌐 ' : ''}{t.label}
+          </button>
+        ))}
+      </div>
+      <div className="track" role="radiogroup" aria-label="Role level">
+        {LEVELS.map((l) => (
+          <button key={l.id} type="button" role="radio" aria-checked={lvl === l.id} onClick={() => setLevel(l.id)}>
+            {l.id === 'lead' ? '🧭 ' : ''}{l.label}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

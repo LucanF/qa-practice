@@ -1,0 +1,153 @@
+{
+  "category": "Game graphics & audio",
+  "order": 18.2,
+  "track": "game",
+  "description": "Rendering artefacts, LoD, safe areas, streaming, colour-blind modes, sound defects, mix and spatial audio.",
+  "syllabus": "ISTQB CT-GaMe (concepts) – Chapters 3–4",
+  "questions": [
+    {
+      "id": "game-av-001",
+      "question": "A texture or 3D model visibly 'pops' from low to high detail as the player walks toward it. What is the most likely cause?",
+      "options": [
+        "A localisation defect",
+        "A save corruption bug",
+        "Level of detail (LoD) switching distances are too short or the transition is not blended",
+        "A sound occlusion defect"
+      ],
+      "answer": 2,
+      "explanation": "LoD lowers detail for distant objects to save performance. Testers look for noticeable popping, missing LoD levels and wrong materials at some LoDs."
+    },
+    {
+      "id": "game-av-002",
+      "question": "Two surfaces at almost the same depth flicker as the camera moves. What is this artefact called?",
+      "options": [
+        "Z-fighting",
+        "Screen tearing",
+        "Motion blur",
+        "Aliasing"
+      ],
+      "answer": 0,
+      "explanation": "Z-fighting happens when the renderer can't decide which of two overlapping surfaces is in front. It's a classic graphics bug to log with location and camera angle."
+    },
+    {
+      "id": "game-av-003",
+      "question": "A character's sword passes through a wall during an attack animation. What type of graphics defect is this?",
+      "options": [
+        "Colour banding",
+        "Texture streaming delay",
+        "Audio drift",
+        "Clipping"
+      ],
+      "answer": 3,
+      "explanation": "Clipping is when meshes intersect in ways they shouldn't. Not every clip is worth fixing; testers report it with severity based on how visible and frequent it is."
+    },
+    {
+      "id": "game-av-004",
+      "question": "Horizontal lines appear to split the image during fast camera turns. What should the tester check?",
+      "options": [
+        "The save system",
+        "Screen tearing related to V-Sync or variable refresh settings, on different displays and frame-rate modes",
+        "Text truncation",
+        "The audio mix"
+      ],
+      "answer": 1,
+      "explanation": "Tearing happens when a new frame is shown mid-refresh. It's tested across V-Sync on/off, frame-rate caps and displays with variable refresh rate."
+    },
+    {
+      "id": "game-av-005",
+      "question": "UI text near the edge of the screen is cut off on some TVs. What should the tester verify?",
+      "options": [
+        "That the game runs at 120 FPS",
+        "That important UI stays inside the safe area and that any safe-area/overscan adjustment setting works",
+        "That the TV is broken",
+        "That the text is translated"
+      ],
+      "answer": 1,
+      "explanation": "Some TVs crop the edges of the picture. Games keep important UI within a safe area and often let players adjust it. This is a common console requirement."
+    },
+    {
+      "id": "game-av-006",
+      "question": "A sound effect plays but at the wrong time after the event, getting worse the longer the game runs. Which sound defect category fits best?",
+      "options": [
+        "Mixing balance",
+        "Wrong sound",
+        "Incorrect playback (playback lag / audio drifting out of sync)",
+        "No sound"
+      ],
+      "answer": 2,
+      "explanation": "Sound defects are often grouped into no sound, wrong sound and incorrect playback. Delay that grows over time hints at a timing or streaming problem and is worth a long-session test."
+    },
+    {
+      "id": "game-av-007",
+      "question": "An enemy behind a thick wall sounds as loud and clear as one in the same room. What audio feature is likely missing or broken?",
+      "options": [
+        "Subtitles",
+        "Occlusion (and obstruction) of sound by geometry",
+        "Level of detail",
+        "Text-to-speech"
+      ],
+      "answer": 1,
+      "explanation": "Occlusion muffles sounds blocked by walls. In competitive games, wrong occlusion also affects fairness because players rely on audio cues."
+    },
+    {
+      "id": "game-av-008",
+      "question": "Dialogue is too quiet compared to the music in a loud battle. What kind of audio testing finds this?",
+      "options": [
+        "Localisation testing only",
+        "Network testing",
+        "Collision testing",
+        "Mix and balance testing, including checking separate volume sliders (music, effects, voice) work"
+      ],
+      "answer": 3,
+      "explanation": "The mix decides what the player hears clearly. Testers check priority sounds (dialogue, warnings) are audible in busy scenes and that each volume slider changes only its own channel."
+    },
+    {
+      "id": "game-av-009",
+      "question": "Why should audio be tested with headphones, TV speakers and surround systems?",
+      "options": [
+        "It's only required by marketing",
+        "Because subtitles change",
+        "To test frame rate",
+        "Spatial positioning, dynamic range and mix behave differently on each output, and some bugs only appear on one"
+      ],
+      "answer": 3,
+      "explanation": "A sound panned wrongly may go unnoticed on TV speakers but be obvious in headphones. Output switching during play (plugging in a headset) is also tested."
+    },
+    {
+      "id": "game-av-010",
+      "question": "A historical game shows a weapon or uniform that did not exist in that period. Which kind of testing raises this?",
+      "options": [
+        "Smoke testing",
+        "Performance testing",
+        "Controller testing",
+        "Historical/content accuracy review as part of artistic and content testing"
+      ],
+      "answer": 3,
+      "explanation": "Graphics and content testing isn't only technical. Accuracy against the setting (when the game claims to be accurate) is part of artistic testing and reviews."
+    },
+    {
+      "id": "game-av-011",
+      "question": "What does a colour-blind mode need to be tested for?",
+      "options": [
+        "That information shown by colour (teams, rarity, warnings) is still distinguishable in each mode, and nothing relies on colour alone",
+        "That the game looks the same as without it",
+        "Only that the option appears in the menu",
+        "That all colours turn grey"
+      ],
+      "answer": 0,
+      "explanation": "Simulators help, but the key check is that the game's meaning survives. Shapes, icons and patterns should back up colour coding."
+    },
+    {
+      "id": "game-av-012",
+      "question": "Textures look blurry for several seconds after a fast travel, then sharpen. What's the likely area to investigate and how?",
+      "options": [
+        "Network lag; test online",
+        "Localisation; switch language",
+        "Audio occlusion; test with headphones",
+        "Texture streaming; test on the slowest supported storage and hardware and measure how long assets take to load"
+      ],
+      "answer": 3,
+      "explanation": "Streaming loads assets as needed. Slow storage (older consoles, HDDs) exposes late-loading textures and even missing collision, which can drop players out of the world."
+    }
+  ]
+}

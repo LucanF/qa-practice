@@ -102,6 +102,66 @@
         "A minor bug can be high priority (for example a typo in the title screen or a cert-related issue)",
         "Always explain the player impact and repro rate so the team can triage"
       ]
+    },
+    {
+      "id": "iq-game-011",
+      "question": "How would you test a save/load system?",
+      "keyPoints": [
+        "Save and load at many points: mid-combat, during cutscenes, at checkpoints, in menus",
+        "Interrupt saves: power loss, sign-out, full storage, unplugged external drive",
+        "Compatibility: old saves after a patch, cloud saves across devices",
+        "Check every piece of state is restored (inventory, quests, position, settings)"
+      ]
+    },
+    {
+      "id": "iq-game-012",
+      "question": "How would you test a new in-game store with real-money purchases?",
+      "keyPoints": [
+        "Happy path and failures: cancelled, failed, refunded and interrupted payments",
+        "Items always delivered exactly once, even after crash or disconnect",
+        "Prices and currency per region, age and parental controls",
+        "Platform store requirements and receipts; no duplication exploits"
+      ]
+    },
+    {
+      "id": "iq-game-013",
+      "question": "What would you check when testing a game's audio?",
+      "keyPoints": [
+        "Three defect groups: no sound, wrong sound, incorrect playback (lag, skipping, distortion)",
+        "Mix: dialogue audible in busy scenes, each volume slider independent",
+        "Spatial audio and occlusion on headphones, TV and surround",
+        "Subtitles and audio in sync; headset plugged/unplugged during play"
+      ]
+    },
+    {
+      "id": "iq-game-014",
+      "question": "How do you test a game across many hardware configurations efficiently?",
+      "keyPoints": [
+        "Identify configurations by risk: market share, minimum spec, known problem hardware",
+        "Full coverage on the primary config, targeted passes on others",
+        "Use pairwise combinations for settings like resolution, quality and storage",
+        "Use telemetry from betas to find where crashes really happen"
+      ]
+    },
+    {
+      "id": "iq-game-015",
+      "question": "Tell me about a time you found an exploit. How did you report it?",
+      "keyPoints": [
+        "Clear, reproducible steps and the conditions that make it possible",
+        "Impact on economy, fairness or progression, not just 'it's a bug'",
+        "Restricted visibility if it's sensitive (exploits spread fast)",
+        "Suggested severity and follow-up checks for similar exploits"
+      ]
+    },
+    {
+      "id": "iq-game-016",
+      "question": "How do you test localisation without speaking the language?",
+      "keyPoints": [
+        "Pseudo-localisation for hard-coded strings and truncation",
+        "Check layout, fonts/glyphs, overflow and formats (dates, numbers, currency)",
+        "Compare string IDs against source; check missing or untranslated text",
+        "Leave language quality to native LQA testers, but log functional issues"
+      ]
     }
   ]
 }

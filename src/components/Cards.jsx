@@ -2,17 +2,18 @@ import { useState } from 'react';
 import { CARDS, CARD_CATEGORIES } from '../lib/content.js';
 import { progress, useProgress } from '../lib/progress.js';
 import { shuffle } from '../lib/util.js';
-import { TrackSwitcher, useTrack, inTrack } from '../lib/track.jsx';
+import { TrackSwitcher, useTrack, useLevel, inScope, groupBy } from '../lib/track.jsx';
 
 const WEIGHT = { again: 0, ok: 1, good: 2 };
 
 export default function Cards() {
   const p = useProgress();
   const track = useTrack();
+  const level = useLevel();
   const [topic, setTopic] = useState('all');
   const [deck, setDeck] = useState(null);
-  const cats = CARD_CATEGORIES.filter((c) => inTrack(c, track));
-  const all = CARDS.filter((c) => inTrack(c, track));
+  const cats = CARD_CATEGORIES.filter((c) => inScope(c, track, level));
+  const all = CARDS.filter((c) => inScope(c, track, level));
   const chosen = cats.some((c) => c.name === topic) ? topic : 'all';
 
   if (!deck) {
@@ -25,8 +26,12 @@ export default function Cards() {
           <label htmlFor="ct">Topic</label>
           <select id="ct" value={chosen} onChange={(e) => setTopic(e.target.value)}>
             <option value="all">All ({all.length})</option>
-            {cats.map((c) => (
-              <option key={c.name} value={c.name}>{c.name} ({CARDS.filter((x) => x.category === c.name).length})</option>
+            {groupBy(cats).map(([g, list]) => (
+              <optgroup key={g} label={g}>
+                {list.map((c) => (
+                  <option key={c.name} value={c.name}>{c.name} ({CARDS.filter((x) => x.category === c.name).length})</option>
+                ))}
+              </optgroup>
             ))}
           </select>
           <button

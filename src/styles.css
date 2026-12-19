@@ -273,3 +273,4 @@ nav.main .menu-list a[aria-current='page'] { background: color-mix(in srgb, var(
 .track button { border: 0; background: transparent; border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: 14px; color: var(--mute); min-height: 36px; }
 .track button[aria-checked='true'] { background: var(--grad); color: #fff; box-shadow: 0 4px 12px -6px rgba(58, 79, 240, .8); }
 @media (prefers-reduced-motion: no-preference) { .track button { transition: background-color .2s, color .2s; } }
+.switchers { display: flex; flex-wrap: wrap; gap: 0 10px; }

@@ -161,9 +161,33 @@ test('track switcher filters topics and is remembered', async ({ page }) => {
   await expect(topics.locator('option', { hasText: 'API & HTTP' })).toHaveCount(0);
   await page.goto('/#/interview');
   await expect(page.getByRole('radio', { name: /Game QA/ })).toHaveAttribute('aria-checked', 'true');
-  await expect(page.getByLabel('Topic').locator('option', { hasText: 'Game QA' })).toHaveCount(1);
+  await expect(page.getByLabel('Topic').locator('option', { hasText: /^Game QA \(/ })).toHaveCount(1);
   await page.getByRole('radio', { name: /Web & software/ }).click();
-  await expect(page.getByLabel('Topic').locator('option', { hasText: 'Game QA' })).toHaveCount(0);
+  await expect(page.getByLabel('Topic').locator('option', { hasText: /^Game QA/ })).toHaveCount(0);
+});
+
+test('role level filter shows lead topics only and is remembered', async ({ page }) => {
+  await page.goto('/#/study');
+  const topics = page.getByLabel('Topic');
+  await expect(topics.locator('option', { hasText: 'Lead: strategy' })).toHaveCount(1);
+  await page.getByRole('radio', { name: /QA lead/ }).click();
+  await expect(topics.locator('option', { hasText: 'Fundamentals' })).toHaveCount(0);
+  await expect(topics.locator('option', { hasText: 'Lead: strategy' })).toHaveCount(1);
+  await expect(topics.locator('optgroup[label="QA lead"]')).toHaveCount(1);
+  await page.getByRole('radio', { name: /Tester/ }).click();
+  await expect(topics.locator('option', { hasText: 'Lead: strategy' })).toHaveCount(0);
+  await page.getByRole('radio', { name: /QA lead/ }).click();
+  await page.goto('/#/interview');
+  await expect(page.getByRole('radio', { name: /QA lead/ })).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByLabel('Topic').locator('option', { hasText: /^QA lead/ })).toHaveCount(1);
+});
+
+test('"Wrong last time" only offers questions answered wrongly', async ({ page }) => {
+  await page.goto('/#/study');
+  await expect(page.getByRole('button', { name: 'Start' })).toBeEnabled();
+  await page.getByLabel('Include').selectOption('wrong');
+  await expect(page.getByRole('button', { name: 'Start' })).toBeDisabled();
+  await expect(page.getByText('No questions match these filters')).toBeVisible();
 });
 
 test('answering the last exam question first does not finish the exam', async ({ page }) => {
