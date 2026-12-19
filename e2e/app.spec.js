@@ -152,3 +152,16 @@ test('Profile shows level, badges and stats; old #/stats links still work', asyn
   await page.goto('/#/stats');
   await expect(page.getByRole('heading', { name: 'Guest tester' })).toBeVisible();
 });
+
+test('track switcher filters topics and is remembered', async ({ page }) => {
+  await page.goto('/#/study');
+  await page.getByRole('radio', { name: /Game QA/ }).click();
+  const topics = page.getByLabel('Topic');
+  await expect(topics.locator('option', { hasText: 'Game testing' })).toHaveCount(1);
+  await expect(topics.locator('option', { hasText: 'API & HTTP' })).toHaveCount(0);
+  await page.goto('/#/interview');
+  await expect(page.getByRole('radio', { name: /Game QA/ })).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByLabel('Topic').locator('option', { hasText: 'Game QA' })).toHaveCount(1);
+  await page.getByRole('radio', { name: /Web & software/ }).click();
+  await expect(page.getByLabel('Topic').locator('option', { hasText: 'Game QA' })).toHaveCount(0);
+});

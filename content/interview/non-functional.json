@@ -1,6 +1,7 @@
 {
   "category": "Non-functional",
   "order": 7,
+  "track": "shared",
   "cards": [
     {
       "id": "iq-non-functional-001",

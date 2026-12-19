@@ -2,31 +2,37 @@ import { useState } from 'react';
 import { CARDS, CARD_CATEGORIES } from '../lib/content.js';
 import { progress, useProgress } from '../lib/progress.js';
 import { shuffle } from '../lib/util.js';
+import { TrackSwitcher, useTrack, inTrack } from '../lib/track.jsx';
 
 const WEIGHT = { again: 0, ok: 1, good: 2 };
 
 export default function Cards() {
   const p = useProgress();
+  const track = useTrack();
   const [topic, setTopic] = useState('all');
   const [deck, setDeck] = useState(null);
+  const cats = CARD_CATEGORIES.filter((c) => inTrack(c, track));
+  const all = CARDS.filter((c) => inTrack(c, track));
+  const chosen = cats.some((c) => c.name === topic) ? topic : 'all';
 
   if (!deck) {
     return (
       <>
         <h2>Interview questions</h2>
         <p className="lead">Say your answer out loud (or write it), then reveal the key points. Rate yourself honestly: "Again" cards come first next time.</p>
+        <TrackSwitcher />
         <div className="bar">
           <label htmlFor="ct">Topic</label>
-          <select id="ct" value={topic} onChange={(e) => setTopic(e.target.value)}>
-            <option value="all">All ({CARDS.length})</option>
-            {CARD_CATEGORIES.map((c) => (
-              <option key={c} value={c}>{c} ({CARDS.filter((x) => x.category === c).length})</option>
+          <select id="ct" value={chosen} onChange={(e) => setTopic(e.target.value)}>
+            <option value="all">All ({all.length})</option>
+            {cats.map((c) => (
+              <option key={c.name} value={c.name}>{c.name} ({CARDS.filter((x) => x.category === c.name).length})</option>
             ))}
           </select>
           <button
             className="btn"
             onClick={() => {
-              const list = CARDS.filter((x) => topic === 'all' || x.category === topic);
+              const list = all.filter((x) => chosen === 'all' || x.category === chosen);
               const w = (c) => WEIGHT[p.cards[c.id]] ?? 1;
               setDeck({ list: shuffle(list).sort((a, b) => w(a) - w(b)), i: 0, open: false });
             }}

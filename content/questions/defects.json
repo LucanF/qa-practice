@@ -1,6 +1,7 @@
 {
   "category": "Defect management",
   "order": 6,
+  "track": "shared",
   "description": "Bug reports, severity vs priority, triage and the defect life cycle.",
   "syllabus": "ISTQB CTFL v4.0 – Chapter 5.5",
   "questions": [

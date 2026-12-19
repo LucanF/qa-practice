@@ -1,6 +1,7 @@
 {
   "category": "Static testing",
   "order": 3,
+  "track": "shared",
   "description": "Reviews, inspections, static analysis and finding defects without running code.",
   "syllabus": "ISTQB CTFL v4.0 – Chapter 3",
   "questions": [

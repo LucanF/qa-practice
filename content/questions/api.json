@@ -1,6 +1,7 @@
 {
   "category": "API & HTTP",
   "order": 15,
+  "track": "web",
   "description": "HTTP methods, status codes, REST principles, authentication and what to check in API tests.",
   "syllabus": "General practice",
   "questions": [

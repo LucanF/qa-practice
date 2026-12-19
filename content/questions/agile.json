@@ -1,6 +1,7 @@
 {
   "category": "Agile testing",
   "order": 8,
+  "track": "shared",
   "description": "Scrum events, Definition of Done, three amigos, BDD, TDD and testing in iterations.",
   "syllabus": "ISTQB CTFL Agile Tester / CTFL v4.0",
   "questions": [

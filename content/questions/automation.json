@@ -1,6 +1,7 @@
 {
   "category": "Automation basics",
   "order": 9,
+  "track": "shared",
   "description": "Choosing what to automate, flaky tests, locators, page objects, CI and test data.",
   "syllabus": "ISTQB CTAL-TAE (concepts) / general practice",
   "questions": [

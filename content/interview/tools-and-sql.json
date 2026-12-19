@@ -1,6 +1,7 @@
 {
   "category": "SQL & tools",
   "order": 5,
+  "track": "web",
   "cards": [
     {
       "id": "iq-tools-and-sql-001",

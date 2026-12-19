@@ -1,6 +1,7 @@
 {
   "category": "Test management",
   "order": 5,
+  "track": "shared",
   "description": "Planning, estimation, risk-based testing, monitoring, reporting and configuration management.",
   "syllabus": "ISTQB CTFL v4.0 – Chapter 5",
   "questions": [

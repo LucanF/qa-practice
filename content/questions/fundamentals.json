@@ -1,6 +1,7 @@
 {
   "category": "Fundamentals",
   "order": 1,
+  "track": "shared",
   "description": "What testing is, why it matters, the seven principles, the test process and key terms.",
   "syllabus": "ISTQB CTFL v4.0 – Chapter 1",
   "questions": [

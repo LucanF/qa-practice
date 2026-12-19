@@ -1,6 +1,7 @@
 {
   "category": "Test design techniques",
   "order": 4,
+  "track": "shared",
   "description": "Equivalence partitioning, boundary values, decision tables, state transitions, white-box, experience-based and collaboration-based techniques.",
   "syllabus": "ISTQB CTFL v4.0 – Chapter 4",
   "questions": [

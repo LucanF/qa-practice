@@ -1,6 +1,7 @@
 {
   "category": "Test design",
   "order": 3,
+  "track": "shared",
   "cards": [
     {
       "id": "iq-test-design-001",

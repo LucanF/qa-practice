@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { TrackSwitcher, useTrack, inTrack } from '../lib/track.jsx';
 import { QUESTIONS, CATEGORIES } from '../lib/content.js';
 import { progress, useProgress } from '../lib/progress.js';
 import { shuffle, LETTERS } from '../lib/util.js';
@@ -29,11 +30,17 @@ const isCorrect = (it) => it.pick !== null && it.order[it.pick] === it.q.answer;
 
 function Setup({ mode, onStart }) {
   const p = useProgress();
+  const track = useTrack();
   const [topic, setTopic] = useState('all');
   const [count, setCount] = useState(20);
+  const cats = CATEGORIES.filter((c) => inTrack(c, track));
+  const all = QUESTIONS.filter((q) => inTrack(q, track));
+  useEffect(() => {
+    if (topic !== 'all' && !cats.some((c) => c.name === topic)) setTopic('all');
+  }, [track]); // eslint-disable-line react-hooks/exhaustive-deps
   const [instant, setInstant] = useState(true);
   const [seconds, setSeconds] = useState(60);
-  const pool = (t) => QUESTIONS.filter((q) => t === 'all' || q.category === t);
+  const pool = (t) => all.filter((q) => t === 'all' || q.category === t);
 
   const start = () => {
     let list = shuffle(pool(topic));
@@ -49,11 +56,12 @@ function Setup({ mode, onStart }) {
           ? 'One correct answer per question. Answers are shuffled every time, so you learn the content, not the letter.'
           : 'See the explanation right after each answer. Use the keyboard: 1–4 or A–D to answer, Enter for next.'}
       </p>
+      <TrackSwitcher />
       <div className="bar">
         <label htmlFor="topic">Topic</label>
         <select id="topic" value={topic} onChange={(e) => setTopic(e.target.value)}>
-          <option value="all">All topics ({QUESTIONS.length})</option>
-          {CATEGORIES.map((c) => (
+          <option value="all">All topics ({all.length})</option>
+          {cats.map((c) => (
             <option key={c.name} value={c.name}>{c.name} ({c.count})</option>
           ))}
         </select>
@@ -83,7 +91,7 @@ function Setup({ mode, onStart }) {
       </div>
       {mode === 'study' && (
         <div className="rows">
-          {CATEGORIES.map((c) => {
+          {cats.map((c) => {
             const list = pool(c.name);
             const done = list.filter((q) => p.seen[q.id] && p.wrong[q.id] !== 1).length;
             return (

@@ -1,6 +1,7 @@
 {
   "category": "Accessibility",
   "order": 12,
+  "track": "shared",
   "description": "WCAG principles, keyboard and screen reader testing, contrast and accessible forms.",
   "syllabus": "WCAG 2.2 / European Accessibility Act",
   "questions": [

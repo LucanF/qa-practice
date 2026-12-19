@@ -1,6 +1,7 @@
 {
   "category": "Automation",
   "order": 8,
+  "track": "shared",
   "cards": [
     {
       "id": "iq-automation-001",

@@ -1,6 +1,7 @@
 {
   "category": "About you",
   "order": 1,
+  "track": "shared",
   "cards": [
     {
       "id": "iq-about-you-001",

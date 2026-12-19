@@ -1,6 +1,7 @@
 {
   "category": "Tool support",
   "order": 7,
+  "track": "shared",
   "description": "Kinds of test tools, benefits and risks of tools and how to introduce them.",
   "syllabus": "ISTQB CTFL v4.0 – Chapter 6",
   "questions": [

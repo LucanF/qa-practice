@@ -1,6 +1,7 @@
 {
   "category": "Domain: payments",
   "order": 17,
+  "track": "web",
   "description": "Realistic fintech scenarios: double charges, limits, refunds, card data and money rounding.",
   "syllabus": "Scenario practice",
   "questions": [

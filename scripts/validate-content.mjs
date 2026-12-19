@@ -30,6 +30,7 @@ let questions = 0;
 for (const [file, data] of load('questions')) {
   if (!data) continue;
   if (!isText(data.category)) fail(file, 'missing "category"');
+  if (data.track !== undefined && !['web', 'game', 'shared'].includes(data.track)) fail(file, '"track" must be "web", "game" or "shared"');
   if (!Array.isArray(data.questions) || !data.questions.length) fail(file, '"questions" must be a non-empty array');
   for (const q of data.questions || []) {
     uniqueId(file, q.id);
@@ -47,6 +48,7 @@ let cards = 0;
 for (const [file, data] of load('interview')) {
   if (!data) continue;
   if (!isText(data.category)) fail(file, 'missing "category"');
+  if (data.track !== undefined && !['web', 'game', 'shared'].includes(data.track)) fail(file, '"track" must be "web", "game" or "shared"');
   for (const c of data.cards || []) {
     uniqueId(file, c.id);
     if (!isText(c.question)) fail(file, `${c.id}: missing "question"`);
