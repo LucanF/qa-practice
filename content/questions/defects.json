@@ -1,0 +1,104 @@
+{
+  "category": "Defect management",
+  "order": 6,
+  "description": "Bug reports, severity vs priority, triage and the defect life cycle.",
+  "syllabus": "ISTQB CTFL v4.0 – Chapter 5.5",
+  "questions": [
+    {
+      "id": "defects-001",
+      "question": "In defect triage meetings, what is the primary objective?",
+      "options": [
+        "To identify root causes and prevent future defects",
+        "To review, prioritise, assign and decide how to resolve defects",
+        "To verify that all reported defects are reproducible",
+        "To negotiate timelines with development"
+      ],
+      "answer": 1,
+      "explanation": "Triage sorts incoming bugs: is it valid, how severe and urgent, who fixes it, when. Root cause analysis is a separate activity."
+    },
+    {
+      "id": "defects-002",
+      "question": "A typo in the company logo on the home page is a classic example of:",
+      "options": [
+        "High severity, high priority",
+        "Low severity, high priority",
+        "Low severity, low priority",
+        "High severity, low priority"
+      ],
+      "answer": 1,
+      "explanation": "Severity = technical impact (small). Priority = business urgency (high: brand image on the main page)."
+    },
+    {
+      "id": "defects-003",
+      "question": "The app crashes on a settings screen almost nobody uses, in an old version being retired next week. This is:",
+      "options": [
+        "High severity, low priority",
+        "Low severity, high priority",
+        "Low severity, low priority",
+        "High severity, high priority"
+      ],
+      "answer": 0,
+      "explanation": "A crash is high severity. Rarely used and about to be retired means low priority."
+    },
+    {
+      "id": "defects-004",
+      "question": "Which of these is NOT essential in a good bug report?",
+      "options": [
+        "Steps to reproduce",
+        "Expected vs actual result",
+        "Environment, build and device details",
+        "The tester's opinion of the developer"
+      ],
+      "answer": 3,
+      "explanation": "A good report has a clear title, environment, preconditions, numbered steps, expected vs actual, severity/priority and evidence."
+    },
+    {
+      "id": "defects-005",
+      "question": "A developer marks your bug 'Cannot reproduce'. What is the best first step?",
+      "options": [
+        "Close the bug",
+        "Re-check it, add more detail (exact data, environment, logs, video) and discuss with the developer",
+        "Escalate to the manager immediately",
+        "Reopen it without comment"
+      ],
+      "answer": 1,
+      "explanation": "Collaborate: reproduce again, compare environments and data, attach evidence, pair with the developer."
+    },
+    {
+      "id": "defects-006",
+      "question": "After a developer fixes a bug and sets it to 'Resolved', what does the tester do next?",
+      "options": [
+        "Close it immediately",
+        "Retest; if it works move to Verified/Closed, otherwise Reopen",
+        "Delete it",
+        "Move it back to New"
+      ],
+      "answer": 1,
+      "explanation": "New → Open → In progress → Resolved → Retest → Verified/Closed, or Reopened. Other end states: Rejected, Duplicate, Deferred."
+    },
+    {
+      "id": "defects-007",
+      "question": "Which bug title is the most useful?",
+      "options": [
+        "Checkout broken",
+        "Bug in payment",
+        "Checkout: 'Pay' button stays disabled after entering a valid card on Safari 17",
+        "Please fix ASAP"
+      ],
+      "answer": 2,
+      "explanation": "A good title says what, where and under which condition, so triage can understand it without opening the ticket."
+    },
+    {
+      "id": "defects-008",
+      "question": "What is the main purpose of root cause analysis on defects?",
+      "options": [
+        "To find why defects were introduced so similar defects can be prevented",
+        "To decide who to blame",
+        "To close defects faster",
+        "To increase the number of defects found"
+      ],
+      "answer": 0,
+      "explanation": "RCA (e.g. 5 Whys, fishbone diagrams) looks for process causes such as unclear requirements or missing reviews, and leads to process improvement."
+    }
+  ]
+}

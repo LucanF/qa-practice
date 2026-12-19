@@ -1,0 +1,92 @@
+{
+  "category": "Web testing",
+  "order": 14,
+  "description": "Forms, carts, DevTools, storage, cookies and cross-browser testing.",
+  "syllabus": "General practice",
+  "questions": [
+    {
+      "id": "web-001",
+      "question": "When testing a web form with required fields, what is the most important capability to verify?",
+      "options": [
+        "The field has a red asterisk next to the label",
+        "The form prevents submission and shows an error message when required fields are empty",
+        "The field label is bold",
+        "The field has placeholder text"
+      ],
+      "answer": 1,
+      "explanation": "Functional behaviour beats cosmetics: the system must block invalid submission and tell the user why."
+    },
+    {
+      "id": "web-002",
+      "question": "You're testing a shopping cart. What is critical to verify?",
+      "options": [
+        "The cart icon is in the top right corner",
+        "When item quantities change, subtotal and total recalculate correctly",
+        "The cart page has a friendly design",
+        "Items link to their product page"
+      ],
+      "answer": 1,
+      "explanation": "Money calculations are the highest-risk part of a cart. Prefer the functional, business-critical option over cosmetic ones."
+    },
+    {
+      "id": "web-003",
+      "question": "In browser DevTools, which tab shows the API calls a page makes and their status codes?",
+      "options": [
+        "Elements",
+        "Console",
+        "Network",
+        "Sources"
+      ],
+      "answer": 2,
+      "explanation": "Network: requests, status, headers, payload, response, timing. Console: JS errors. Application: cookies and storage. Elements: DOM/CSS."
+    },
+    {
+      "id": "web-004",
+      "question": "What is the difference between localStorage and sessionStorage?",
+      "options": [
+        "No difference",
+        "localStorage persists after the browser is closed; sessionStorage is cleared when the tab closes",
+        "sessionStorage is sent to the server with every request",
+        "localStorage is encrypted"
+      ],
+      "answer": 1,
+      "explanation": "Neither is sent to the server automatically; cookies are."
+    },
+    {
+      "id": "web-005",
+      "question": "Cross-browser testing primarily checks:",
+      "options": [
+        "That the backend works",
+        "That the application looks and behaves consistently across browsers and versions",
+        "Server load",
+        "API contracts"
+      ],
+      "answer": 1,
+      "explanation": "Combine it with responsive testing. Pairwise helps pick browser × OS combinations."
+    },
+    {
+      "id": "web-006",
+      "question": "A user double-clicks the 'Place order' button. What should you verify?",
+      "options": [
+        "Only one order is created (button disabled while processing and/or server-side duplicate protection)",
+        "Two orders are created",
+        "The page reloads",
+        "The button changes colour"
+      ],
+      "answer": 0,
+      "explanation": "Double submission is a classic bug. Check both the UI and the backend (idempotency)."
+    },
+    {
+      "id": "web-007",
+      "question": "What does a 'Copy as cURL' from the Network tab help with?",
+      "options": [
+        "Reproducing the exact request outside the browser and attaching it to a bug report",
+        "Copying the page design",
+        "Clearing the cache",
+        "Translating the page"
+      ],
+      "answer": 0,
+      "explanation": "Developers can replay the request instantly, and you can modify it to test edge cases."
+    }
+  ]
+}

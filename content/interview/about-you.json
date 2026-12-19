@@ -1,0 +1,34 @@
+{
+  "category": "About you",
+  "order": 1,
+  "cards": [
+    {
+      "id": "iq-about-you-001",
+      "question": "Tell us about yourself and your QA experience.",
+      "keyPoints": [
+        "Two minutes, structured: current role → what you test (web, mobile, API) → tools (Jira, Postman, SQL, DevTools…) → one concrete achievement → why this role",
+        "Mention the domain you know (payments, e-commerce, games…) and the process you worked in (Scrum, sprint length, team size)",
+        "End with why this company and product interest you"
+      ]
+    },
+    {
+      "id": "iq-about-you-002",
+      "question": "Why do you want to work on this product?",
+      "keyPoints": [
+        "Show you researched the product: who uses it, what problem it solves, recent news",
+        "Connect it to your experience: similar domain, similar platforms, similar risks",
+        "Say what quality means for its users (money, safety, accessibility, speed)"
+      ]
+    },
+    {
+      "id": "iq-about-you-003",
+      "question": "Tell me about a bug you are proud of finding.",
+      "keyPoints": [
+        "Use STAR: Situation, Task, Action, Result",
+        "Explain how you found it (technique, curiosity, data), not just what it was",
+        "Quantify the impact it would have had in production",
+        "Mention what changed afterwards (a new test, a process improvement)"
+      ]
+    }
+  ]
+}

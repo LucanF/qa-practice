@@ -1,0 +1,71 @@
+{
+  "category": "Test design",
+  "order": 3,
+  "cards": [
+    {
+      "id": "iq-test-design-001",
+      "question": "Write test cases for a login page.",
+      "keyPoints": [
+        "Positive: valid email and password; remember me; login after logout",
+        "Negative: wrong password, unregistered email, empty fields, invalid email format",
+        "Boundary: min/max field lengths",
+        "Security: password masked, lockout after N attempts, generic error message, SQL/XSS input, HTTPS, session expiry",
+        "UI/UX: tab order, Enter submits, clear errors, responsive, accessible labels",
+        "Other: forgot password, paste into password field, case sensitivity, leading/trailing spaces, multiple devices"
+      ]
+    },
+    {
+      "id": "iq-test-design-002",
+      "question": "How would you test a 'balance and transactions' screen in a banking or wallet app?",
+      "keyPoints": [
+        "Functional: balance matches the backend; transactions show correct amount, merchant, date and status; sorting, filtering, pull to refresh",
+        "Data: new transactions appear; refunds and declines shown correctly; currency and decimals; empty state",
+        "Non-functional: load time with many transactions, offline and poor network, session timeout",
+        "Security: can't see another user's data (change the id in the API → 403/404), card numbers masked",
+        "Compatibility: OS versions, screen sizes, dark mode, languages"
+      ]
+    },
+    {
+      "id": "iq-test-design-003",
+      "question": "How would you test a card payment at a point of sale?",
+      "keyPoints": [
+        "Happy path: sufficient balance → approved, balance decreases by the exact amount",
+        "Insufficient balance: declined (or split payment if supported)",
+        "Boundaries: amount = balance, balance − 0.01, daily and per-transaction limits",
+        "Card states: active, blocked, expired, not activated, wrong PIN, PIN lockout",
+        "Failures: timeout, network loss, duplicate tap → no double debit; reversal",
+        "Reporting: transaction in history, notifications, merchant settlement"
+      ]
+    },
+    {
+      "id": "iq-test-design-004",
+      "question": "Explain equivalence partitioning and boundary value analysis with an example.",
+      "keyPoints": [
+        "EP: split inputs into classes treated the same, test one per class. Age 18–65: <18 invalid, 18–65 valid, >65 invalid",
+        "BVA: bugs hide at edges; test boundaries and neighbours: 17, 18, 65, 66 (3-value adds 19, 64)",
+        "Use them together: EP picks the classes, BVA the edge values"
+      ]
+    },
+    {
+      "id": "iq-test-design-005",
+      "question": "Test a pen, an elevator or a vending machine.",
+      "keyPoints": [
+        "Ask questions first: who is the user, what are the requirements?",
+        "Functional: it does its main job (writes, moves between floors, gives the right product and change)",
+        "Boundary and negative: maximum weight, exact change vs no change, out-of-stock item",
+        "Non-functional: usability, durability, safety, performance, accessibility",
+        "Show structure: categories first, then examples; they assess your thinking"
+      ]
+    },
+    {
+      "id": "iq-test-design-006",
+      "question": "How do you design tests for a feature with many configuration options?",
+      "keyPoints": [
+        "List parameters and values; identify constraints between them",
+        "Use pairwise / combinatorial testing to reduce combinations",
+        "Add specific tests for high-risk combinations and known customer setups",
+        "Use decision tables where options change behaviour"
+      ]
+    }
+  ]
+}

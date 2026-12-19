@@ -1,0 +1,99 @@
+{
+  "category": "Process",
+  "order": 2,
+  "cards": [
+    {
+      "id": "iq-process-001",
+      "question": "Walk me through your testing process when a new user story arrives.",
+      "keyPoints": [
+        "Refinement: read the story, ask questions, clarify acceptance criteria and edge cases (shift-left)",
+        "Design: write test conditions and cases using EP, BVA, decision tables; prepare test data",
+        "Execute when the build is on the QA environment: smoke, detailed tests, then exploratory",
+        "Report bugs with clear steps and evidence; retest fixes; run regression on impacted areas",
+        "Confirm the story meets the Definition of Done and the acceptance criteria"
+      ]
+    },
+    {
+      "id": "iq-process-002",
+      "question": "What is the difference between severity and priority? Give an example of each combination.",
+      "keyPoints": [
+        "Severity = impact on the system. Priority = urgency of fixing (business decision)",
+        "High S, high P: payment fails for everyone",
+        "High S, low P: crash in a rarely used legacy screen",
+        "Low S, high P: wrong company name or logo on the home page",
+        "Low S, low P: misaligned text in a footer"
+      ]
+    },
+    {
+      "id": "iq-process-003",
+      "question": "How do you write a good bug report?",
+      "keyPoints": [
+        "Clear, specific title (what + where + when)",
+        "Environment: build, environment, browser/device, OS, user/account",
+        "Preconditions and numbered steps to reproduce",
+        "Expected vs actual result",
+        "Severity, priority and evidence (screenshot, video, console/network log, request and response)",
+        "One bug per ticket; check for duplicates first"
+      ]
+    },
+    {
+      "id": "iq-process-004",
+      "question": "How would you test when there are no written requirements?",
+      "keyPoints": [
+        "Talk to PO, BA and developers; look at similar features, the existing app, competitors and user expectations",
+        "Use exploratory testing with charters and take notes",
+        "Write down your assumptions and get them confirmed",
+        "Focus on risk: money, data, security, main user flows"
+      ]
+    },
+    {
+      "id": "iq-process-005",
+      "question": "A developer says your bug is 'works as designed'. What do you do?",
+      "keyPoints": [
+        "Stay factual: re-check the requirement and reproduce again",
+        "Show evidence and the user impact",
+        "If the spec is unclear, involve the PO or BA to decide; that's their call",
+        "Document the decision in the ticket"
+      ]
+    },
+    {
+      "id": "iq-process-006",
+      "question": "What is regression testing and how do you decide what to include?",
+      "keyPoints": [
+        "Re-testing existing functionality to make sure changes didn't break it",
+        "Select by impact analysis of the change, critical business flows, areas with past bugs, integrations",
+        "Keep a maintained regression suite; good candidates for automation",
+        "With little time, prioritise by risk and communicate what wasn't covered"
+      ]
+    },
+    {
+      "id": "iq-process-007",
+      "question": "What are entry and exit criteria? Give examples.",
+      "keyPoints": [
+        "Entry: build deployed and smoke-passed, environment and test data ready, stories meet the Definition of Ready",
+        "Exit: planned tests executed, coverage target met, no open critical/high bugs (or agreed workaround), test summary report and sign-off"
+      ]
+    },
+    {
+      "id": "iq-process-008",
+      "question": "Explain the Scrum events and QA's role in each.",
+      "keyPoints": [
+        "Planning: estimate including testing effort, flag risks",
+        "Daily: progress and blockers (environment down, build missing)",
+        "Refinement: ask questions, clarify acceptance criteria early",
+        "Review: demo, confirm acceptance",
+        "Retrospective: suggest process improvements"
+      ]
+    },
+    {
+      "id": "iq-process-009",
+      "question": "How do you decide when to stop testing?",
+      "keyPoints": [
+        "Exit criteria met: planned tests run, coverage target reached, no open critical/high bugs",
+        "Risk is at a level stakeholders accept",
+        "Deadline or budget reached, with remaining risk communicated clearly",
+        "The rate of new defects has dropped"
+      ]
+    }
+  ]
+}

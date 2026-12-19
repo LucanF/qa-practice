@@ -1,0 +1,26 @@
+{
+  "category": "Automation",
+  "order": 8,
+  "cards": [
+    {
+      "id": "iq-automation-001",
+      "question": "How do you decide what to automate?",
+      "keyPoints": [
+        "Automate what is repeated often, stable, deterministic and high value (regression, smoke, data-heavy checks)",
+        "Prefer the lowest level that gives confidence (unit/API before UI)",
+        "Don't automate one-off checks, unstable features or things needing human judgement",
+        "Consider the maintenance cost, not only the time saved"
+      ]
+    },
+    {
+      "id": "iq-automation-002",
+      "question": "A test is flaky. How do you deal with it?",
+      "keyPoints": [
+        "Reproduce: run it many times, in CI conditions, and collect traces, logs and screenshots",
+        "Common causes: fixed sleeps, race conditions, shared test data, order dependence, unstable environment",
+        "Fix the root cause (explicit waits, isolated data); quarantine only temporarily with a ticket",
+        "Track flakiness so the suite stays trustworthy"
+      ]
+    }
+  ]
+}

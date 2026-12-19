@@ -1,0 +1,200 @@
+{
+  "category": "Fundamentals",
+  "order": 1,
+  "description": "What testing is, why it matters, the seven principles, the test process and key terms.",
+  "syllabus": "ISTQB CTFL v4.0 – Chapter 1",
+  "questions": [
+    {
+      "id": "fundamentals-001",
+      "question": "What is the difference between retesting and regression testing?",
+      "options": [
+        "Retesting verifies a specific defect fix works; regression testing checks that changes did not break something that used to work",
+        "Retesting is performed on failed test cases, regression testing only on previously passed tests",
+        "Retesting is done by developers, regression testing by QA",
+        "Retesting focuses on changed code, regression testing only on unchanged code"
+      ],
+      "answer": 0,
+      "explanation": "Retesting (confirmation testing) re-runs the failed case to confirm the fix. Regression testing checks that the change did not break existing behaviour elsewhere."
+    },
+    {
+      "id": "fundamentals-002",
+      "question": "What does \"shift-left testing\" refer to?",
+      "options": [
+        "Moving testing activities earlier in the development lifecycle to find defects sooner",
+        "Involving developers in writing and executing test cases alongside QA",
+        "Starting test planning and design during the requirements phase",
+        "Prioritizing unit testing over integration and system testing"
+      ],
+      "answer": 0,
+      "explanation": "Shift-left is the general principle: test earlier (to the left on the timeline) because defects are cheaper to fix early. The other options are examples of it, not the definition."
+    },
+    {
+      "id": "fundamentals-003",
+      "question": "Who is primarily responsible for performing User Acceptance Testing (UAT)?",
+      "options": [
+        "Senior QA team members who understand business requirements",
+        "Business analysts who wrote the requirements",
+        "End users or business stakeholders representing end users",
+        "Product owners in collaboration with the QA team"
+      ],
+      "answer": 2,
+      "explanation": "UAT is done by the people who will use or own the system to confirm it fits their needs. QA can support and prepare data, but does not own UAT."
+    },
+    {
+      "id": "fundamentals-004",
+      "question": "Which statement best describes the difference between verification and validation?",
+      "options": [
+        "Verification: are we building the product right? Validation: are we building the right product?",
+        "Verification is done by users, validation by testers",
+        "Verification is dynamic testing, validation is static testing",
+        "They are synonyms"
+      ],
+      "answer": 0,
+      "explanation": "Verification checks against the specification. Validation checks against real user needs and the intended use."
+    },
+    {
+      "id": "fundamentals-005",
+      "question": "What is the relationship between an error, a defect and a failure?",
+      "options": [
+        "They mean the same thing",
+        "A human error (mistake) introduces a defect (bug) in an artifact, which may cause a failure when executed",
+        "A failure causes an error, which causes a defect",
+        "A defect is found in production, a failure in testing"
+      ],
+      "answer": 1,
+      "explanation": "Error/mistake (human) → defect/bug/fault (in code or a document) → failure (observed wrong behaviour at runtime). Not every defect causes a failure."
+    },
+    {
+      "id": "fundamentals-006",
+      "question": "Which of these is one of the seven testing principles?",
+      "options": [
+        "Exhaustive testing is possible with enough automation",
+        "Testing shows the presence of defects, not their absence",
+        "Defects are spread evenly across modules",
+        "If no bugs are found, the software is ready"
+      ],
+      "answer": 1,
+      "explanation": "The seven principles: testing shows presence of defects; exhaustive testing is impossible; early testing saves time and money; defects cluster together; tests wear out (pesticide paradox); testing is context dependent; absence-of-defects fallacy."
+    },
+    {
+      "id": "fundamentals-007",
+      "question": "The 'pesticide paradox' (tests wear out) means:",
+      "options": [
+        "Running the same tests over and over eventually stops finding new defects",
+        "Fixing one bug always creates another",
+        "Automated tests are more effective than manual ones",
+        "Testing too early wastes time"
+      ],
+      "answer": 0,
+      "explanation": "Repeated identical tests stop finding new bugs. The fix is to review, update and add tests and test data regularly."
+    },
+    {
+      "id": "fundamentals-008",
+      "question": "What is the difference between smoke testing and sanity testing?",
+      "options": [
+        "Smoke: broad, shallow check that a build is stable enough to test; sanity: narrow, focused check that a specific fix or feature works",
+        "Smoke is done in production, sanity in test",
+        "Sanity is always automated, smoke is manual",
+        "There is no difference"
+      ],
+      "answer": 0,
+      "explanation": "Smoke = does it start and do the main flows work on a new build? Sanity = a quick targeted check after a small change, before deeper regression."
+    },
+    {
+      "id": "fundamentals-009",
+      "question": "Black-box testing is based on:",
+      "options": [
+        "The internal code structure",
+        "Requirements and specifications, without looking at the code",
+        "The database schema only",
+        "Developer unit tests"
+      ],
+      "answer": 1,
+      "explanation": "Black-box uses inputs and expected outputs from the specification. White-box is based on code structure. Grey-box uses some knowledge of internals."
+    },
+    {
+      "id": "fundamentals-010",
+      "question": "What is the main focus of non-functional testing?",
+      "options": [
+        "What the system does",
+        "How well the system does it: performance, security, usability, reliability, compatibility",
+        "Only the user interface",
+        "Only database correctness"
+      ],
+      "answer": 1,
+      "explanation": "Functional = what the system does. Non-functional = how well it does it (ISO 25010 quality characteristics such as performance efficiency, security, usability, reliability, compatibility)."
+    },
+    {
+      "id": "fundamentals-011",
+      "question": "In a typical test process, which activity comes directly after test planning?",
+      "options": [
+        "Test completion",
+        "Test analysis and test design",
+        "Test execution",
+        "Requirement sign-off"
+      ],
+      "answer": 1,
+      "explanation": "CTFL v4.0 test activities: planning, monitoring and control, analysis, design, implementation, execution, completion. Analysis answers 'what to test', design answers 'how to test'."
+    },
+    {
+      "id": "fundamentals-012",
+      "question": "Which is the BEST description of a test basis?",
+      "options": [
+        "The body of knowledge used as the basis for test analysis and design, such as requirements, user stories or designs",
+        "The tools used to run tests",
+        "The minimum number of test cases required",
+        "The environment where tests are executed"
+      ],
+      "answer": 0,
+      "explanation": "The test basis is the source you derive test conditions from: requirements, user stories, acceptance criteria, designs, code, risk analysis."
+    },
+    {
+      "id": "fundamentals-013",
+      "question": "What does 'the absence-of-defects fallacy' warn about?",
+      "options": [
+        "Finding and fixing many defects does not guarantee the system meets user needs",
+        "Every system has exactly one hidden defect",
+        "Defects cannot exist in static artifacts",
+        "Testing can prove a system has no defects"
+      ],
+      "answer": 0,
+      "explanation": "A system can be thoroughly verified and still be the wrong product. Validation against user needs is required too."
+    },
+    {
+      "id": "fundamentals-014",
+      "question": "Which is an example of a test oracle?",
+      "options": [
+        "A source used to determine the expected result, such as a specification or a previous version of the system",
+        "A tool that generates random input",
+        "The person who writes the test plan",
+        "A defect tracking system"
+      ],
+      "answer": 0,
+      "explanation": "A test oracle tells you what the correct result should be: requirements, a legacy system, a calculator, a domain expert."
+    },
+    {
+      "id": "fundamentals-015",
+      "question": "What is the main goal of the 'whole team approach'?",
+      "options": [
+        "Everyone in the team shares responsibility for quality, and testers collaborate closely with developers and business",
+        "Testers work alone at the end of each sprint",
+        "Developers no longer need to test",
+        "Only the test manager decides what to test"
+      ],
+      "answer": 0,
+      "explanation": "In the whole team approach (common in Agile), quality is everyone's responsibility; testers bring their skills into refinement, pairing and automation."
+    },
+    {
+      "id": "fundamentals-016",
+      "question": "Which pair correctly describes 'independence of testing'?",
+      "options": [
+        "Higher independence finds different defects but can cause isolation from the development team",
+        "Independence always slows the project down and has no benefits",
+        "Only external testers can be independent",
+        "Developers testing their own code gives the highest independence"
+      ],
+      "answer": 0,
+      "explanation": "Independent testers bring different perspectives and biases. The downside is possible isolation, communication gaps and developers losing a sense of responsibility for quality."
+    }
+  ]
+}

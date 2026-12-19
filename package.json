@@ -1,0 +1,28 @@
+{
+  "name": "qa-practice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free, open-source practice app for QA engineers: ISTQB-aligned quizzes, interview questions and an API testing lab.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run validate && npm run postman && vite build",
+    "preview": "vite preview",
+    "validate": "node scripts/validate-content.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "postman": "node scripts/build-postman.mjs"
+  },
+  "dependencies": {
+    "firebase": "^13.5.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.0"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "category": "API",
+  "order": 4,
+  "cards": [
+    {
+      "id": "iq-api-001",
+      "question": "How do you test a REST API?",
+      "keyPoints": [
+        "Read the contract (OpenAPI/Swagger): endpoints, parameters, auth, schemas, status codes",
+        "Happy path: correct status, body values and schema, headers, response time",
+        "Negative: missing or invalid token (401), other user's data (403/404), missing or invalid fields (400/422), not found (404), wrong method (405), wrong content type (415)",
+        "Boundaries and data: min/max lengths, special characters, nulls, large payloads",
+        "Side effects: verify via GET or the database that data changed; idempotency of PUT and DELETE",
+        "Tooling: environments and variables, pre-request scripts for tokens, assertions, collection runner/Newman in CI"
+      ]
+    },
+    {
+      "id": "iq-api-002",
+      "question": "Explain the common HTTP status codes.",
+      "keyPoints": [
+        "200 OK, 201 Created, 202 Accepted, 204 No Content",
+        "301/302 redirects, 304 Not Modified",
+        "400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 405 Method Not Allowed, 409 Conflict, 415 Unsupported Media Type, 422 Unprocessable, 429 Too Many Requests",
+        "500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable, 504 Gateway Timeout"
+      ]
+    },
+    {
+      "id": "iq-api-003",
+      "question": "What is the difference between PUT, PATCH and POST? What does idempotent mean?",
+      "keyPoints": [
+        "POST: create or action, not idempotent",
+        "PUT: replace the full resource, idempotent",
+        "PATCH: partial update",
+        "Idempotent: repeating the request gives the same final state (GET, PUT, DELETE)",
+        "Payments: POST with an idempotency key so retries don't charge twice"
+      ]
+    },
+    {
+      "id": "iq-api-004",
+      "question": "What is authentication vs authorization, and how do you test them?",
+      "keyPoints": [
+        "Authentication: who are you? Failure → 401",
+        "Authorization: what are you allowed to do? Failure → 403",
+        "Test without a token, with an expired or tampered token, with a lower-role user, and by changing ids to another user's resource (IDOR)"
+      ]
+    },
+    {
+      "id": "iq-api-005",
+      "question": "What's the difference between happy path and negative API tests? Give examples.",
+      "keyPoints": [
+        "Happy path: valid input, expected success (201 on create, 200 on read)",
+        "Negative: invalid input or state, expected controlled failure with a helpful error (400, 401, 403, 404, 409, 422)",
+        "A negative test passes when the API fails correctly: right status, clear message, no side effects, no leaked internals",
+        "Never accept a 500 for bad input: it means unhandled errors"
+      ]
+    }
+  ]
+}

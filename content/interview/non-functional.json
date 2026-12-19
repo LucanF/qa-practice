@@ -1,0 +1,50 @@
+{
+  "category": "Non-functional",
+  "order": 7,
+  "cards": [
+    {
+      "id": "iq-non-functional-001",
+      "question": "How would you plan a performance test for an online shop before Black Friday?",
+      "keyPoints": [
+        "Agree goals: expected peak users/orders per minute, response-time thresholds (p95), error rate",
+        "Build a realistic load model: user journeys mix (browse, search, cart, checkout), think time, test data",
+        "Run load (expected peak), stress (beyond peak) and spike tests; a soak test if time allows",
+        "Use a production-like environment; monitor servers, database and third parties",
+        "Report results vs thresholds, bottlenecks and recommendations; re-test after fixes"
+      ]
+    },
+    {
+      "id": "iq-non-functional-002",
+      "question": "How do you test a web page for accessibility?",
+      "keyPoints": [
+        "Automated scan (axe, Lighthouse, WAVE) for quick wins",
+        "Keyboard only: reach every control, visible focus, logical order, no traps",
+        "Screen reader (NVDA, VoiceOver): headings, labels, alt text, announcements",
+        "Zoom to 200% and 400%, check reflow; check colour contrast and that colour isn't the only signal",
+        "Forms: labels, error messages linked to fields; test against WCAG 2.2 AA"
+      ]
+    },
+    {
+      "id": "iq-non-functional-003",
+      "question": "What would you check in a mobile app that a web tester might miss?",
+      "keyPoints": [
+        "Interruptions: calls, notifications, background/foreground, screen lock",
+        "Networks: offline, slow, switching Wi-Fi ↔ mobile mid-action",
+        "Permissions: grant, deny, revoke later",
+        "Install, update from older versions, uninstall; device fragmentation and OS versions",
+        "Battery, storage, orientation, deep links, push notifications"
+      ]
+    },
+    {
+      "id": "iq-non-functional-004",
+      "question": "Which basic security checks can a manual tester do?",
+      "keyPoints": [
+        "Access control: change ids, call admin endpoints as a normal user, try actions after logout",
+        "Input: XSS and SQL injection payloads in fields and parameters",
+        "Authentication: lockout, password rules, session expiry, generic error messages",
+        "Data exposure: no stack traces, secrets or full card numbers in responses, logs or URLs",
+        "HTTPS everywhere, cookie flags (HttpOnly, Secure, SameSite)"
+      ]
+    }
+  ]
+}

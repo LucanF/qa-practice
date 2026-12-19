@@ -1,0 +1,50 @@
+{
+  "category": "Concepts",
+  "order": 6,
+  "cards": [
+    {
+      "id": "iq-concepts-001",
+      "question": "What is the test pyramid and where does manual testing fit?",
+      "keyPoints": [
+        "Many fast unit tests at the base, fewer integration/API tests, few UI/E2E tests at the top",
+        "Manual testing adds most value in exploratory testing, usability, new features and complex scenarios; repetitive regression is the best candidate for automation"
+      ]
+    },
+    {
+      "id": "iq-concepts-002",
+      "question": "Smoke vs sanity vs regression testing?",
+      "keyPoints": [
+        "Smoke: broad, shallow check that a new build is stable enough to test",
+        "Sanity: narrow check that a specific fix or change works",
+        "Regression: wide check that existing features still work after changes"
+      ]
+    },
+    {
+      "id": "iq-concepts-003",
+      "question": "What is shift-left testing and how have you applied it?",
+      "keyPoints": [
+        "Testing activities move earlier in the lifecycle because early defects are cheaper",
+        "Examples: reviewing requirements in refinement, writing tests before code is ready, testing APIs before the UI exists, three amigos sessions"
+      ]
+    },
+    {
+      "id": "iq-concepts-004",
+      "question": "What is a test strategy vs a test plan vs a test case?",
+      "keyPoints": [
+        "Strategy: high-level approach for the organisation or product (levels, types, tools, risk approach)",
+        "Plan: for a specific project or release: scope, schedule, resources, environments, entry/exit criteria, risks",
+        "Test case: id, title, preconditions, steps, data, expected result"
+      ]
+    },
+    {
+      "id": "iq-concepts-005",
+      "question": "What is static testing and why does it matter?",
+      "keyPoints": [
+        "Examining work products without running them: reviews, walkthroughs, inspections, static analysis",
+        "Finds ambiguities, omissions and contradictions before they become code",
+        "Much cheaper than finding the same defect after release",
+        "Complements dynamic testing; it doesn't replace it"
+      ]
+    }
+  ]
+}

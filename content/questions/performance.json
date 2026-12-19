@@ -1,0 +1,128 @@
+{
+  "category": "Performance testing",
+  "order": 10,
+  "description": "Load, stress, spike, soak, metrics like percentiles and throughput, and bottlenecks.",
+  "syllabus": "ISTQB CT-PT (concepts)",
+  "questions": [
+    {
+      "id": "performance-001",
+      "question": "Which test checks how the system behaves under a sudden, very large increase in users (e.g. a ticket sale opening)?",
+      "options": [
+        "Soak test",
+        "Spike test",
+        "Smoke test",
+        "Unit test"
+      ],
+      "answer": 1,
+      "explanation": "Spike testing applies a sudden burst of load and checks the system copes and recovers."
+    },
+    {
+      "id": "performance-002",
+      "question": "What is a soak (endurance) test designed to find?",
+      "options": [
+        "Problems that appear only after running for a long time, such as memory leaks or connection pool exhaustion",
+        "Spelling mistakes",
+        "Broken links",
+        "Security vulnerabilities"
+      ],
+      "answer": 0,
+      "explanation": "Run a realistic load for hours or days and watch memory, connections, disk and response times drift."
+    },
+    {
+      "id": "performance-003",
+      "question": "Why is the 95th percentile (p95) response time often more useful than the average?",
+      "options": [
+        "It shows the experience of the slowest 5% of users, which averages hide",
+        "It is always lower than the average",
+        "It is easier to calculate",
+        "It ignores errors"
+      ],
+      "answer": 0,
+      "explanation": "A few very slow requests barely move the average but hurt real users. SLAs are often defined on p95 or p99."
+    },
+    {
+      "id": "performance-004",
+      "question": "What does 'throughput' mean in performance testing?",
+      "options": [
+        "The number of requests or transactions processed per unit of time",
+        "The time for one request",
+        "The number of users logged in",
+        "The size of the database"
+      ],
+      "answer": 0,
+      "explanation": "Throughput (e.g. requests per second) together with response time and error rate describes performance under load."
+    },
+    {
+      "id": "performance-005",
+      "question": "What is 'think time' in a load test script?",
+      "options": [
+        "A pause that simulates the time a real user spends between actions",
+        "The time the server takes to respond",
+        "The time to write the script",
+        "The time the test runner needs to start"
+      ],
+      "answer": 0,
+      "explanation": "Without think time, a few virtual users produce unrealistic load. Realistic scenarios also need realistic data and user mixes."
+    },
+    {
+      "id": "performance-006",
+      "question": "During a load test, response times rise sharply while the database CPU is at 100% and app servers are mostly idle. The likely bottleneck is:",
+      "options": [
+        "The application servers",
+        "The database (slow queries, missing indexes or locking)",
+        "The load generator",
+        "The user's browser"
+      ],
+      "answer": 1,
+      "explanation": "Correlate response times with resource metrics. A saturated resource with idle neighbours usually points to the bottleneck."
+    },
+    {
+      "id": "performance-007",
+      "question": "Which is the BEST environment for meaningful performance results?",
+      "options": [
+        "A developer laptop",
+        "An environment as close to production as possible in size, configuration and data volume",
+        "Production during peak hours without warning",
+        "Any environment, results scale linearly"
+      ],
+      "answer": 1,
+      "explanation": "Results from a much smaller environment cannot be extrapolated reliably. Data volume matters a lot for database performance."
+    },
+    {
+      "id": "performance-008",
+      "question": "What is a performance baseline?",
+      "options": [
+        "A reference measurement used to compare future results and detect regressions",
+        "The maximum number of users ever",
+        "The first bug found",
+        "A type of stress test"
+      ],
+      "answer": 0,
+      "explanation": "Record a baseline, then compare each release to it. Automating lightweight performance checks in CI catches regressions early."
+    },
+    {
+      "id": "performance-009",
+      "question": "Which front-end metric measures when the largest visible element has rendered?",
+      "options": [
+        "Largest Contentful Paint (LCP)",
+        "Time to First Byte (TTFB)",
+        "Cumulative Layout Shift (CLS)",
+        "Interaction to Next Paint (INP)"
+      ],
+      "answer": 0,
+      "explanation": "Core Web Vitals: LCP (loading), INP (responsiveness) and CLS (visual stability). TTFB measures server response start."
+    },
+    {
+      "id": "performance-010",
+      "question": "What should a performance test report clearly state?",
+      "options": [
+        "Goals and acceptance thresholds, the load model, environment, results versus thresholds, bottlenecks found and recommendations",
+        "Only that the test passed",
+        "Only the tool used",
+        "Only the maximum number of users"
+      ],
+      "answer": 0,
+      "explanation": "Numbers without context (load model, environment, thresholds) are hard to act on."
+    }
+  ]
+}

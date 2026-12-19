@@ -1,0 +1,40 @@
+{
+  "category": "SQL & tools",
+  "order": 5,
+  "cards": [
+    {
+      "id": "iq-tools-and-sql-001",
+      "question": "Write a query: the top 5 customers by total amount spent in December 2026.",
+      "keyPoints": [
+        "SELECT customer_id, SUM(amount) AS total",
+        "FROM transactions",
+        "WHERE created_at >= '2026-12-01' AND created_at < '2027-01-01'",
+        "GROUP BY customer_id",
+        "ORDER BY total DESC",
+        "LIMIT 5;  (SQL Server: SELECT TOP 5 …)"
+      ]
+    },
+    {
+      "id": "iq-tools-and-sql-002",
+      "question": "How do you use browser DevTools while testing?",
+      "keyPoints": [
+        "Network: API calls, status codes, payloads, timing; copy as cURL for bug reports",
+        "Console: JavaScript errors to attach to bugs",
+        "Application: cookies, localStorage, sessionStorage; clear storage",
+        "Elements: inspect and edit the DOM, check hidden fields",
+        "Device toolbar and throttling: emulate mobile sizes and slow networks"
+      ]
+    },
+    {
+      "id": "iq-tools-and-sql-003",
+      "question": "Which tools have you used and for what?",
+      "keyPoints": [
+        "Jira / Azure DevOps for stories and bugs; Xray, Zephyr or TestRail for test cases",
+        "Postman / Swagger for APIs",
+        "An SQL client (DBeaver, SSMS) to verify data",
+        "DevTools, Charles/Fiddler for traffic",
+        "Confluence for documentation; Git basics; automation exposure (Playwright, Cypress, Selenium) as a plus"
+      ]
+    }
+  ]
+}

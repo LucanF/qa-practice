@@ -1,0 +1,104 @@
+{
+  "category": "Mobile testing",
+  "order": 13,
+  "description": "Interruptions, networks, permissions, devices, app stores and mobile-specific risks.",
+  "syllabus": "ISTQB CT-MAT (concepts)",
+  "questions": [
+    {
+      "id": "mobile-001",
+      "question": "Which is specific to mobile app testing compared to web?",
+      "options": [
+        "Checking button labels",
+        "Interruptions (calls, notifications), network switching, permissions, battery, orientation, background/foreground",
+        "Checking spelling",
+        "Testing login"
+      ],
+      "answer": 1,
+      "explanation": "Also: install, update and uninstall, OS versions, screen sizes, push notifications, deep links and store builds."
+    },
+    {
+      "id": "mobile-002",
+      "question": "What does responsive design testing verify?",
+      "options": [
+        "How fast the application responds",
+        "How the layout adapts to different screen sizes and orientations",
+        "How quickly users complete tasks",
+        "The application's uptime"
+      ],
+      "answer": 1,
+      "explanation": "'Responsive' means the layout adapts to the viewport. Speed is performance testing."
+    },
+    {
+      "id": "mobile-003",
+      "question": "Which is the difference between a native, a hybrid and a mobile web app?",
+      "options": [
+        "Native is built for one platform with its SDK; hybrid wraps web code in a native shell; mobile web runs in the browser",
+        "They are all the same",
+        "Hybrid apps run only on tablets",
+        "Mobile web apps must be installed from the store"
+      ],
+      "answer": 0,
+      "explanation": "The type affects which tools you use and which platform-specific risks apply."
+    },
+    {
+      "id": "mobile-004",
+      "question": "How should you choose which devices to test on?",
+      "options": [
+        "Use analytics and market data to cover the most used OS versions, screen sizes and manufacturers, plus key edge cases",
+        "Only the newest iPhone",
+        "Every device ever made",
+        "Only emulators"
+      ],
+      "answer": 0,
+      "explanation": "Combine real devices for key models, emulators/simulators for breadth, and cloud device farms (BrowserStack, Sauce Labs, Firebase Test Lab)."
+    },
+    {
+      "id": "mobile-005",
+      "question": "A user starts a payment, gets a phone call, and returns to the app 2 minutes later. What should you verify?",
+      "options": [
+        "The app resumes in a consistent state: the payment is either completed or safely recoverable, with no duplicate charge",
+        "The app plays a sound",
+        "The app closes",
+        "Nothing, calls are out of scope"
+      ],
+      "answer": 0,
+      "explanation": "Interruption testing: calls, SMS, notifications, low battery, switching apps, locking the screen."
+    },
+    {
+      "id": "mobile-006",
+      "question": "What should you check when the app asks for camera permission and the user denies it?",
+      "options": [
+        "The app explains why it needs it, keeps working where possible, and lets the user grant it later",
+        "The app crashes",
+        "The app asks again in a loop",
+        "The app deletes user data"
+      ],
+      "answer": 0,
+      "explanation": "Test grant, deny, 'only this time', and revoking permission in system settings while the app is running."
+    },
+    {
+      "id": "mobile-007",
+      "question": "Which network conditions should a mobile app be tested under?",
+      "options": [
+        "Wi-Fi, 4G/5G, slow 3G, offline, and switching between them mid-action",
+        "Only fast Wi-Fi",
+        "Only offline",
+        "Only Ethernet"
+      ],
+      "answer": 0,
+      "explanation": "Look for timeouts, retries, offline messages, data sync and no data loss when the connection drops."
+    },
+    {
+      "id": "mobile-008",
+      "question": "Why test app UPDATES and not only fresh installs?",
+      "options": [
+        "Existing users upgrade with existing data, settings and sessions, which can break with migrations",
+        "Updates are always safe",
+        "Fresh installs are rare",
+        "App stores test updates for you"
+      ],
+      "answer": 0,
+      "explanation": "Test upgrading from the previous versions in use: data migration, logged-in sessions, cached data, and feature flags."
+    }
+  ]
+}

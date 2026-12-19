@@ -1,0 +1,104 @@
+{
+  "category": "Tool support",
+  "order": 7,
+  "description": "Kinds of test tools, benefits and risks of tools and how to introduce them.",
+  "syllabus": "ISTQB CTFL v4.0 – Chapter 6",
+  "questions": [
+    {
+      "id": "tool-support-001",
+      "question": "Which is a realistic BENEFIT of test automation?",
+      "options": [
+        "Less repetitive manual work and more consistent, repeatable execution",
+        "No more test maintenance",
+        "Finding all defects",
+        "No need for skilled testers"
+      ],
+      "answer": 0,
+      "explanation": "Benefits: saves time on repetitive work, consistency, objective measurements, faster feedback. It does not remove maintenance or the need for skills."
+    },
+    {
+      "id": "tool-support-002",
+      "question": "Which is a common RISK of introducing a test tool?",
+      "options": [
+        "Unrealistic expectations about what the tool can do and underestimating the effort to maintain tests",
+        "Tests become more consistent",
+        "Faster feedback",
+        "Better reporting"
+      ],
+      "answer": 0,
+      "explanation": "Other risks: vendor going out of business, poor support, tool not compatible with your platform, over-reliance on the tool."
+    },
+    {
+      "id": "tool-support-003",
+      "question": "What should an organisation do FIRST when introducing a new test tool?",
+      "options": [
+        "Buy enterprise licences for everyone",
+        "Run a pilot project to evaluate the tool in the real context",
+        "Automate every existing test case at once",
+        "Stop manual testing"
+      ],
+      "answer": 1,
+      "explanation": "A pilot shows how the tool fits processes and infrastructure, what the real costs and benefits are, and what standards are needed before a wider rollout."
+    },
+    {
+      "id": "tool-support-004",
+      "question": "Jira, Azure DevOps or YouTrack are primarily used in testing as:",
+      "options": [
+        "Defect and test management tools",
+        "Performance testing tools",
+        "Static analysis tools",
+        "Database clients"
+      ],
+      "answer": 0,
+      "explanation": "They track work items and defects, often with add-ons (Xray, Zephyr, TestRail integration) for test cases and runs."
+    },
+    {
+      "id": "tool-support-005",
+      "question": "JMeter, k6, Gatling and Locust are examples of:",
+      "options": [
+        "Unit testing frameworks",
+        "Performance and load testing tools",
+        "Accessibility checkers",
+        "Requirement management tools"
+      ],
+      "answer": 1,
+      "explanation": "These tools generate load and measure response times and throughput."
+    },
+    {
+      "id": "tool-support-006",
+      "question": "Which tool category runs automated checks on every commit and reports the result back to the team?",
+      "options": [
+        "CI/CD pipelines such as GitHub Actions, GitLab CI or Jenkins",
+        "Spreadsheets",
+        "Screen recorders",
+        "Wikis"
+      ],
+      "answer": 0,
+      "explanation": "Continuous integration runs builds and tests automatically, giving fast feedback and enabling continuous delivery."
+    },
+    {
+      "id": "tool-support-007",
+      "question": "Containers and virtualisation (e.g. Docker) help testing mainly by:",
+      "options": [
+        "Providing consistent, reproducible test environments that are quick to create and destroy",
+        "Writing test cases automatically",
+        "Replacing test data",
+        "Removing the need for monitoring"
+      ],
+      "answer": 0,
+      "explanation": "Environments as code reduce 'works on my machine' problems and make parallel test environments cheap."
+    },
+    {
+      "id": "tool-support-008",
+      "question": "Which tool helps you inspect and modify HTTP traffic between a mobile app and its backend?",
+      "options": [
+        "A proxy such as Charles, Fiddler or mitmproxy",
+        "A linter",
+        "A spreadsheet",
+        "A code coverage tool"
+      ],
+      "answer": 0,
+      "explanation": "Debugging proxies show requests and responses and can throttle, rewrite or replay them, which is very useful for mobile and API testing."
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "category": "Test management",
+  "order": 5,
+  "description": "Planning, estimation, risk-based testing, monitoring, reporting and configuration management.",
+  "syllabus": "ISTQB CTFL v4.0 – Chapter 5",
+  "questions": [
+    {
+      "id": "test-management-001",
+      "question": "In risk-based testing, what should be tested first?",
+      "options": [
+        "Features with the highest business value to stakeholders",
+        "Features with the highest risk level (likelihood × impact)",
+        "Features with the most complex implementation",
+        "Features that are easiest to automate"
+      ],
+      "answer": 1,
+      "explanation": "Risk level = likelihood of failure × impact of failure. The highest risk goes first."
+    },
+    {
+      "id": "test-management-002",
+      "question": "What is a Requirements Traceability Matrix (RTM) used for?",
+      "options": [
+        "Tracking developer hours",
+        "Mapping requirements to test cases (and defects) to show coverage",
+        "Listing environments",
+        "Storing passwords for test accounts"
+      ],
+      "answer": 1,
+      "explanation": "Traceability shows each requirement is covered by tests and supports impact analysis when a requirement changes."
+    },
+    {
+      "id": "test-management-003",
+      "question": "Which of these is a typical exit criterion?",
+      "options": [
+        "The test environment is ready",
+        "All critical and high defects are fixed or have an agreed workaround, and planned tests are executed",
+        "Test cases are written",
+        "The developer says it's done"
+      ],
+      "answer": 1,
+      "explanation": "Entry criteria = what must be true to start. Exit criteria (Definition of Done) = when to stop: coverage reached, no open critical bugs, sign-off."
+    },
+    {
+      "id": "test-management-004",
+      "question": "You have one day before release and not enough time for the full regression suite. What is the best approach?",
+      "options": [
+        "Skip testing",
+        "Select tests by risk (critical flows, changed areas, historically buggy areas) and report what was not covered",
+        "Run tests in alphabetical order",
+        "Ask developers to test"
+      ],
+      "answer": 1,
+      "explanation": "Risk-based selection plus transparency: stakeholders can then make an informed go/no-go decision."
+    },
+    {
+      "id": "test-management-005",
+      "question": "What does a test plan typically contain?",
+      "options": [
+        "Only the list of test cases",
+        "Scope, approach, resources, schedule, environments, entry/exit criteria, risks and deliverables",
+        "Source code",
+        "Bug reports"
+      ],
+      "answer": 1,
+      "explanation": "A plan describes objectives, scope, approach, roles, schedule, environments, tools, entry/exit criteria, risks and mitigations."
+    },
+    {
+      "id": "test-management-006",
+      "question": "Which is a PRODUCT risk rather than a PROJECT risk?",
+      "options": [
+        "The test environment will be delivered late",
+        "A calculation may give wrong results to customers",
+        "A key tester may leave the team",
+        "The budget may be cut"
+      ],
+      "answer": 1,
+      "explanation": "Product risks are about the quality of the product (wrong calculations, poor performance). Project risks threaten the project itself (delays, staffing, budget, tools)."
+    },
+    {
+      "id": "test-management-007",
+      "question": "Which estimation technique uses the knowledge of experts who estimate independently and then converge?",
+      "options": [
+        "Wideband Delphi (e.g. Planning Poker)",
+        "Ratio-based estimation",
+        "Extrapolation",
+        "Three-point estimation"
+      ],
+      "answer": 0,
+      "explanation": "Wideband Delphi and its Agile variant Planning Poker gather independent expert estimates and discuss differences until consensus."
+    },
+    {
+      "id": "test-management-008",
+      "question": "Using three-point estimation with optimistic = 2, most likely = 5, pessimistic = 14 days, what is the estimate E = (a + 4m + b) / 6?",
+      "options": [
+        "5 days",
+        "6 days",
+        "7 days",
+        "8 days"
+      ],
+      "answer": 1,
+      "explanation": "(2 + 4×5 + 14) / 6 = 36 / 6 = 6 days. The standard deviation is (b − a) / 6 = 2 days."
+    },
+    {
+      "id": "test-management-009",
+      "question": "What is the main purpose of test monitoring and control?",
+      "options": [
+        "Gathering information on test progress and taking corrective actions when needed",
+        "Writing test scripts",
+        "Fixing defects",
+        "Approving the budget"
+      ],
+      "answer": 0,
+      "explanation": "Monitoring collects metrics (progress, coverage, defects). Control uses them to steer: reprioritise, change the schedule, add resources."
+    },
+    {
+      "id": "test-management-010",
+      "question": "Why is configuration management important for testing?",
+      "options": [
+        "It makes sure all test items and testware are uniquely identified and version-controlled, so results are reproducible",
+        "It replaces defect management",
+        "It is only needed for hardware",
+        "It speeds up test execution"
+      ],
+      "answer": 0,
+      "explanation": "You must know exactly which build, configuration and test version produced a result, otherwise defects cannot be reproduced or traced."
+    },
+    {
+      "id": "test-management-011",
+      "question": "In the testing quadrants model, which quadrant contains technology-facing tests that critique the product (e.g. performance, security)?",
+      "options": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "answer": 3,
+      "explanation": "Q1: unit/component (tech, support team). Q2: functional/story tests (business, support). Q3: exploratory/usability/UAT (business, critique). Q4: performance, security and other non-functional (tech, critique)."
+    },
+    {
+      "id": "test-management-012",
+      "question": "What should a test progress report include?",
+      "options": [
+        "Progress against plan, key metrics, blocking issues, risks and next steps",
+        "Only the number of test cases written",
+        "Personal opinions about developers",
+        "Only the defects found yesterday"
+      ],
+      "answer": 0,
+      "explanation": "Reports are tailored to the audience but typically show period, progress, deviations, impediments, metrics, new and changed risks, and planned work."
+    }
+  ]
+}

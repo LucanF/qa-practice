@@ -1,0 +1,104 @@
+{
+  "category": "Agile testing",
+  "order": 8,
+  "description": "Scrum events, Definition of Done, three amigos, BDD, TDD and testing in iterations.",
+  "syllabus": "ISTQB CTFL Agile Tester / CTFL v4.0",
+  "questions": [
+    {
+      "id": "agile-001",
+      "question": "In Scrum, the 'Definition of Done' is:",
+      "options": [
+        "The acceptance criteria of one story",
+        "A shared checklist every increment must meet (e.g. reviewed, tested, no open critical bugs, documented)",
+        "The sprint goal",
+        "The release date"
+      ],
+      "answer": 1,
+      "explanation": "Acceptance criteria are per story; the Definition of Done applies to all work items. QA usually helps shape it."
+    },
+    {
+      "id": "agile-002",
+      "question": "Which Scrum event is used to inspect the increment and get stakeholder feedback?",
+      "options": [
+        "Daily Scrum",
+        "Sprint Review",
+        "Sprint Retrospective",
+        "Backlog refinement"
+      ],
+      "answer": 1,
+      "explanation": "Review = what we built. Retrospective = how we worked. Daily = sync and impediments. Refinement = clarify upcoming stories, where QA asks questions early."
+    },
+    {
+      "id": "agile-003",
+      "question": "What is a 'three amigos' session?",
+      "options": [
+        "A meeting where business, development and testing perspectives discuss a story before it is built",
+        "A pair programming session",
+        "A three-person release approval",
+        "A retrospective format"
+      ],
+      "answer": 0,
+      "explanation": "Business (what problem), development (how to build it) and testing (what could go wrong) clarify a story together, often producing examples and acceptance criteria."
+    },
+    {
+      "id": "agile-004",
+      "question": "In Test-Driven Development (TDD), what is the order of steps?",
+      "options": [
+        "Write code, write test, refactor",
+        "Write a failing test, write just enough code to pass, refactor",
+        "Refactor, write test, write code",
+        "Write all tests at the end of the sprint"
+      ],
+      "answer": 1,
+      "explanation": "Red → Green → Refactor. TDD is developer-focused and drives design through small unit tests."
+    },
+    {
+      "id": "agile-005",
+      "question": "How does BDD differ from TDD?",
+      "options": [
+        "BDD expresses expected behaviour in business-readable language (Given/When/Then) shared by the whole team",
+        "BDD has no tests",
+        "BDD only applies to performance testing",
+        "They are identical"
+      ],
+      "answer": 0,
+      "explanation": "BDD focuses on behaviour and shared understanding; scenarios can be automated with tools like Cucumber. ATDD is similar, driven by acceptance tests."
+    },
+    {
+      "id": "agile-006",
+      "question": "Which is the BEST role for a tester during backlog refinement?",
+      "options": [
+        "Stay silent until code is ready",
+        "Ask questions, find ambiguities, suggest acceptance criteria and examples, and flag testability risks",
+        "Estimate only the testing tasks",
+        "Write the code"
+      ],
+      "answer": 1,
+      "explanation": "This is shift-left in practice: defects in stories are cheapest to fix before development starts."
+    },
+    {
+      "id": "agile-007",
+      "question": "What makes a user story 'testable'?",
+      "options": [
+        "It has clear acceptance criteria with observable, verifiable outcomes",
+        "It is longer than one page",
+        "It contains the database schema",
+        "It has been estimated"
+      ],
+      "answer": 0,
+      "explanation": "The T in INVEST. If you cannot tell when the story is done, you cannot test it."
+    },
+    {
+      "id": "agile-008",
+      "question": "In Agile, regression risk grows every sprint. The MOST common way to manage it is:",
+      "options": [
+        "Re-run every manual test every sprint",
+        "Maintain an automated regression suite that runs in CI, with manual effort focused on new and risky features",
+        "Skip regression testing",
+        "Only test at the end of the project"
+      ],
+      "answer": 1,
+      "explanation": "Automation handles repetitive checks; manual and exploratory testing focuses where human insight is needed."
+    }
+  ]
+}

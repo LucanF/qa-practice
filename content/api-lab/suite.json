@@ -1,0 +1,1110 @@
+{
+  "api": "ShopLite sandbox",
+  "basePath": "/api/v1",
+  "cases": [
+    {
+      "id": "lab-health-01",
+      "group": "Health",
+      "type": "happy",
+      "title": "Health check returns ok",
+      "request": {
+        "method": "GET",
+        "path": "/health"
+      },
+      "expect": {
+        "status": 200,
+        "body": {
+          "status": "ok"
+        }
+      },
+      "explanation": "The simplest smoke test: is the service up? Run it first in any suite."
+    },
+    {
+      "id": "lab-health-02",
+      "group": "Health",
+      "type": "negative",
+      "title": "Unsupported method on /health",
+      "request": {
+        "method": "POST",
+        "path": "/health"
+      },
+      "expect": {
+        "status": 405,
+        "headers": {
+          "Allow": "GET"
+        }
+      },
+      "explanation": "A known route with the wrong method returns 405, and the Allow header tells the client which methods exist."
+    },
+    {
+      "id": "lab-health-03",
+      "group": "Health",
+      "type": "negative",
+      "title": "Unknown route",
+      "request": {
+        "method": "GET",
+        "path": "/does-not-exist"
+      },
+      "expect": {
+        "status": 404,
+        "body": {
+          "error": "not_found"
+        }
+      },
+      "explanation": "Unknown routes return 404 with a JSON error, not an HTML page or a 500."
+    },
+    {
+      "id": "lab-auth-01",
+      "group": "Auth",
+      "type": "happy",
+      "title": "Login with valid credentials",
+      "request": {
+        "method": "POST",
+        "path": "/auth/login",
+        "body": {
+          "email": "alice@example.com",
+          "password": "Passw0rd!"
+        }
+      },
+      "expect": {
+        "status": 200,
+        "body": {
+          "token": {
+            "type": "string"
+          },
+          "tokenType": "Bearer",
+          "user.email": "alice@example.com",
+          "user.password": {
+            "exists": false
+          }
+        }
+      },
+      "explanation": "Besides the 200, check the response never exposes the password, and that a token comes back."
+    },
+    {
+      "id": "lab-auth-02",
+      "group": "Auth",
+      "type": "happy",
+      "title": "Email is case-insensitive",
+      "request": {
+        "method": "POST",
+        "path": "/auth/login",
+        "body": {
+          "email": "  ALICE@example.com ",
+          "password": "Passw0rd!"
+        }
+      },
+      "expect": {
+        "status": 200,
+        "body": {
+          "user.id": 1
+        }
+      },
+      "explanation": "Users type emails with capitals and spaces. Normalising them is expected behaviour worth a test."
+    },
+    {
+      "id": "lab-auth-03",
+      "group": "Auth",
+      "type": "negative",
+      "title": "Wrong password",
+      "request": {
+        "method": "POST",
+        "path": "/auth/login",
+        "body": {
+          "email": "alice@example.com",
+          "password": "wrong"
+        }
+      },
+      "expect": {
+        "status": 401,
+        "body": {
+          "error": "invalid_credentials",
+          "message": "Invalid email or password."
+        }
+      },
+      "explanation": "401 with a generic message. It must not say which part was wrong (user enumeration)."
+    },
+    {
+      "id": "lab-auth-04",
+      "group": "Auth",
+      "type": "negative",
+      "title": "Unknown email gets the same message",
+      "request": {
+        "method": "POST",
+        "path": "/auth/login",
+        "body": {
+          "email": "nobody@example.com",
+          "password": "Passw0rd!"
+        }
+      },
+      "expect": {
+        "status": 401,
+        "body": {
+          "message": "Invalid email or password."
+        }
+      },
+      "explanation": "Same status and same text as a wrong password, so attackers can not discover which emails are registered."
+    },
+    {
+      "id": "lab-auth-05",
+      "group": "Auth",
+      "type": "negative",
+      "title": "Missing password",
+      "request": {
+        "method": "POST",
+        "path": "/auth/login",
+        "body": {
+          "email": "alice@example.com"
+        }
+      },
+      "expect": {
+        "status": 400,
+        "body": {
+          "error": "validation_error",
+          "details.0.field": "password"
+        }
+      },
+      "explanation": "Missing required fields are a client error (400). A good API says which field is wrong."
+    },
+    {
+      "id": "lab-auth-06",
+      "group": "Auth",
+      "type": "negative",
+      "title": "Malformed JSON body",
+      "request": {
+        "method": "POST",
+        "path": "/auth/login",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"email\": \"alice@example.com\", "
+      },
+      "expect": {
+        "status": 400,
+        "body": {
+          "error": "malformed_json"
+        }
+      },
+      "explanation": "Broken JSON must give a 400, never a 500. Many APIs crash here: always include this test."
+    },
+    {
+      "id": "lab-auth-07",
+      "group": "Auth",
+      "type": "negative",
+      "title": "Wrong Content-Type",
+      "request": {
+        "method": "POST",
+        "path": "/auth/login",
+        "headers": {
+          "Content-Type": "text/plain"
+        },
+        "body": "email=alice@example.com&password=Passw0rd!"
+      },
+      "expect": {
+        "status": 415,
+        "body": {
+          "error": "unsupported_media_type"
+        }
+      },
+      "explanation": "415 Unsupported Media Type: the server only accepts application/json."
+    },
+    {
+      "id": "lab-auth-08",
+      "group": "Auth",
+      "type": "negative",
+      "title": "GET on a POST-only endpoint",
+      "request": {
+        "method": "GET",
+        "path": "/auth/login"
+      },
+      "expect": {
+        "status": 405,
+        "headers": {
+          "Allow": "POST"
+        }
+      },
+      "explanation": "Credentials must never travel in a GET query string. The endpoint rejects GET with 405."
+    },
+    {
+      "id": "lab-users-01",
+      "group": "Users",
+      "type": "happy",
+      "title": "Get my profile",
+      "request": {
+        "method": "GET",
+        "path": "/users/me",
+        "auth": "alice"
+      },
+      "expect": {
+        "status": 200,
+        "body": {
+          "email": "alice@example.com",
+          "role": "customer",
+          "password": {
+            "exists": false
+          }
+        }
+      },
+      "explanation": "Authenticated read. Check that sensitive fields are not returned."
+    },
+    {
+      "id": "lab-users-02",
+      "group": "Users",
+      "type": "negative",
+      "title": "No token",
+      "request": {
+        "method": "GET",
+        "path": "/users/me"
+      },
+      "expect": {
+        "status": 401,
+        "body": {
+          "error": "unauthorized"
+        }
+      },
+      "explanation": "No credentials → 401 (not authenticated)."
+    },
+    {
+      "id": "lab-users-03",
+      "group": "Users",
+      "type": "negative",
+      "title": "Expired token",
+      "request": {
+        "method": "GET",
+        "path": "/users/me",
+        "auth": "expired"
+      },
+      "expect": {
+        "status": 401,
+        "body": {
+          "error": "token_expired"
+        }
+      },
+      "explanation": "Expired tokens are rejected with 401. A specific error code lets the client refresh the token."
+    },
+    {
+      "id": "lab-users-04",
+      "group": "Users",
+      "type": "negative",
+      "title": "Token without the Bearer prefix",
+      "request": {
+        "method": "GET",
+        "path": "/users/me",
+        "headers": {
+          "Authorization": "tok_alice"
+        }
+      },
+      "expect": {
+        "status": 401
+      },
+      "explanation": "The Authorization header format matters: \"Bearer <token>\"."
+    },
+    {
+      "id": "lab-users-05",
+      "group": "Users",
+      "type": "negative",
+      "title": "Made-up token",
+      "request": {
+        "method": "GET",
+        "path": "/users/me",
+        "headers": {
+          "Authorization": "Bearer tok_hacker"
+        }
+      },
+      "expect": {
+        "status": 401,
+        "body": {
+          "error": "unauthorized"
+        }
+      },
+      "explanation": "Random or tampered tokens must be rejected."
+    },
+    {
+      "id": "lab-products-01",
+      "group": "Products (read)",
+      "type": "happy",
+      "title": "List all products",
+      "request": {
+        "method": "GET",
+        "path": "/products"
+      },
+      "expect": {
+        "status": 200,
+        "body": {
+          "items": {
+            "type": "array"
+          },
+          "total": 5,
+          "limit": 20
+        }
+      },
+      "explanation": "Check the shape (array of items, total, limit), not just the status."
+    },
+    {
+      "id": "lab-products-02",
+      "group": "Products (read)",
+      "type": "happy",
+      "title": "Filter by category",
+      "request": {
+        "method": "GET",
+        "path": "/products?category=home"
+      },
+      "expect": {
+        "status": 200,
+        "body": {
+          "total": 2,
+          "items.0.category": "home",
+          "items.1.category": "home"
+        }
+      },
+      "explanation": "Every returned item must match the filter, and the total must reflect the filter."
+    },
+    {
+      "id": "lab-products-03",
+      "group": "Products (read)",
+      "type": "happy",
+      "title": "Limit at the lower boundary (1)",
+      "request": {
+        "method": "GET",
+        "path": "/products?limit=1"
+      },
+      "expect": {
+        "status": 200,
+        "body": {
+          "limit": 1,
+          "items.1": {
+            "exists": false
+          }
+        }
+      },
+      "explanation": "Boundary value analysis on a query parameter: 1 is the smallest valid value."
+    },
+    {
+      "id": "lab-products-04",
+      "group": "Products (read)",
+      "type": "happy",
+      "title": "Limit at the upper boundary (50)",
+      "request": {
+        "method": "GET",
+        "path": "/products?limit=50"
+      },
+      "expect": {
+        "status": 200,
+        "body": {
+          "limit": 50
+        }
+      },
+      "explanation": "50 is the largest valid value."
+    },
+    {
+      "id": "lab-products-05",
+      "group": "Products (read)",
+      "type": "negative",
+      "title": "Limit just below the boundary (0)",
+      "request": {
+        "method": "GET",
+        "path": "/products?limit=0"
+      },
+      "expect": {
+        "status": 400,
+        "body": {
+          "error": "invalid_parameter"
+        }
+      },
+      "explanation": "0 is the first invalid value below the range."
+    },
+    {
+      "id": "lab-products-06",
+      "group": "Products (read)",
+      "type": "negative",
+      "title": "Limit just above the boundary (51)",
+      "request": {
+        "method": "GET",
+        "path": "/products?limit=51"
+      },
+      "expect": {
+        "status": 400,
+        "body": {
+          "error": "invalid_parameter"
+        }
+      },
+      "explanation": "51 is the first invalid value above the range."
+    },
+    {
+      "id": "lab-products-07",
+      "group": "Products (read)",
+      "type": "negative",
+      "title": "Limit is not a number",
+      "request": {
+        "method": "GET",
+        "path": "/products?limit=ten"
+      },
+      "expect": {
+        "status": 400
+      },
+      "explanation": "Wrong types in query parameters are a classic negative test."
+    },
+    {
+      "id": "lab-products-08",
+      "group": "Products (read)",
+      "type": "negative",
+      "title": "Unknown category",
+      "request": {
+        "method": "GET",
+        "path": "/products?category=toys"
+      },
+      "expect": {
+        "status": 400,
+        "body": {
+          "message": {
+            "contains": "electronics"
+          }
+        }
+      },
+      "explanation": "Good error messages tell the client which values are allowed."
+    },
+    {
+      "id": "lab-products-09",
+      "group": "Products (read)",
+      "type": "happy",
+      "title": "Get one product",
+      "request": {
+        "method": "GET",
+        "path": "/products/1"
+      },
+      "expect": {
+        "status": 200,
+        "body": {
+          "id": 1,
+          "name": "Mechanical keyboard",
+          "price": 89.9
+        }
+      },
+      "explanation": "Read by id and assert on the values, not only the status."
+    },
+    {
+      "id": "lab-products-10",
+      "group": "Products (read)",
+      "type": "negative",
+      "title": "Product that does not exist",
+      "request": {
+        "method": "GET",
+        "path": "/products/9999"
+      },
+      "expect": {
+        "status": 404,
+        "body": {
+          "error": "not_found"
+        }
+      },
+      "explanation": "A valid id format that matches nothing → 404."
+    },
+    {
+      "id": "lab-products-11",
+      "group": "Products (read)",
+      "type": "negative",
+      "title": "Invalid id format",
+      "request": {
+        "method": "GET",
+        "path": "/products/abc"
+      },
+      "expect": {
+        "status": 400
+      },
+      "explanation": "An id that can never be valid is a 400, not a 404 and definitely not a 500."
+    },
+    {
+      "id": "lab-products-12",
+      "group": "Products (read)",
+      "type": "negative",
+      "title": "SQL injection attempt in the id",
+      "request": {
+        "method": "GET",
+        "path": "/products/1%20OR%201=1"
+      },
+      "expect": {
+        "status": 400
+      },
+      "explanation": "Injection payloads must be rejected as invalid input, never executed or answered with a 500."
+    },
+    {
+      "id": "lab-products-13",
+      "group": "Products (write)",
+      "type": "happy",
+      "title": "Admin creates a product",
+      "request": {
+        "method": "POST",
+        "path": "/products",
+        "auth": "admin",
+        "body": {
+          "name": "Webcam HD",
+          "price": 49.99,
+          "category": "electronics",
+          "stock": 20
+        }
+      },
+      "expect": {
+        "status": 201,
+        "body": {
+          "id": 6,
+          "name": "Webcam HD"
+        },
+        "headers": {
+          "Location": "/api/v1/products/6"
+        }
+      },
+      "explanation": "201 Created with a Location header pointing to the new resource."
+    },
+    {
+      "id": "lab-products-14",
+      "group": "Products (write)",
+      "type": "happy",
+      "title": "Created product can be read back",
+      "before": [
+        {
+          "method": "POST",
+          "path": "/products",
+          "auth": "admin",
+          "body": {
+            "name": "Webcam HD",
+            "price": 49.99,
+            "category": "electronics",
+            "stock": 20
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/products/6"
+      },
+      "expect": {
+        "status": 200,
+        "body": {
+          "name": "Webcam HD",
+          "stock": 20
+        }
+      },
+      "explanation": "Verify side effects: after a create, a GET must return the same data."
+    },
+    {
+      "id": "lab-products-15",
+      "group": "Products (write)",
+      "type": "negative",
+      "title": "Customer tries to create a product",
+      "request": {
+        "method": "POST",
+        "path": "/products",
+        "auth": "alice",
+        "body": {
+          "name": "Webcam HD",
+          "price": 49.99,
+          "category": "electronics",
+          "stock": 20
+        }
+      },
+      "expect": {
+        "status": 403,
+        "body": {
+          "error": "forbidden"
+        }
+      },
+      "explanation": "Logged in but not allowed → 403. Always test write endpoints with a lower role."
+    },
+    {
+      "id": "lab-products-16",
+      "group": "Products (write)",
+      "type": "negative",
+      "title": "Create without a token",
+      "request": {
+        "method": "POST",
+        "path": "/products",
+        "body": {
+          "name": "Webcam HD",
+          "price": 49.99,
+          "category": "electronics",
+          "stock": 20
+        }
+      },
+      "expect": {
+        "status": 401
+      },
+      "explanation": "Not logged in → 401, checked before validation."
+    },
+    {
+      "id": "lab-products-17",
+      "group": "Products (write)",
+      "type": "negative",
+      "title": "Negative price",
+      "request": {
+        "method": "POST",
+        "path": "/products",
+        "auth": "admin",
+        "body": {
+          "name": "Broken item",
+          "price": -5,
+          "category": "home",
+          "stock": 1
+        }
+      },
+      "expect": {
+        "status": 422,
+        "body": {
+          "details.0.field": "price"
+        }
+      },
+      "explanation": "Well-formed JSON that breaks a business rule → 422 with details."
+    },
+    {
+      "id": "lab-products-18",
+      "group": "Products (write)",
+      "type": "negative",
+      "title": "Price sent as a string",
+      "request": {
+        "method": "POST",
+        "path": "/products",
+        "auth": "admin",
+        "body": {
+          "name": "Webcam HD",
+          "price": "49.99",
+          "category": "electronics",
+          "stock": 20
+        }
+      },
+      "expect": {
+        "status": 422,
+        "body": {
+          "details.0.field": "price"
+        }
+      },
+      "explanation": "Type checks: \"49.99\" (string) is not 49.99 (number)."
+    },
+    {
+      "id": "lab-products-19",
+      "group": "Products (write)",
+      "type": "negative",
+      "title": "Name longer than 100 characters",
+      "request": {
+        "method": "POST",
+        "path": "/products",
+        "auth": "admin",
+        "body": {
+          "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "price": 1,
+          "category": "office",
+          "stock": 1
+        }
+      },
+      "expect": {
+        "status": 422,
+        "body": {
+          "details.0.issue": "max 100 characters"
+        }
+      },
+      "explanation": "Boundary on string length: 100 is valid, 101 is not."
+    },
+    {
+      "id": "lab-products-20",
+      "group": "Products (write)",
+      "type": "happy",
+      "title": "Name of exactly 100 characters",
+      "request": {
+        "method": "POST",
+        "path": "/products",
+        "auth": "admin",
+        "body": {
+          "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "price": 1,
+          "category": "office",
+          "stock": 1
+        }
+      },
+      "expect": {
+        "status": 201
+      },
+      "explanation": "The valid side of the same boundary."
+    },
+    {
+      "id": "lab-products-21",
+      "group": "Products (write)",
+      "type": "negative",
+      "title": "Duplicate product name",
+      "request": {
+        "method": "POST",
+        "path": "/products",
+        "auth": "admin",
+        "body": {
+          "name": "coffee mug",
+          "price": 10,
+          "category": "home",
+          "stock": 3
+        }
+      },
+      "expect": {
+        "status": 409,
+        "body": {
+          "error": "conflict"
+        }
+      },
+      "explanation": "Conflicts with existing data → 409. Note the case-insensitive check."
+    },
+    {
+      "id": "lab-products-22",
+      "group": "Products (write)",
+      "type": "negative",
+      "title": "Body is an array",
+      "request": {
+        "method": "POST",
+        "path": "/products",
+        "auth": "admin",
+        "body": [
+          {
+            "name": "A",
+            "price": 1,
+            "category": "home",
+            "stock": 1
+          }
+        ]
+      },
+      "expect": {
+        "status": 400,
+        "body": {
+          "error": "invalid_body"
+        }
+      },
+      "explanation": "Unexpected JSON shapes should be rejected cleanly."
+    },
+    {
+      "id": "lab-products-23",
+      "group": "Products (write)",
+      "type": "happy",
+      "title": "PATCH updates only the given field",
+      "request": {
+        "method": "PATCH",
+        "path": "/products/4",
+        "auth": "admin",
+        "body": {
+          "price": 4.5
+        }
+      },
+      "expect": {
+        "status": 200,
+        "body": {
+          "price": 4.5,
+          "name": "Notebook A5",
+          "stock": 40
+        }
+      },
+      "explanation": "PATCH = partial update: the other fields stay unchanged."
+    },
+    {
+      "id": "lab-products-24",
+      "group": "Products (write)",
+      "type": "negative",
+      "title": "PUT with missing fields",
+      "request": {
+        "method": "PUT",
+        "path": "/products/4",
+        "auth": "admin",
+        "body": {
+          "price": 4.5
+        }
+      },
+      "expect": {
+        "status": 422
+      },
+      "explanation": "PUT replaces the whole resource, so all required fields must be present."
+    },
+    {
+      "id": "lab-products-25",
+      "group": "Products (write)",
+      "type": "happy",
+      "title": "Admin deletes a product",
+      "request": {
+        "method": "DELETE",
+        "path": "/products/5",
+        "auth": "admin"
+      },
+      "expect": {
+        "status": 204
+      },
+      "explanation": "204 No Content: success with an empty body."
+    },
+    {
+      "id": "lab-products-26",
+      "group": "Products (write)",
+      "type": "negative",
+      "title": "Deleted product is gone",
+      "before": [
+        {
+          "method": "DELETE",
+          "path": "/products/5",
+          "auth": "admin"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/products/5"
+      },
+      "expect": {
+        "status": 404
+      },
+      "explanation": "Check the side effect of the delete."
+    },
+    {
+      "id": "lab-products-27",
+      "group": "Products (write)",
+      "type": "negative",
+      "title": "Delete a product that does not exist",
+      "request": {
+        "method": "DELETE",
+        "path": "/products/9999",
+        "auth": "admin"
+      },
+      "expect": {
+        "status": 404
+      },
+      "explanation": "Deleting something missing → 404."
+    },
+    {
+      "id": "lab-orders-01",
+      "group": "Orders",
+      "type": "happy",
+      "title": "Place an order",
+      "request": {
+        "method": "POST",
+        "path": "/orders",
+        "auth": "alice",
+        "body": {
+          "productId": 1,
+          "quantity": 2
+        }
+      },
+      "expect": {
+        "status": 201,
+        "body": {
+          "quantity": 2,
+          "total": 179.8,
+          "status": "paid",
+          "userId": 1
+        }
+      },
+      "explanation": "Check the calculated total to the cent: 2 × 89.90 = 179.80."
+    },
+    {
+      "id": "lab-orders-02",
+      "group": "Orders",
+      "type": "happy",
+      "title": "Rounding of money totals",
+      "request": {
+        "method": "POST",
+        "path": "/orders",
+        "auth": "alice",
+        "body": {
+          "productId": 4,
+          "quantity": 3
+        }
+      },
+      "expect": {
+        "status": 201,
+        "body": {
+          "total": 12.75
+        }
+      },
+      "explanation": "3 × 4.25 = 12.75. Money calculations deserve explicit tests (floating point!)."
+    },
+    {
+      "id": "lab-orders-03",
+      "group": "Orders",
+      "type": "happy",
+      "title": "Same Idempotency-Key does not create a second order",
+      "before": [
+        {
+          "method": "POST",
+          "path": "/orders",
+          "auth": "alice",
+          "headers": {
+            "Idempotency-Key": "abc-123"
+          },
+          "body": {
+            "productId": 1,
+            "quantity": 1
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "path": "/orders",
+        "auth": "alice",
+        "headers": {
+          "Idempotency-Key": "abc-123"
+        },
+        "body": {
+          "productId": 1,
+          "quantity": 1
+        }
+      },
+      "expect": {
+        "status": 200,
+        "body": {
+          "id": 5002
+        },
+        "headers": {
+          "Idempotent-Replayed": "true"
+        }
+      },
+      "explanation": "A retry with the same key returns the original order instead of charging twice."
+    },
+    {
+      "id": "lab-orders-04",
+      "group": "Orders",
+      "type": "negative",
+      "title": "Quantity 0",
+      "request": {
+        "method": "POST",
+        "path": "/orders",
+        "auth": "alice",
+        "body": {
+          "productId": 1,
+          "quantity": 0
+        }
+      },
+      "expect": {
+        "status": 422,
+        "body": {
+          "details.0.field": "quantity"
+        }
+      },
+      "explanation": "Lower boundary of quantity (valid range 1–10)."
+    },
+    {
+      "id": "lab-orders-05",
+      "group": "Orders",
+      "type": "negative",
+      "title": "Quantity 11",
+      "request": {
+        "method": "POST",
+        "path": "/orders",
+        "auth": "alice",
+        "body": {
+          "productId": 2,
+          "quantity": 11
+        }
+      },
+      "expect": {
+        "status": 422
+      },
+      "explanation": "Upper boundary of quantity."
+    },
+    {
+      "id": "lab-orders-06",
+      "group": "Orders",
+      "type": "negative",
+      "title": "Out of stock",
+      "request": {
+        "method": "POST",
+        "path": "/orders",
+        "auth": "alice",
+        "body": {
+          "productId": 3,
+          "quantity": 1
+        }
+      },
+      "expect": {
+        "status": 409,
+        "body": {
+          "error": "out_of_stock"
+        }
+      },
+      "explanation": "The request is valid but conflicts with the current state (stock = 0) → 409."
+    },
+    {
+      "id": "lab-orders-07",
+      "group": "Orders",
+      "type": "negative",
+      "title": "Unknown product",
+      "request": {
+        "method": "POST",
+        "path": "/orders",
+        "auth": "alice",
+        "body": {
+          "productId": 777,
+          "quantity": 1
+        }
+      },
+      "expect": {
+        "status": 422
+      },
+      "explanation": "Referencing something that does not exist inside a body is usually a 422."
+    },
+    {
+      "id": "lab-orders-08",
+      "group": "Orders",
+      "type": "negative",
+      "title": "Order without login",
+      "request": {
+        "method": "POST",
+        "path": "/orders",
+        "body": {
+          "productId": 1,
+          "quantity": 1
+        }
+      },
+      "expect": {
+        "status": 401
+      },
+      "explanation": "Every protected endpoint needs a no-token test."
+    },
+    {
+      "id": "lab-orders-09",
+      "group": "Orders",
+      "type": "happy",
+      "title": "Owner reads their order",
+      "request": {
+        "method": "GET",
+        "path": "/orders/5001",
+        "auth": "bob"
+      },
+      "expect": {
+        "status": 200,
+        "body": {
+          "id": 5001,
+          "userId": 2
+        }
+      },
+      "explanation": "Bob owns order 5001."
+    },
+    {
+      "id": "lab-orders-10",
+      "group": "Orders",
+      "type": "negative",
+      "title": "Another user's order (IDOR)",
+      "request": {
+        "method": "GET",
+        "path": "/orders/5001",
+        "auth": "alice"
+      },
+      "expect": {
+        "status": 403,
+        "body": {
+          "error": "forbidden"
+        }
+      },
+      "explanation": "Alice changes the id in the URL to Bob's order. Broken access control is OWASP #1: always test it. (Some APIs return 404 here to hide that the order exists.)"
+    },
+    {
+      "id": "lab-orders-11",
+      "group": "Orders",
+      "type": "negative",
+      "title": "Order that does not exist",
+      "request": {
+        "method": "GET",
+        "path": "/orders/1",
+        "auth": "alice"
+      },
+      "expect": {
+        "status": 404
+      },
+      "explanation": "Valid format, no match → 404."
+    }
+  ]
+}

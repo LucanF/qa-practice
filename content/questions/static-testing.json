@@ -1,0 +1,128 @@
+{
+  "category": "Static testing",
+  "order": 3,
+  "description": "Reviews, inspections, static analysis and finding defects without running code.",
+  "syllabus": "ISTQB CTFL v4.0 – Chapter 3",
+  "questions": [
+    {
+      "id": "static-testing-001",
+      "question": "Which is an example of static testing?",
+      "options": [
+        "Executing test cases in the test environment",
+        "Reviewing a requirements document for ambiguities",
+        "Running a load test",
+        "Exploratory testing of a new feature"
+      ],
+      "answer": 1,
+      "explanation": "Static testing examines work products without executing them: reviews, walkthroughs, inspections and static analysis."
+    },
+    {
+      "id": "static-testing-002",
+      "question": "Which type of defect is EASIER to find with static testing than with dynamic testing?",
+      "options": [
+        "A memory leak that appears after hours of use",
+        "A requirement that contradicts another requirement",
+        "A slow page under heavy load",
+        "A crash on a specific device"
+      ],
+      "answer": 1,
+      "explanation": "Inconsistencies, ambiguities, omissions and contradictions in requirements are found by reading them. Dynamic testing finds failures only once code runs."
+    },
+    {
+      "id": "static-testing-003",
+      "question": "Which review type is the MOST formal, with defined roles, entry/exit criteria and metrics?",
+      "options": [
+        "Informal review",
+        "Walkthrough",
+        "Technical review",
+        "Inspection"
+      ],
+      "answer": 3,
+      "explanation": "Inspection is the most formal review type: trained moderator, defined roles, checklists, entry/exit criteria and collected metrics to improve the process."
+    },
+    {
+      "id": "static-testing-004",
+      "question": "In a walkthrough, who usually leads the meeting?",
+      "options": [
+        "The author of the work product",
+        "An external auditor",
+        "The test manager only",
+        "The customer"
+      ],
+      "answer": 0,
+      "explanation": "Walkthroughs are led by the author, often to educate the audience, gain consensus or find defects."
+    },
+    {
+      "id": "static-testing-005",
+      "question": "Which role in a formal review is responsible for running the meeting and mediating between viewpoints?",
+      "options": [
+        "Author",
+        "Moderator (facilitator)",
+        "Scribe (recorder)",
+        "Reviewer"
+      ],
+      "answer": 1,
+      "explanation": "The moderator/facilitator ensures the meeting runs effectively. The scribe records anomalies, the author fixes them, reviewers find them, and the manager decides what gets reviewed."
+    },
+    {
+      "id": "static-testing-006",
+      "question": "What does a static analysis tool typically detect?",
+      "options": [
+        "Unreachable code, undefined variables, coding standard violations and security weaknesses",
+        "Usability problems",
+        "Whether users like the design",
+        "Network latency in production"
+      ],
+      "answer": 0,
+      "explanation": "Static analysis inspects code without running it: dead code, unused or undefined variables, complexity, standard violations and known vulnerable patterns."
+    },
+    {
+      "id": "static-testing-007",
+      "question": "What is a key benefit of early static testing?",
+      "options": [
+        "Defects are found before they are built into code, which makes them much cheaper to fix",
+        "It replaces all dynamic testing",
+        "It requires no human effort",
+        "It guarantees zero defects in production"
+      ],
+      "answer": 0,
+      "explanation": "Finding a requirements defect during review costs far less than fixing it after it is coded, tested and released."
+    },
+    {
+      "id": "static-testing-008",
+      "question": "During a review, a reviewer notices that the user story has no acceptance criteria for error cases. This is an example of finding:",
+      "options": [
+        "A failure",
+        "An omission (missing requirement)",
+        "A performance defect",
+        "A configuration defect"
+      ],
+      "answer": 1,
+      "explanation": "Reviews are good at finding missing, ambiguous or contradictory requirements. Nothing has failed yet because nothing has run."
+    },
+    {
+      "id": "static-testing-009",
+      "question": "Which success factor is MOST important for reviews?",
+      "options": [
+        "Clear objectives, the right participants, and a culture where defects are welcomed and not used to blame the author",
+        "Making reviews as long as possible",
+        "Reviewing the whole system in one meeting",
+        "Using reviews to evaluate the author's performance"
+      ],
+      "answer": 0,
+      "explanation": "Reviews succeed when they have clear objectives, suitable review types, adequate time, small chunks, trained participants and a safe culture."
+    },
+    {
+      "id": "static-testing-010",
+      "question": "Which statement about static and dynamic testing is TRUE?",
+      "options": [
+        "They complement each other: static testing finds defects directly, dynamic testing finds failures that reveal defects",
+        "Static testing finds failures, dynamic testing finds defects",
+        "Dynamic testing is always cheaper",
+        "Static testing can only be done by tools"
+      ],
+      "answer": 0,
+      "explanation": "Static testing finds defects in work products directly. Dynamic testing executes the software and observes failures, which then need debugging to locate the defect."
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "category": "API & HTTP",
+  "order": 15,
+  "description": "HTTP methods, status codes, REST principles, authentication and what to check in API tests.",
+  "syllabus": "General practice",
+  "questions": [
+    {
+      "id": "api-001",
+      "question": "What is the correct HTTP method for partially updating a resource?",
+      "options": [
+        "POST",
+        "PUT",
+        "PATCH",
+        "UPDATE"
+      ],
+      "answer": 2,
+      "explanation": "PATCH = partial update. PUT = replace the whole resource. POST = create or non-idempotent action. UPDATE is not an HTTP method."
+    },
+    {
+      "id": "api-002",
+      "question": "Which status code means the request succeeded but there is no body to return?",
+      "options": [
+        "200 OK",
+        "201 Created",
+        "204 No Content",
+        "202 Accepted"
+      ],
+      "answer": 2,
+      "explanation": "204 No Content is typical for DELETE. 201 = created, 202 = accepted for asynchronous processing."
+    },
+    {
+      "id": "api-003",
+      "question": "In REST API design, what does 'stateless' mean?",
+      "options": [
+        "The API doesn't use a database",
+        "Each request contains all the information needed to process it",
+        "The API doesn't return status codes",
+        "The server has no state at all"
+      ],
+      "answer": 1,
+      "explanation": "The server keeps no client session between requests, so each request carries what it needs (e.g. an auth token). The server can still have a database."
+    },
+    {
+      "id": "api-004",
+      "question": "What is the purpose of an API gateway?",
+      "options": [
+        "To store API documentation",
+        "To act as a single entry point handling routing, authentication and rate limiting",
+        "To generate API test cases",
+        "To compile API code"
+      ],
+      "answer": 1,
+      "explanation": "The gateway sits in front of services: routing, auth, rate limiting, logging, caching, request transformation."
+    },
+    {
+      "id": "api-005",
+      "question": "Which status code should be returned when a user accesses a resource without being logged in?",
+      "options": [
+        "400 Bad Request",
+        "401 Unauthorized",
+        "403 Forbidden",
+        "404 Not Found"
+      ],
+      "answer": 1,
+      "explanation": "401 = not authenticated ('who are you?'). 403 = authenticated but not allowed."
+    },
+    {
+      "id": "api-006",
+      "question": "Which status code should be returned when a logged-in user accesses a resource they have no permission for?",
+      "options": [
+        "400 Bad Request",
+        "401 Unauthorized",
+        "403 Forbidden",
+        "404 Not Found"
+      ],
+      "answer": 2,
+      "explanation": "403 Forbidden = authenticated but not authorised. Some APIs return 404 to avoid revealing that the resource exists."
+    },
+    {
+      "id": "api-007",
+      "question": "Which HTTP methods are idempotent by definition?",
+      "options": [
+        "POST and PATCH",
+        "GET, PUT and DELETE",
+        "Only GET",
+        "POST only"
+      ],
+      "answer": 1,
+      "explanation": "Idempotent = calling N times has the same effect as once. GET, PUT, DELETE, HEAD and OPTIONS are. POST is not; PATCH is not guaranteed."
+    },
+    {
+      "id": "api-008",
+      "question": "You send POST /users with a valid body and the user is created. Which status code is most appropriate?",
+      "options": [
+        "200 OK",
+        "201 Created",
+        "204 No Content",
+        "302 Found"
+      ],
+      "answer": 1,
+      "explanation": "201 Created, ideally with a Location header pointing to the new resource."
+    },
+    {
+      "id": "api-009",
+      "question": "What does a 5xx status code indicate?",
+      "options": [
+        "Client error",
+        "Server-side error",
+        "Redirect",
+        "Success"
+      ],
+      "answer": 1,
+      "explanation": "1xx informational, 2xx success, 3xx redirect, 4xx client error, 5xx server error. A 5xx caused by bad input is a bug: it should be a 4xx."
+    },
+    {
+      "id": "api-010",
+      "question": "An API returns 429. What does it mean?",
+      "options": [
+        "Resource moved",
+        "Too Many Requests: rate limit exceeded",
+        "Validation error",
+        "Server crashed"
+      ],
+      "answer": 1,
+      "explanation": "Often sent with a Retry-After header."
+    },
+    {
+      "id": "api-011",
+      "question": "Which status is most appropriate for well-formed JSON that fails business validation (e.g. a negative quantity)?",
+      "options": [
+        "200",
+        "400 or 422",
+        "500",
+        "404"
+      ],
+      "answer": 1,
+      "explanation": "400 is the general client error; 422 Unprocessable Content is often used for semantic validation errors. A 500 here would be a bug."
+    },
+    {
+      "id": "api-012",
+      "question": "In API testing, what should you check besides the status code?",
+      "options": [
+        "Nothing else",
+        "Response body (schema and values), headers, response time and side effects (data actually saved)",
+        "Only the response time",
+        "Only the headers"
+      ],
+      "answer": 1,
+      "explanation": "Also negative tests: missing or invalid auth, missing fields, wrong types, boundaries, duplicates, and that errors don't leak internals."
+    },
+    {
+      "id": "api-013",
+      "question": "Where is a JWT bearer token usually sent?",
+      "options": [
+        "In the URL query string",
+        "In the Authorization header: 'Authorization: Bearer <token>'",
+        "In the response body",
+        "In the User-Agent header"
+      ],
+      "answer": 1,
+      "explanation": "Tokens in URLs leak into logs and history. A JWT payload is only base64url-encoded, not encrypted."
+    },
+    {
+      "id": "api-014",
+      "question": "In Postman, what are environment variables mainly used for?",
+      "options": [
+        "Styling the UI",
+        "Reusing values like base URL or tokens and switching between DEV/QA/UAT easily",
+        "Storing test results",
+        "Running load tests"
+      ],
+      "answer": 1,
+      "explanation": "e.g. {{baseUrl}}/users. Also: pre-request scripts, pm.test assertions, the Collection Runner and Newman for CI."
+    },
+    {
+      "id": "api-015",
+      "question": "What is the main difference between PUT and POST?",
+      "options": [
+        "PUT is idempotent and replaces a resource at a known URI; POST creates a resource or triggers an action and is not idempotent",
+        "POST is faster",
+        "PUT cannot have a body",
+        "No difference"
+      ],
+      "answer": 0,
+      "explanation": "Calling the same PUT twice leaves the same state; the same POST twice may create two records. Payment APIs use idempotency keys on POST for this reason."
+    },
+    {
+      "id": "api-016",
+      "question": "What is contract testing?",
+      "options": [
+        "Checking that a provider API and its consumers agree on request and response formats, e.g. with an OpenAPI schema or Pact",
+        "Testing legal contracts",
+        "Load testing an API",
+        "Testing only the UI"
+      ],
+      "answer": 0,
+      "explanation": "Contract tests catch breaking changes (renamed fields, changed types) before integration environments do."
+    },
+    {
+      "id": "api-017",
+      "question": "A request with Content-Type: text/plain is sent to an endpoint that only accepts JSON. The best response is:",
+      "options": [
+        "200 OK",
+        "415 Unsupported Media Type",
+        "404 Not Found",
+        "500 Internal Server Error"
+      ],
+      "answer": 1,
+      "explanation": "415 tells the client the payload format is not supported. 406 Not Acceptable is about the Accept header (response format)."
+    },
+    {
+      "id": "api-018",
+      "question": "Calling DELETE on a method the endpoint does not support should return:",
+      "options": [
+        "405 Method Not Allowed",
+        "404 Not Found",
+        "200 OK",
+        "418 I'm a teapot"
+      ],
+      "answer": 0,
+      "explanation": "405, ideally with an Allow header listing the supported methods."
+    },
+    {
+      "id": "api-019",
+      "question": "Two users try to create an account with the same email at the same time. The second request should get:",
+      "options": [
+        "201 Created",
+        "409 Conflict",
+        "204 No Content",
+        "301 Moved Permanently"
+      ],
+      "answer": 1,
+      "explanation": "409 Conflict: the request conflicts with the current state of the resource."
+    }
+  ]
+}

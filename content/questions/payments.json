@@ -1,0 +1,92 @@
+{
+  "category": "Domain: payments",
+  "order": 17,
+  "description": "Realistic fintech scenarios: double charges, limits, refunds, card data and money rounding.",
+  "syllabus": "Scenario practice",
+  "questions": [
+    {
+      "id": "payments-001",
+      "question": "A user taps 'Pay' twice quickly because the app was slow. What is the most important thing to verify?",
+      "options": [
+        "The button colour changes",
+        "The customer is charged only once (idempotency / duplicate protection)",
+        "An animation plays",
+        "The receipt font is readable"
+      ],
+      "answer": 1,
+      "explanation": "Check the UI (button disabled while processing) and the backend (idempotency key, duplicate detection)."
+    },
+    {
+      "id": "payments-002",
+      "question": "A card has a daily spending limit. Which test set best applies boundary value analysis?",
+      "options": [
+        "Spend exactly the limit, limit − 0.01, limit + 0.01, and a second transaction that would cross the limit",
+        "Spend 0 only",
+        "Spend a random amount",
+        "Spend 10× the limit only"
+      ],
+      "answer": 0,
+      "explanation": "Money boundaries: the exact limit, one cent either side, cumulative transactions, and the daily reset (in which time zone?)."
+    },
+    {
+      "id": "payments-003",
+      "question": "A payment shows 'pending' and the network drops before the app receives the response. What should you verify?",
+      "options": [
+        "Nothing, it's a network issue",
+        "After reconnecting, server and app agree on one final state, with no lost or double debit",
+        "Only that an error popup appears",
+        "That the app restarts"
+      ],
+      "answer": 1,
+      "explanation": "Timeouts and retries must end in one clear state (approved, declined or reversed) and a retry must not double charge."
+    },
+    {
+      "id": "payments-004",
+      "question": "How should a full card number be displayed in the app or logs?",
+      "options": [
+        "Fully visible for convenience",
+        "Masked, e.g. **** **** **** 1234, and never logged in plain text",
+        "Only in the logs",
+        "Base64-encoded"
+      ],
+      "answer": 1,
+      "explanation": "PCI DSS: never show or log the full PAN or CVV. Check UI, API responses, logs and emails for leaks."
+    },
+    {
+      "id": "payments-005",
+      "question": "A refund of 12.50 is issued on a 37.80 purchase. Which checks matter most?",
+      "options": [
+        "Refund ≤ original amount, balance updated, history shows both entries, partial refunds can't exceed the original in total",
+        "Refund button colour",
+        "Only that an email is sent",
+        "That the refund is instant in every case"
+      ],
+      "answer": 0,
+      "explanation": "Also: rounding, currency, multiple partial refunds, refunds on blocked cards, audit trail."
+    },
+    {
+      "id": "payments-006",
+      "question": "Why should money amounts NOT be stored as floating-point numbers?",
+      "options": [
+        "Floats are too slow",
+        "Floating point cannot represent many decimals exactly (0.1 + 0.2 ≠ 0.3), causing rounding errors",
+        "Floats can't be negative",
+        "Databases don't support floats"
+      ],
+      "answer": 1,
+      "explanation": "Use integer minor units (cents) or DECIMAL types. Try values like 0.1 + 0.2 and 19.99 × 3 and check totals to the cent."
+    },
+    {
+      "id": "payments-007",
+      "question": "A user is blocked after 3 wrong PIN attempts. Which is the best set of tests?",
+      "options": [
+        "Only 3 wrong attempts",
+        "2 wrong then correct (allowed, counter resets?), 3 wrong (blocked), correct PIN after block (still blocked), unblock flow, counter across sessions",
+        "Only the correct PIN",
+        "Only 10 wrong attempts"
+      ],
+      "answer": 1,
+      "explanation": "Boundary values on the counter plus state transitions (Active → Blocked → Unblocked)."
+    }
+  ]
+}

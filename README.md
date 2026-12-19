@@ -1,0 +1,69 @@
+# QA Practice
+
+Free, open-source practice for software testers. Learn testing, prepare for interviews and ISTQB-style certification, and practise API testing against a real sandbox API.
+
+**Live:** __LIVE_URL__
+
+![CI](https://github.com/LucanF/qa-practice/actions/workflows/ci.yml/badge.svg)
+
+## What's inside
+
+| Section | What you do |
+| --- | --- |
+| **Exam** | Timed multiple-choice tests (10, 20, 40 or all questions), feedback after each answer or only at the end, score by topic and a review of your mistakes. |
+| **Study** | One question at a time with an explanation, filtered by topic. Keyboard friendly (1–4 / A–D, Enter). |
+| **Interview Qs** | Open interview questions with the key points a strong answer covers. Rate yourself; weak cards come back first. |
+| **API Lab** | A sandbox REST API (ShopLite) with a suite of happy path and negative tests: run the suite, predict the status codes, or send your own requests. Also available over HTTP and as a Postman collection. |
+
+**Topics (17):** fundamentals, testing in the SDLC, static testing, test design techniques, test management, defect management, tool support, Agile testing, automation basics, performance, security, accessibility, mobile, web, API & HTTP, SQL, and payment-domain scenarios.
+
+The structure follows the public [ISTQB CTFL v4.0 syllabus](https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/) and the public Agile, Test Automation, Performance, Security and Mobile syllabi. **All questions are original.** Nothing is copied from ISTQB sample or real exams. QA Practice is not affiliated with ISTQB®.
+
+## Your data
+
+- Progress is stored in your browser (`localStorage`). No account, no tracking.
+- Optional: sign in with Google to sync progress across devices. Only your Firebase user id and your progress are stored (Firestore document `progress/{uid}`).
+
+## API Lab sandbox
+
+Base URL: `__LIVE_URL__/api/v1`
+
+```bash
+curl -i -X POST __LIVE_URL__/api/v1/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"alice@example.com","password":"Passw0rd!"}'
+```
+
+Test accounts, endpoints and error format are listed in the app under **API Lab → API reference**. The HTTP version starts from the same seed data on every request, so writes are never stored. Download the Postman collection from the app or from [`public/shoplite.postman_collection.json`](public/shoplite.postman_collection.json).
+
+## Run locally
+
+```bash
+npm install
+npm run dev          # http://localhost:5173
+npm test             # content + API suite unit tests (Vitest)
+npm run test:e2e     # UI tests (Playwright)
+BASE_URL=__LIVE_URL__ npx playwright test sandbox-http   # API suite over real HTTP
+```
+
+To enable Google sign-in locally, copy `.env.example` to `.env.local` and fill in your Firebase web config (free Spark plan). Then enable **Authentication → Google** and **Firestore**, and publish [`firestore.rules`](firestore.rules).
+
+## Project layout
+
+```
+content/questions/*.json   multiple-choice questions, one file per topic
+content/interview/*.json   interview questions with key points
+content/api-lab/suite.json API Lab test cases (happy path and negative)
+src/mock-api/              ShopLite sandbox API and the test runner
+api/sandbox.js             the sandbox as a Vercel serverless function
+scripts/                   content validation and Postman export
+e2e/                       Playwright tests
+```
+
+## Contributing
+
+New questions, fixes and translations are very welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Content changes are plain JSON, so you don't need to know React.
+
+## Licence
+
+[MIT](LICENSE)

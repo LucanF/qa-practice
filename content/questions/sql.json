@@ -1,0 +1,80 @@
+{
+  "category": "SQL for testers",
+  "order": 16,
+  "description": "Queries testers use to verify data: filtering, joins, grouping and NULLs.",
+  "syllabus": "General practice",
+  "questions": [
+    {
+      "id": "sql-001",
+      "question": "Which query returns all users whose email ends with '@example.com'?",
+      "options": [
+        "SELECT * FROM users WHERE email = '%@example.com';",
+        "SELECT * FROM users WHERE email LIKE '%@example.com';",
+        "SELECT * FROM users WHERE email IN '@example.com';",
+        "SELECT * FROM users HAVING email LIKE '@example.com';"
+      ],
+      "answer": 1,
+      "explanation": "LIKE with % (any number of characters). _ matches exactly one character."
+    },
+    {
+      "id": "sql-002",
+      "question": "What is the difference between INNER JOIN and LEFT JOIN?",
+      "options": [
+        "No difference",
+        "INNER returns only matching rows; LEFT returns all rows from the left table plus matches (NULL where none)",
+        "LEFT returns only unmatched rows",
+        "INNER JOIN is always faster so it's always used"
+      ],
+      "answer": 1,
+      "explanation": "Useful in QA: LEFT JOIN … WHERE right.id IS NULL finds orphan records."
+    },
+    {
+      "id": "sql-003",
+      "question": "Which clause filters results AFTER aggregation (e.g. customers with more than 5 orders)?",
+      "options": [
+        "WHERE",
+        "HAVING",
+        "ORDER BY",
+        "LIMIT"
+      ],
+      "answer": 1,
+      "explanation": "WHERE filters rows before grouping; HAVING filters groups after GROUP BY."
+    },
+    {
+      "id": "sql-004",
+      "question": "How do you find duplicate emails in a users table?",
+      "options": [
+        "SELECT DISTINCT email FROM users;",
+        "SELECT email, COUNT(*) FROM users GROUP BY email HAVING COUNT(*) > 1;",
+        "SELECT * FROM users WHERE email = email;",
+        "DELETE FROM users WHERE duplicate;"
+      ],
+      "answer": 1,
+      "explanation": "DISTINCT hides duplicates rather than finding them."
+    },
+    {
+      "id": "sql-005",
+      "question": "Which statement is DDL rather than DML?",
+      "options": [
+        "INSERT",
+        "UPDATE",
+        "ALTER TABLE",
+        "SELECT"
+      ],
+      "answer": 2,
+      "explanation": "DDL (structure): CREATE, ALTER, DROP, TRUNCATE. DML (data): SELECT, INSERT, UPDATE, DELETE."
+    },
+    {
+      "id": "sql-006",
+      "question": "Which condition correctly checks for missing values?",
+      "options": [
+        "WHERE phone = NULL",
+        "WHERE phone IS NULL",
+        "WHERE phone == ''",
+        "WHERE NULL(phone)"
+      ],
+      "answer": 1,
+      "explanation": "NULL never equals anything, not even NULL. An empty string is not NULL."
+    }
+  ]
+}

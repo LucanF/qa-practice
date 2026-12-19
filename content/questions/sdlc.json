@@ -1,0 +1,140 @@
+{
+  "category": "Testing in the SDLC",
+  "order": 2,
+  "description": "Test levels, test types, DevOps, shift-left, maintenance and acceptance testing.",
+  "syllabus": "ISTQB CTFL v4.0 – Chapter 2",
+  "questions": [
+    {
+      "id": "sdlc-001",
+      "question": "Which testing approach covers complete user journeys across multiple components in a production-like environment?",
+      "options": [
+        "System integration testing verifying component interactions",
+        "User acceptance testing validating business requirements",
+        "End-to-end (E2E) testing covering full workflows",
+        "System testing validating complete system behaviour"
+      ],
+      "answer": 2,
+      "explanation": "Keywords: complete user journeys, across multiple components, production-like. That is E2E. System testing checks the system against its spec; SIT checks interfaces between systems."
+    },
+    {
+      "id": "sdlc-002",
+      "question": "What is the correct order of test levels from lowest to highest?",
+      "options": [
+        "System → Integration → Unit → Acceptance",
+        "Unit (component) → Integration → System → Acceptance",
+        "Unit → System → Integration → Acceptance",
+        "Acceptance → System → Integration → Unit"
+      ],
+      "answer": 1,
+      "explanation": "Component testing → component integration → system testing → system integration → acceptance testing."
+    },
+    {
+      "id": "sdlc-003",
+      "question": "The test automation pyramid recommends:",
+      "options": [
+        "Mostly UI tests, few unit tests",
+        "Many unit tests, fewer integration/API tests, fewest UI/E2E tests",
+        "Equal numbers at every level",
+        "Only manual testing at the top"
+      ],
+      "answer": 1,
+      "explanation": "Lower levels are faster, cheaper and more stable. UI/E2E tests are slow and brittle, so keep them few and focused on key journeys."
+    },
+    {
+      "id": "sdlc-004",
+      "question": "Alpha vs beta testing:",
+      "options": [
+        "Alpha is done by external users at their site, beta internally",
+        "Alpha is done at the developer's site (often by internal staff), beta by real users in their own environment",
+        "Both are unit testing",
+        "Beta testing happens before alpha"
+      ],
+      "answer": 1,
+      "explanation": "Both are forms of acceptance testing. Alpha is in-house and controlled; beta uses real users in real environments before general release."
+    },
+    {
+      "id": "sdlc-005",
+      "question": "What does load testing measure, as opposed to stress testing?",
+      "options": [
+        "Load: behaviour under expected and peak normal load; stress: behaviour beyond limits and how it recovers",
+        "They are identical",
+        "Load tests security, stress tests UI",
+        "Stress testing uses fewer users"
+      ],
+      "answer": 0,
+      "explanation": "Load = expected volumes. Stress = push past capacity to find the breaking point and check graceful degradation and recovery. Soak/endurance = long duration."
+    },
+    {
+      "id": "sdlc-006",
+      "question": "A bug fix in the payment module was deployed to production. Which testing is MOST needed?",
+      "options": [
+        "Only confirmation testing of the fix",
+        "Confirmation testing of the fix and regression testing of related areas",
+        "Only usability testing",
+        "No testing, production is already live"
+      ],
+      "answer": 1,
+      "explanation": "Maintenance testing after a change needs both: confirm the fix works and check impact on related functionality."
+    },
+    {
+      "id": "sdlc-007",
+      "question": "Which is a key benefit of shift-left in a DevOps pipeline?",
+      "options": [
+        "Fast feedback: automated tests run on every commit so defects are found minutes after they are introduced",
+        "Testers no longer need to be involved",
+        "Production monitoring becomes unnecessary",
+        "Releases become less frequent"
+      ],
+      "answer": 0,
+      "explanation": "CI/CD with automated checks gives fast feedback on code quality. Shift-right (monitoring, A/B testing) complements it."
+    },
+    {
+      "id": "sdlc-008",
+      "question": "What is the purpose of component integration testing?",
+      "options": [
+        "Testing interfaces and interactions between integrated components",
+        "Testing a single function in isolation",
+        "Testing with real end users",
+        "Testing system performance under load"
+      ],
+      "answer": 0,
+      "explanation": "It focuses on the interfaces between components (e.g. a service calling a repository). System integration testing focuses on interfaces between whole systems."
+    },
+    {
+      "id": "sdlc-009",
+      "question": "Which test type checks that previously working features still work after a change?",
+      "options": [
+        "Confirmation testing",
+        "Regression testing",
+        "Acceptance testing",
+        "Exploratory testing"
+      ],
+      "answer": 1,
+      "explanation": "Regression testing. It is a strong candidate for automation because it is repeated often."
+    },
+    {
+      "id": "sdlc-010",
+      "question": "Operational acceptance testing (OAT) typically includes:",
+      "options": [
+        "Backup and restore, installation, disaster recovery, user management and maintenance tasks",
+        "Only UI checks",
+        "Testing by end users in their offices",
+        "Testing of a single unit of code"
+      ],
+      "answer": 0,
+      "explanation": "OAT is done by operations/sysadmins to check the system can be operated: backups, recovery, monitoring, upgrades, security vulnerabilities."
+    },
+    {
+      "id": "sdlc-011",
+      "question": "In a sequential (V-model) lifecycle, when should test design for acceptance testing ideally start?",
+      "options": [
+        "After system testing finishes",
+        "When the business requirements are available",
+        "Right before release",
+        "Only after users report defects"
+      ],
+      "answer": 1,
+      "explanation": "The V-model pairs each development phase with a test level, so test analysis and design for a level can start as soon as its test basis exists."
+    }
+  ]
+}
