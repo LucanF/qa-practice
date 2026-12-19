@@ -21,7 +21,7 @@
       "id": "test-design-002",
       "question": "Which approach is most suitable when requirements are unclear or constantly changing?",
       "options": [
-        "Session-based test management with documented charters",
+        "Scripted testing with detailed steps written in advance from whatever requirements exist",
         "Exploratory testing with simultaneous learning, test design and execution",
         "Risk-based testing focusing on critical paths",
         "Agile testing with iterative test case updates"
@@ -94,9 +94,9 @@
       "question": "What is error guessing?",
       "options": [
         "Using experience to anticipate likely defects (empty fields, special characters, zero, negative numbers, double clicks)",
-        "Randomly guessing expected results",
-        "Estimating how many bugs remain",
-        "Letting developers guess where bugs are"
+        "Randomly guessing the expected results of test cases when the specification is missing, unclear or still being written",
+        "Estimating how many defects remain in the product from the number found so far",
+        "Asking developers to guess where bugs are likely, then testing only those areas"
       ],
       "answer": 0,
       "explanation": "An experience-based technique targeting typical weak spots: nulls, empty strings, max length, unicode, double submit, time zones."
@@ -105,10 +105,10 @@
       "id": "test-design-009",
       "question": "Pairwise (all-pairs) testing is most useful when:",
       "options": [
-        "You need to test every possible combination",
+        "You need to test every possible combination of all parameter values without exception",
         "There are many parameters with several values each and full combination is impractical",
-        "There is only one input field",
-        "Requirements are missing"
+        "There is only one input field, and it has a very large number of possible valid values",
+        "Requirements are missing, so testers need a technique that does not depend on them"
       ],
       "answer": 1,
       "explanation": "Pairwise covers every pair of values at least once, cutting combinations dramatically (e.g. browser × OS × language) while still catching most interaction bugs."
@@ -117,10 +117,10 @@
       "id": "test-design-010",
       "question": "Which is the best-written test case title?",
       "options": [
-        "Test login",
-        "Login works",
+        "Test that login works correctly with all the possible kinds of user accounts",
+        "Check everything on the login page, including error messages and all the links",
         "Verify error message is shown when logging in with a valid email and wrong password",
-        "Check everything on login page"
+        "Login: verify the page, the form, the buttons, the emails and the passwords"
       ],
       "answer": 2,
       "explanation": "A good test case is specific and atomic: one condition and a clear expected result."
@@ -166,9 +166,9 @@
       "question": "What is a test charter in session-based exploratory testing?",
       "options": [
         "A short mission statement that guides a time-boxed exploratory session",
-        "A contract with the customer",
-        "A list of all test cases",
-        "A defect report template"
+        "A contract with the customer that defines which features must be tested",
+        "A complete list of the scripted test cases to run during a test cycle",
+        "A template that testers use to report the defects found in a session"
       ],
       "answer": 0,
       "explanation": "A charter states the target, resources and information to find (e.g. 'Explore checkout with expired cards to discover payment error handling'). Sessions are time-boxed and debriefed."
@@ -178,9 +178,9 @@
       "question": "Checklist-based testing is:",
       "options": [
         "An experience-based technique where testers use a list of items or conditions to check",
-        "A white-box technique",
-        "Only used in performance testing",
-        "The same as decision table testing"
+        "A white-box technique where testers check off each statement in the code as it is executed",
+        "A technique used only in performance testing to list the metrics that must be collected",
+        "Another name for decision table testing, where each row of the table is a checklist item"
       ],
       "answer": 0,
       "explanation": "Checklists capture experience (e.g. 'error messages are user-friendly') and give guidance without the detail of scripted test cases."
@@ -191,7 +191,7 @@
       "options": [
         "Card, Conversation, Confirmation",
         "Code, Compile, Commit",
-        "Cost, Coverage, Completion",
+        "Coverage, Criteria, Completion checks",
         "Create, Check, Close"
       ],
       "answer": 0,

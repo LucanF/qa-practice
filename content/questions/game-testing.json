@@ -9,10 +9,10 @@
       "id": "game-001",
       "question": "What is the main difference between functional testing and gameplay (playability) testing in games?",
       "options": [
-        "There is no difference",
+        "There is no real difference: both check that features work as described in the game design document",
         "Functional testing checks that features work as specified; gameplay testing checks whether the game is fun, fair, clear and well balanced",
-        "Gameplay testing is only done by players after release",
-        "Functional testing is only for menus"
+        "Gameplay testing is done only by players after release, while functional testing happens during development",
+        "Functional testing covers only menus, settings and save files; gameplay testing covers everything that happens in the levels"
       ],
       "answer": 1,
       "explanation": "A jump that works every time passes functional testing, but if the level is frustrating or unclear, that's a gameplay finding. Game QA does both."
@@ -21,10 +21,10 @@
       "id": "game-002",
       "question": "A crash happens roughly once in every 10 attempts of the same boss fight. What is the most useful thing to add to the bug report?",
       "options": [
-        "Mark it as \"cannot reproduce\"",
+        "Mark it as 'cannot reproduce', since it doesn't happen every time, and move on to other bugs",
         "The repro rate (about 1/10), the build number, platform, steps, a video and a save file or crash dump",
-        "Only a screenshot of the crash",
-        "Wait until it happens 10 times in a row"
+        "Only a screenshot of the crash screen, because the developers can find the rest in the crash logs",
+        "Nothing yet: wait until it happens 10 times in a row before reporting, so it is definitely a real bug"
       ],
       "answer": 1,
       "explanation": "Intermittent bugs are normal in games. A repro rate, build, platform, save file and video let developers reproduce and verify the fix."
@@ -33,10 +33,10 @@
       "id": "game-003",
       "question": "Why are save files so valuable in game bug reports?",
       "options": [
-        "They make the report look longer",
+        "They make the report look more complete, which helps it get picked up faster by developers",
         "They let developers load the exact game state where the bug happens instead of replaying hours to reach it",
-        "They are required by law",
-        "They fix the bug automatically"
+        "They are required by platform holders for every bug report, so reports without them are rejected",
+        "They let the bug tracker fix the problem automatically by rolling the game state back to before the bug"
       ],
       "answer": 1,
       "explanation": "Many bugs need a specific state (inventory, quest stage, position). Attaching the save, or a debug command to reach it, saves hours."
@@ -45,10 +45,10 @@
       "id": "game-004",
       "question": "What are Sony's TRC, Xbox Requirements (XR) and Nintendo's Lotcheck?",
       "options": [
-        "Game engines",
+        "Game engines and SDKs provided by each console maker so studios can build and optimise games for their platform",
         "Platform certification requirements a console game must pass before it can be released on that platform",
-        "Anti-cheat tools",
-        "Game rating agencies like PEGI"
+        "Anti-cheat tools that each console maker runs on every online game",
+        "Regional age rating agencies, similar to PEGI and ESRB, run by each platform"
       ],
       "answer": 1,
       "explanation": "Each console maker has technical requirements (save data handling, trophies/achievements, error messages, suspend/resume, account sign-out, and so on). Compliance testers check them before submission."
@@ -57,10 +57,10 @@
       "id": "game-005",
       "question": "A common certification check: what should happen if the controller disconnects during gameplay?",
       "options": [
-        "Nothing, the game keeps running",
+        "Nothing: the game keeps running and the player can reconnect later",
         "The game pauses and shows a clear message asking to reconnect the controller",
-        "The game closes",
-        "The game deletes the save"
+        "The game closes and returns the player to the console's home screen to protect saves",
+        "The game saves immediately and then returns to the title screen"
       ],
       "answer": 1,
       "explanation": "Handling controller disconnects, sign-outs, suspend/resume and full storage gracefully is a classic platform requirement and a frequent cert failure."
@@ -69,10 +69,10 @@
       "id": "game-006",
       "question": "The game runs at 60 FPS on average but players complain it feels choppy in fights. What should you measure?",
       "options": [
-        "Only the average FPS",
+        "Only the average FPS over a longer session, to get a more stable number",
         "Frame-time spikes and stutter (for example 1% lows), not just the average",
-        "Download size",
-        "Number of polygons in the menu"
+        "The download size of the game, since larger games tend to run more slowly",
+        "The number of polygons in the menus, which often limits the frame rate"
       ],
       "answer": 1,
       "explanation": "A smooth average can hide long frames. Frame-time graphs and 1% low FPS show the hitches players actually feel."
@@ -82,9 +82,9 @@
       "question": "Memory usage slowly grows during a 3-hour play session until the game crashes. What kind of test finds this?",
       "options": [
         "A soak (long-duration) test",
-        "A smoke test",
-        "A unit test",
-        "A localisation test"
+        "A smoke (quick build check) test",
+        "A unit (single function) test",
+        "A localisation (language) test"
       ],
       "answer": 0,
       "explanation": "Soak tests run the game for hours (often with automated bots or idle loops) to catch memory leaks and slow degradation."
@@ -105,10 +105,10 @@
       "id": "game-009",
       "question": "Why do multiplayer testers use network conditioning tools?",
       "options": [
-        "To speed up downloads",
+        "To speed up downloads of new builds and patches on the test team's machines",
         "To simulate high latency, packet loss and jitter so they can see how the game behaves on bad connections",
-        "To find typos",
-        "To test graphics drivers"
+        "To find typos in the online menus, lobbies and multiplayer chat messages",
+        "To test graphics drivers on many different PCs while players are connected online in the same multiplayer match"
       ],
       "answer": 1,
       "explanation": "Real players are on Wi-Fi, mobile data and far-away servers. Conditioning tools reproduce those conditions on purpose."
@@ -118,9 +118,9 @@
       "question": "While testing collision, you find you can walk through a wall corner and fall out of the map. What is the common name for this?",
       "options": [
         "A clipping or out-of-bounds bug",
-        "A balance issue",
-        "A crash",
-        "A memory leak"
+        "A balance issue in the level design",
+        "A crash caused by the physics engine",
+        "A memory leak in the streaming system"
       ],
       "answer": 0,
       "explanation": "Clipping and out-of-bounds bugs come from collision gaps. Testers deliberately hug walls, jump into corners and use movement tricks to find them."
@@ -130,9 +130,9 @@
       "question": "The German translation of a button label is too long and overflows the box. Which testing type found it?",
       "options": [
         "Localisation (and internationalisation) testing",
-        "Soak testing",
-        "Compliance testing",
-        "Load testing"
+        "Soak (long-duration) testing",
+        "Compliance (platform certification) testing",
+        "Load (server capacity) testing"
       ],
       "answer": 0,
       "explanation": "Localisation testing checks translated text, truncation, fonts, date and number formats and cultural issues in every supported language."
@@ -141,10 +141,10 @@
       "id": "game-012",
       "question": "A new weapon wins 80% of matches in playtests. What should the tester report?",
       "options": [
-        "Nothing, players like strong weapons",
+        "Nothing, because players usually enjoy strong weapons and it makes the game fun",
         "A balance issue, with the data (win rate, sample size, compared with other weapons)",
-        "A crash bug",
-        "A localisation bug"
+        "A crash bug, since the weapon must be doing more damage than the code allows",
+        "A localisation bug, because the weapon's description must be misleading players"
       ],
       "answer": 1,
       "explanation": "Balance problems are real findings. Back them with data, and let designers decide what to change."
@@ -153,10 +153,10 @@
       "id": "game-013",
       "question": "What is the usual purpose of a playtest?",
       "options": [
-        "To check translations",
+        "To check that all translations read naturally when played in context",
         "To watch real players to learn whether the game is understandable, fun and at the right difficulty",
-        "To submit the game for certification",
-        "To test servers under load"
+        "To prepare and verify the build that will be submitted to the platform holder for certification",
+        "To test the game servers under load with many players at the same time"
       ],
       "answer": 1,
       "explanation": "Playtests reveal confusing tutorials, difficulty spikes and boring sections. Testers observe and note behaviour rather than guide players."
@@ -166,9 +166,9 @@
       "question": "A player buys 500 coins, the payment succeeds, but the coins never arrive. What testing area is this?",
       "options": [
         "Economy and in-app purchase testing",
-        "Audio testing",
-        "Collision testing",
-        "Localisation testing"
+        "Audio and music testing",
+        "Collision, physics and inventory UI testing",
+        "Localisation and text testing"
       ],
       "answer": 0,
       "explanation": "IAP testing covers purchase flows, interrupted payments, restores, refunds and making sure the economy (currencies, rewards) adds up."
@@ -177,10 +177,10 @@
       "id": "game-015",
       "question": "What is a smoke test on a new game build?",
       "options": [
-        "Playing the whole game to the end",
-        "A quick check that the build boots, loads a level and core flows (menus, save/load, a basic match) work before deeper testing",
-        "A test of the fire effects",
-        "A stress test of servers"
+        "Playing the whole game from start to end to make sure every level can still be completed in the new build",
+        "A quick check that the build boots, loads a level and its core flows work, before deeper testing starts",
+        "A test of the fire, smoke and particle effects to make sure they render correctly on every supported platform",
+        "A stress test of the online servers using thousands of simulated players before the build reaches the testers"
       ],
       "answer": 1,
       "explanation": "Builds arrive daily or more. A short smoke test stops the team wasting hours on a build that's broken at a basic level."
@@ -190,9 +190,9 @@
       "question": "Which accessibility option is most commonly expected in modern games?",
       "options": [
         "Remappable controls and subtitles with size and background options",
-        "A higher price",
-        "Removing the pause menu",
-        "Longer loading screens"
+        "A higher price for the deluxe edition with extra accessibility",
+        "Removing the pause menu to keep players immersed",
+        "Longer loading screens so players have time to read tips"
       ],
       "answer": 0,
       "explanation": "Remapping, subtitles, colour-blind modes, difficulty options and hold/toggle settings are widely expected. Testers check they work everywhere, including cutscenes."
@@ -201,10 +201,10 @@
       "id": "game-017",
       "question": "Why is \"Test the edges of the world\" a typical game testing heuristic?",
       "options": [
-        "Because players love scenery",
+        "Because players enjoy taking scenery screenshots at the edges of the map, so those areas get the most attention",
         "Because map edges, corners and unusual positions often reveal collision, streaming and camera bugs",
-        "Because it's required by certification",
-        "Because it tests the audio"
+        "Because certification requires a test pass along every edge of every map",
+        "Because the edges of the world are where most of the audio is placed"
       ],
       "answer": 1,
       "explanation": "Players will try to go everywhere. Testers walk the boundaries, climb objects and combine movement abilities to find where the level breaks."
@@ -214,9 +214,9 @@
       "question": "What is a \"regression\" in game QA?",
       "options": [
         "A bug that was fixed and comes back, or a working feature that breaks in a newer build",
-        "A drop in player numbers",
-        "A slower loading screen only",
-        "A type of game genre"
+        "A drop in daily active player numbers after a new patch or season is released",
+        "A loading screen that has become slower, and nothing else",
+        "A game genre that brings back mechanics from older games"
       ],
       "answer": 0,
       "explanation": "Every new build can break old features. Regression passes re-check fixed bugs and core features, often with a checklist."
@@ -225,10 +225,10 @@
       "id": "game-019",
       "question": "A bug happens only on one console model. What should the report clearly include?",
       "options": [
-        "Nothing extra",
+        "Nothing extra: the build number alone is enough for developers to reproduce it on any model",
         "The exact platform and hardware (model, firmware/OS version, storage type) as well as the build",
-        "The tester's home address",
-        "The game's price"
+        "The tester's own account details and the time of day the bug happened",
+        "The game's price and edition, since some editions include different content"
       ],
       "answer": 1,
       "explanation": "Platform-specific bugs are common (memory, storage speed, firmware). Exact hardware details let developers reproduce it."
@@ -238,9 +238,9 @@
       "question": "In game QA, what is a \"blocker\"?",
       "options": [
         "A bug that stops testing or progress, such as a crash on boot or a quest that can't be completed",
-        "Any cosmetic bug",
-        "An enemy that blocks the path by design",
-        "A slow loading screen"
+        "Any cosmetic bug that is visible to players in the first few minutes of play, such as a texture glitch",
+        "An enemy or obstacle that blocks the player's path, as designed",
+        "A loading screen that takes longer than the target time to finish"
       ],
       "answer": 0,
       "explanation": "Blockers stop players (or testers) progressing. They get top priority because they also block finding other bugs."
@@ -249,10 +249,10 @@
       "id": "game-021",
       "question": "What is the difference between core mechanics and meta mechanics in a game?",
       "options": [
-        "Meta mechanics are only found in mobile games",
-        "Core mechanics run on the server and meta mechanics run on the client",
-        "Core mechanics are the moment-to-moment actions (jump, shoot, match tiles); meta mechanics sit around them (progression, upgrades, crafting, daily rewards)",
-        "Core mechanics are visual, meta mechanics are audio"
+        "Meta mechanics exist only in free-to-play mobile games; core mechanics exist in all games on every platform",
+        "Core mechanics run on the game server and meta mechanics run on the player's device, so they are tested separately",
+        "Core mechanics are the moment-to-moment actions (jump, shoot); meta mechanics sit around them (progression, upgrades)",
+        "Core mechanics are what the player sees (graphics, animation); meta mechanics are what they hear (music, sound effects)"
       ],
       "answer": 2,
       "explanation": "The core loop is what the player does every few seconds. Meta systems give long-term goals. Both need testing, but a bug in meta (an upgrade that never applies) can hide for hours of play."
@@ -262,7 +262,7 @@
       "question": "In an online game, the server decides whether a hit landed. A tester modifies the client to always report hits, and nothing changes. What does this confirm?",
       "options": [
         "Hit detection is not implemented",
-        "The test was invalid because testers must not modify clients",
+        "The test was invalid, because testers must never modify the game client",
         "The hit logic is server-authoritative, so the client cannot cheat it",
         "The client is broken"
       ],
@@ -286,9 +286,9 @@
       "question": "A speedrunner skips a key item by jumping over a wall, and the next level then breaks because it assumes the item was collected. What is the root issue?",
       "options": [
         "A sequence break: the game assumes a fixed order of events that the player can bypass",
-        "A rendering defect",
-        "A localisation defect",
-        "Normal behaviour that never needs a fix"
+        "A rendering defect: the wall should have been drawn taller",
+        "A localisation defect in the item's description",
+        "Normal behaviour that never needs a fix, since speedrunners know and accept the risks"
       ],
       "answer": 0,
       "explanation": "When players reach content out of order, flags and triggers may be missing. Testers try to break intended order on purpose to find these."
@@ -297,10 +297,10 @@
       "id": "game-025",
       "question": "An enemy drop is designed to have a 5% chance. You kill the enemy 20 times and get no drop. What should you conclude?",
       "options": [
-        "The drop rate is 0%",
-        "The drop is broken; file a blocker",
-        "Nothing yet: 20 tries is far too small a sample; use a much larger sample, debug tools or logs to check the real rate",
-        "The drop rate is exactly 5% because the designers said so"
+        "The drop rate must be 0%, because the item didn't appear in any of the attempts",
+        "The drop is broken, so a blocker should be filed straight away with all 20 attempts attached",
+        "Nothing yet: 20 tries is far too small a sample; check the real rate with many more tries or debug tools",
+        "The rate must be exactly 5%, because that's the value in the design document"
       ],
       "answer": 2,
       "explanation": "With p = 0.05, getting zero drops in 20 tries happens about 36% of the time. Random systems are tested with large automated samples, seeded randomness or by reading the drop table in debug builds."
@@ -309,10 +309,10 @@
       "id": "game-026",
       "question": "A player finds a way to sell the same item twice by opening the shop and inventory menus at the same time. What kind of bug is this and why is it serious?",
       "options": [
-        "A localisation bug",
+        "A localisation bug: the shop and inventory menus show different item names",
         "A duplication (dupe) exploit; it can break the in-game economy, especially in online games",
-        "A performance bug",
-        "A cosmetic UI glitch with low impact"
+        "A performance bug: opening two menus at once makes the game drop frames",
+        "A cosmetic UI glitch with low impact, since only one of the two menus should be visible at a time"
       ],
       "answer": 1,
       "explanation": "Dupes and other economy exploits spread quickly in online communities and can wreck balance and real-money purchases. They are usually rated very high priority."
@@ -321,10 +321,10 @@
       "id": "game-027",
       "question": "During the pre-production stage of a game, what is the most useful testing activity?",
       "options": [
-        "Load testing the live servers",
+        "Load testing the live servers with simulated players to plan capacity for launch",
         "Reviewing design documents and testing prototypes to find problems in mechanics before full production",
-        "Final localisation sign-off",
-        "Running full platform certification"
+        "Final localisation sign-off for every language, so translations are frozen early",
+        "Running a full platform certification pass on the prototype, so compliance problems are found very early"
       ],
       "answer": 1,
       "explanation": "Early on there is little finished content, so QA adds most value through reviews of game design documents and playtests of prototypes. Fixing a broken mechanic here is cheap."
@@ -333,10 +333,10 @@
       "id": "game-028",
       "question": "What is a vertical slice?",
       "options": [
-        "A test that only checks the vertical camera axis",
-        "A crash dump format",
+        "A test that only checks how the camera moves up and down on the vertical axis in every level of the game",
+        "A crash dump format that slices memory into vertical blocks for easier debugging",
         "A small, polished section of the game that shows final quality across all disciplines (art, audio, gameplay, UI)",
-        "A type of level geometry"
+        "A type of level geometry where levels are built upwards instead of across a map"
       ],
       "answer": 2,
       "explanation": "A vertical slice proves the game can reach target quality. For QA it's often the first build where performance, audio and visuals can be judged together."
@@ -345,9 +345,9 @@
       "id": "game-029",
       "question": "What does \"Zero Bug Release\" (ZBR) usually mean in a game schedule?",
       "options": [
-        "The game literally has no bugs",
-        "Bugs are hidden from the database",
-        "QA stops testing",
+        "The game literally has no bugs left, because every single defect found during development has now been fixed",
+        "Open bugs are hidden from the database before submission so the platform holder doesn't see them",
+        "QA stops testing completely, because the build is now frozen and nothing can be changed or fixed",
         "A milestone where no known open bugs remain that the team has not either fixed or consciously accepted (waived) for release"
       ],
       "answer": 3,
@@ -357,10 +357,10 @@
       "id": "game-030",
       "question": "Game designers use a \"trigger\" volume to start a cutscene when the player enters an area. What is the most important negative test?",
       "options": [
-        "Only walk into it once from the intended path",
-        "Check the trigger in a different language",
-        "Check the trigger's colour in the editor",
-        "Try to enter or leave the area in unexpected ways (from another side, very fast, during another event, with another player) and check the cutscene still starts once and correctly"
+        "Walk into the area once along the intended path and confirm the cutscene plays with the correct camera, audio and subtitles",
+        "Switch the game to a different language and check that the trigger still starts the right cutscene in that language",
+        "Open the level in the editor and check the trigger volume's colour, name and size match the level design document",
+        "Enter and leave the area in unexpected ways (other side, very fast, mid-event, co-op) and check the cutscene starts once"
       ],
       "answer": 3,
       "explanation": "Triggers are a common source of soft locks and duplicate events. Approaching them from unusual angles, speeds and states is a classic game testing heuristic."
@@ -369,10 +369,10 @@
       "id": "game-031",
       "question": "What is a greybox (blockout) level?",
       "options": [
-        "A level that failed certification",
+        "A level that failed certification and has to be rebuilt before the game can be submitted again",
         "An early version of a level made from simple shapes to test layout, flow and scale before art is added",
-        "A hidden debug level shipped with the game",
-        "A level with only grey textures for colour-blind players"
+        "A hidden debug level shipped with the game so testers can reach every feature from one place",
+        "A version of a level with only grey textures, offered as an option for colour-blind players"
       ],
       "answer": 1,
       "explanation": "Greybox playtests are cheap: if the layout doesn't work, it can be changed before artists spend weeks on it. Testers check pathing, sightlines, scale and that nothing is unreachable."
@@ -381,9 +381,9 @@
       "id": "game-032",
       "question": "Two controllers are connected and player 2 presses Start during player 1's turn. Which kind of testing is this?",
       "options": [
-        "Localisation testing",
-        "Sound testing",
-        "Soak testing",
+        "Localisation testing of the pause and options menus",
+        "Sound testing of the menu effects",
+        "Soak testing over a long session",
         "Multiple-controller (local multiplayer) input testing"
       ],
       "answer": 3,
@@ -393,10 +393,10 @@
       "id": "game-033",
       "question": "What should a tester check when a wireless controller's battery runs low during gameplay?",
       "options": [
-        "Only that the controller vibrates",
-        "That the frame rate stays at 60 FPS",
-        "Nothing: battery is a hardware issue",
-        "That the low battery warning appears, play can continue or pause safely, and the game recovers correctly when the controller dies or is replaced"
+        "Only that the controller vibrates when the battery is low, since the warning is handled by the console itself",
+        "That the frame rate stays at 60 FPS, because low battery can make the console reduce performance to save power",
+        "Nothing at all: battery level is a hardware matter, so it's tested by the controller maker, not the game team",
+        "The low battery warning appears, play pauses or continues safely, and the game recovers when the controller is replaced"
       ],
       "answer": 3,
       "explanation": "Low battery and disconnect behaviour is part of controller testing and platform requirements. The player must never lose progress because a controller died."
@@ -406,9 +406,9 @@
       "question": "A player reports that the character keeps moving slightly with no input. What is a likely cause to investigate?",
       "options": [
         "The analogue stick dead zone is too small or missing, so tiny stick drift is treated as input",
-        "The save file is corrupted",
-        "The audio mix is wrong",
-        "The game is localised badly"
+        "The save file is corrupted, so the character's last movement is replayed",
+        "The audio mix is wrong, and footstep sounds are triggering movement",
+        "The game is badly localised, so the controls are mapped for the layout used in another region"
       ],
       "answer": 0,
       "explanation": "A dead zone ignores small stick values. Testing with worn controllers, different hardware and adjustable dead zone settings catches this."
@@ -417,10 +417,10 @@
       "id": "game-035",
       "question": "What makes exploratory testing especially valuable in games?",
       "options": [
-        "Games don't have requirements, so scripted tests are impossible",
-        "Games have huge state spaces and emergent behaviour, so a skilled tester trying unusual combinations finds bugs scripted cases miss",
-        "It doesn't need any bug reports",
-        "Exploratory testing replaces certification testing"
+        "Games don't have written requirements, so scripted test cases are impossible to write for them",
+        "Games have huge state spaces and emergent behaviour, so unusual combinations find bugs that scripted cases miss",
+        "Exploratory testing doesn't need bug reports, so testers can cover far more of the game each day",
+        "Exploratory testing replaces certification testing, because platform holders accept session notes"
       ],
       "answer": 1,
       "explanation": "Physics, AI, player creativity and system interactions produce situations no one wrote a case for. Teams usually mix test cases (for coverage) with charters for exploratory sessions."

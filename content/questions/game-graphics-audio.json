@@ -9,10 +9,10 @@
       "id": "game-av-001",
       "question": "A texture or 3D model visibly 'pops' from low to high detail as the player walks toward it. What is the most likely cause?",
       "options": [
-        "A localisation defect",
-        "A save corruption bug",
+        "A localisation defect where the object's name is loaded before its model",
+        "A save corruption bug that restores an older version of the object's model and textures",
         "Level of detail (LoD) switching distances are too short or the transition is not blended",
-        "A sound occlusion defect"
+        "A sound occlusion defect that changes how the object is drawn near walls"
       ],
       "answer": 2,
       "explanation": "LoD lowers detail for distant objects to save performance. Testers look for noticeable popping, missing LoD levels and wrong materials at some LoDs."
@@ -45,10 +45,10 @@
       "id": "game-av-004",
       "question": "Horizontal lines appear to split the image during fast camera turns. What should the tester check?",
       "options": [
-        "The save system",
+        "The save system, because autosaves during camera turns can interrupt the rendering of frames",
         "Screen tearing related to V-Sync or variable refresh settings, on different displays and frame-rate modes",
-        "Text truncation",
-        "The audio mix"
+        "Text truncation in the HUD, since long strings are redrawn on every frame during fast camera movement",
+        "The audio mix, because loud effects during turns can cause visual glitches on some displays"
       ],
       "answer": 1,
       "explanation": "Tearing happens when a new frame is shown mid-refresh. It's tested across V-Sync on/off, frame-rate caps and displays with variable refresh rate."
@@ -57,10 +57,10 @@
       "id": "game-av-005",
       "question": "UI text near the edge of the screen is cut off on some TVs. What should the tester verify?",
       "options": [
-        "That the game runs at 120 FPS",
+        "That the game runs at 120 FPS on those TVs, since a low refresh rate can make the TV crop the picture",
         "That important UI stays inside the safe area and that any safe-area/overscan adjustment setting works",
-        "That the TV is broken",
-        "That the text is translated"
+        "That the TV is faulty, because modern TVs always show the full image without any cropping",
+        "That the text is translated, since untranslated strings are longer and run off the screen"
       ],
       "answer": 1,
       "explanation": "Some TVs crop the edges of the picture. Games keep important UI within a safe area and often let players adjust it. This is a common console requirement."
@@ -69,10 +69,10 @@
       "id": "game-av-006",
       "question": "A sound effect plays but at the wrong time after the event, getting worse the longer the game runs. Which sound defect category fits best?",
       "options": [
-        "Mixing balance",
-        "Wrong sound",
+        "Mixing balance (one sound is too loud or too quiet in the mix)",
+        "Wrong sound (a different effect plays)",
         "Incorrect playback (playback lag / audio drifting out of sync)",
-        "No sound"
+        "No sound (the effect is missing)"
       ],
       "answer": 2,
       "explanation": "Sound defects are often grouped into no sound, wrong sound and incorrect playback. Delay that grows over time hints at a timing or streaming problem and is worth a long-session test."
@@ -81,10 +81,10 @@
       "id": "game-av-007",
       "question": "An enemy behind a thick wall sounds as loud and clear as one in the same room. What audio feature is likely missing or broken?",
       "options": [
-        "Subtitles",
+        "Subtitles and captions for off-screen enemy speech",
         "Occlusion (and obstruction) of sound by geometry",
-        "Level of detail",
-        "Text-to-speech"
+        "Level of detail for distant enemies",
+        "Text-to-speech for menus and chat"
       ],
       "answer": 1,
       "explanation": "Occlusion muffles sounds blocked by walls. In competitive games, wrong occlusion also affects fairness because players rely on audio cues."
@@ -93,10 +93,10 @@
       "id": "game-av-008",
       "question": "Dialogue is too quiet compared to the music in a loud battle. What kind of audio testing finds this?",
       "options": [
-        "Localisation testing only",
-        "Network testing",
-        "Collision testing",
-        "Mix and balance testing, including checking separate volume sliders (music, effects, voice) work"
+        "Localisation testing of the dubbed dialogue lines",
+        "Network testing of voice chat and its volume during online matches",
+        "Collision testing of sound emitters in the level",
+        "Mix and balance testing, including that the music, effects and voice sliders each work"
       ],
       "answer": 3,
       "explanation": "The mix decides what the player hears clearly. Testers check priority sounds (dialogue, warnings) are audible in busy scenes and that each volume slider changes only its own channel."
@@ -105,9 +105,9 @@
       "id": "game-av-009",
       "question": "Why should audio be tested with headphones, TV speakers and surround systems?",
       "options": [
-        "It's only required by marketing",
-        "Because subtitles change",
-        "To test frame rate",
+        "Because marketing requires it, so trailers can show that the game supports every kind of audio device",
+        "Because the subtitles change depending on the output, so each device needs its own subtitle check",
+        "Because the audio output affects the frame rate, so each device must be tested for performance",
         "Spatial positioning, dynamic range and mix behave differently on each output, and some bugs only appear on one"
       ],
       "answer": 3,
@@ -117,9 +117,9 @@
       "id": "game-av-010",
       "question": "A historical game shows a weapon or uniform that did not exist in that period. Which kind of testing raises this?",
       "options": [
-        "Smoke testing",
-        "Performance testing",
-        "Controller testing",
+        "Smoke testing of each new build that adds weapons and uniforms",
+        "Performance testing of scenes with many detailed character models and props",
+        "Controller testing of the weapon selection and inventory menus",
         "Historical/content accuracy review as part of artistic and content testing"
       ],
       "answer": 3,
@@ -129,10 +129,10 @@
       "id": "game-av-011",
       "question": "What does a colour-blind mode need to be tested for?",
       "options": [
-        "That information shown by colour (teams, rarity, warnings) is still distinguishable in each mode, and nothing relies on colour alone",
-        "That the game looks the same as without it",
-        "Only that the option appears in the menu",
-        "That all colours turn grey"
+        "That information shown by colour (teams, rarity, warnings) is still clear in each mode and never relies on colour alone",
+        "That the game looks exactly the same as it does without the mode turned on, so no player gets an advantage",
+        "Only that the option appears in the settings menu and is saved correctly after the game is restarted",
+        "That all colours in the game turn to grey, so colour-blind players see exactly what everyone else sees"
       ],
       "answer": 0,
       "explanation": "Simulators help, but the key check is that the game's meaning survives. Shapes, icons and patterns should back up colour coding."
@@ -141,9 +141,9 @@
       "id": "game-av-012",
       "question": "Textures look blurry for several seconds after a fast travel, then sharpen. What's the likely area to investigate and how?",
       "options": [
-        "Network lag; test online",
-        "Localisation; switch language",
-        "Audio occlusion; test with headphones",
+        "Network lag; play online with a slow connection and check how long the server takes to send the textures",
+        "Localisation; switch the language and check whether the translated texture files are larger than English ones",
+        "Audio occlusion; test with headphones and check whether loud sounds delay the loading of the textures",
         "Texture streaming; test on the slowest supported storage and hardware and measure how long assets take to load"
       ],
       "answer": 3,

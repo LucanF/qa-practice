@@ -12,7 +12,7 @@
         "SQL injection",
         "Cross-Site Scripting (XSS)",
         "CSRF",
-        "A performance issue"
+        "A performance issue in rendering"
       ],
       "answer": 1,
       "explanation": "XSS: user input rendered as executable script. Output must be encoded for its context."
@@ -34,9 +34,9 @@
       "question": "You change /api/orders/1001 to /api/orders/1002 and see another customer's order. This vulnerability is called:",
       "options": [
         "Insecure Direct Object Reference (IDOR) / broken access control",
-        "SQL injection",
-        "Denial of service",
-        "Weak password policy"
+        "SQL injection through the order id in the URL",
+        "Denial of service by requesting many order ids quickly",
+        "Weak password policy on customer accounts"
       ],
       "answer": 0,
       "explanation": "Broken access control is #1 in the OWASP Top 10. The server must check that the logged-in user is allowed to access each object."
@@ -70,9 +70,9 @@
       "question": "What is CSRF (Cross-Site Request Forgery)?",
       "options": [
         "A malicious site makes the victim's browser send an authenticated request to another site where they are logged in",
-        "Injecting SQL into a form",
-        "Reading another user's files",
-        "Guessing passwords"
+        "An attacker injects SQL code into a form field on the victim's site so the database runs the attacker's own query",
+        "An attacker reads files belonging to another user by changing a path in the request",
+        "An attacker guesses passwords by trying many common ones against the login form"
       ],
       "answer": 0,
       "explanation": "Defences: anti-CSRF tokens, SameSite cookies, checking Origin headers, re-authentication for sensitive actions."
@@ -82,9 +82,9 @@
       "question": "What is the difference between a vulnerability scan and a penetration test?",
       "options": [
         "A scan is automated and finds known issues; a pen test is a goal-driven attack by skilled people that tries to exploit and chain weaknesses",
-        "They are identical",
-        "A pen test is fully automated",
-        "A scan requires physical access"
+        "They are identical; 'pen test' is just the commercial name that vendors use for a scan of known issues",
+        "A pen test is fully automated and runs every night against production, while a scan is done by hand by an external security consultant",
+        "A scan requires physical access to the servers, while a pen test can be done remotely over the internet"
       ],
       "answer": 0,
       "explanation": "Scanners (e.g. OWASP ZAP, Burp scanner) give broad coverage; pen testers find logic flaws and real impact."
@@ -94,9 +94,9 @@
       "question": "Which is a security check every functional tester can do?",
       "options": [
         "Check that error pages and API responses don't leak stack traces, internal paths or sensitive data",
-        "Rewrite the encryption library",
-        "Configure the firewall",
-        "Audit the source code of the OS"
+        "Rewrite the encryption library used by the application to make it stronger against attacks",
+        "Configure the production firewall rules to block suspicious IP addresses",
+        "Audit the source code of the operating system that runs the web servers"
       ],
       "answer": 0,
       "explanation": "Also: access other users' data by changing ids, try actions as a lower role, check that logout really ends the session."
@@ -106,9 +106,9 @@
       "question": "How should passwords be stored by the server?",
       "options": [
         "Hashed with a slow, salted algorithm such as bcrypt, scrypt or Argon2",
-        "Encrypted with a reversible key",
-        "In plain text in a protected table",
-        "Base64-encoded"
+        "Encrypted with a reversible key kept on the server, so support can recover them",
+        "In plain text, in a table only admins can read",
+        "Base64-encoded so they can't be read at a glance"
       ],
       "answer": 0,
       "explanation": "Base64 is encoding, not security. Passwords should never be recoverable, only verified."

@@ -9,10 +9,10 @@
       "id": "game-cert-001",
       "question": "What is the purpose of a pre-certification (pre-cert) pass by the studio's own QA?",
       "options": [
-        "To test only gameplay balance",
+        "To test only gameplay balance, since certification doesn't check whether the game is fun or fair",
         "To find and fix platform requirement failures before the build is submitted, because a failed submission costs time and money",
-        "To replace the platform holder's certification",
-        "To translate the game"
+        "To replace the platform holder's certification, so the game can be released without being submitted for review",
+        "To translate the game into all required languages before the build is sent to the platform holder"
       ],
       "answer": 1,
       "explanation": "Platform holders test submissions against their requirements. Internal pre-cert passes with the same checklists reduce the risk of a failed submission and a slipped release date."
@@ -22,9 +22,9 @@
       "question": "According to the public Xbox certification documentation, what has historically been the most common reason titles fail certification?",
       "options": [
         "Title stability: crashes or hangs during the test pass",
-        "Wrong font size in the credits",
-        "Too many achievements",
-        "Missing a day-one patch"
+        "Wrong font sizes in the credits and legal screens",
+        "Too many achievements for the size of the game",
+        "Missing a day-one patch on the release date"
       ],
       "answer": 0,
       "explanation": "Microsoft publishes its top failing test cases; stability (crashes, hangs, unresponsive titles) has long been at the top. Long, varied test passes and soak tests target it."
@@ -33,10 +33,10 @@
       "id": "game-cert-003",
       "question": "During gameplay, the user signs out of their platform profile from the system menu. What must the game do?",
       "options": [
-        "Keep playing as if nothing happened and save to the signed-out profile",
-        "Detect the sign-out, stop using that user's data and return to a safe state (for example the title screen) without crashing or corrupting saves",
-        "Delete the user's save to be safe",
-        "Crash, because this is a platform problem"
+        "Keep playing as if nothing happened, and save the progress to the signed-out profile when the level ends",
+        "Detect the sign-out, stop using that user's data and return to a safe state (e.g. title screen) without losing saves",
+        "Delete the user's local save data straight away, to make sure no other user can access their progress",
+        "Crash to the home screen, because sign-out is a platform event that the game does not need to handle"
       ],
       "answer": 1,
       "explanation": "User and profile changes during play are classic certification test cases on consoles and PC stores. The game must handle them gracefully and protect save data."
@@ -45,9 +45,9 @@
       "id": "game-cert-004",
       "question": "The console is put into suspend (rest mode / quick resume) for several hours, then resumed. What should a tester check?",
       "options": [
-        "Nothing; suspend is handled entirely by the console",
-        "Only that the logo appears",
-        "That the game restarts from the title screen every time",
+        "Nothing: suspend and resume are handled entirely by the console, so the game itself needs no special testing for it",
+        "Only that the logo appears again after resuming, since that shows the game process is still running",
+        "That the game always restarts from the title screen, because online sessions can't survive a suspend",
         "The game resumes correctly, reconnects online services if needed, and handles expired sessions or changed network state"
       ],
       "answer": 3,
@@ -57,10 +57,10 @@
       "id": "game-cert-005",
       "question": "The power is cut while the game shows a 'Saving…' icon. What is the expected behaviour on the next launch?",
       "options": [
-        "The game must refuse to start",
-        "The player must reinstall the game",
+        "The game refuses to start until the player deletes the damaged save from the console's storage settings",
+        "The player has to reinstall the game, because a power cut while saving can damage the installed files",
         "The previous valid save (or a backup) loads; the game never loads a half-written save or crashes",
-        "The save is lost and that is acceptable"
+        "The save is lost and the player starts again, which is acceptable because power cuts are very rare"
       ],
       "answer": 2,
       "explanation": "Save corruption is one of the most damaging game bugs. Robust games write to a temporary file and swap when complete, or keep backups. Power-loss tests check this."
@@ -69,10 +69,10 @@
       "id": "game-cert-006",
       "question": "A player's account has online multiplayer disabled by parental controls. They choose 'Play online'. What should happen?",
       "options": [
-        "The game ignores the setting because the user chose online play",
-        "The game crashes",
+        "The game ignores the parental setting, because the player explicitly chose to play online from the menu",
+        "The game crashes, since the platform does not let it read the account's parental settings",
         "The game respects the privilege, does not start online play, and shows the platform's own message or resolution flow",
-        "The game starts online play but disables voice chat only"
+        "The game starts online play anyway but turns off voice and text chat for that player only"
       ],
       "answer": 2,
       "explanation": "Respecting user privileges (multiplayer, communication, user-generated content) is a platform requirement and a common certification failure."
@@ -81,10 +81,10 @@
       "id": "game-cert-007",
       "question": "Why do platform holders require the game to use their official terms, such as the exact name of a button or a store?",
       "options": [
-        "It is optional and never checked",
-        "Only for legal trademark reasons that QA can ignore",
+        "It's optional: platform holders publish their terms as guidance, but they are never checked during certification",
+        "Only for legal trademark reasons, which the legal team handles, so QA can safely ignore any wrong terms",
         "Consistent terminology avoids confusing players and is part of the platform's requirements; wrong terms are certification failures",
-        "Because translations are easier"
+        "Because official terms make translations easier and cheaper, which is why only localised builds are checked"
       ],
       "answer": 2,
       "explanation": "Platform terminology (controller names, buttons, network services) is checked in certification. Localised versions must use the official translated terms too."
@@ -93,10 +93,10 @@
       "id": "game-cert-008",
       "question": "What is the role of age rating systems such as PEGI and ESRB for QA?",
       "options": [
-        "They only affect the box art, so QA ignores them",
-        "QA assigns the age rating",
-        "QA checks that the content in the build matches what was declared for the rating (violence, language, purchases) and that rating screens and icons are correct per region",
-        "Age ratings only matter for movies"
+        "They only affect the box art and store page, so QA can ignore them and leave them to marketing",
+        "QA assigns the age rating at the end of development, based on the content they saw while testing",
+        "QA checks that the build's content matches what was declared for the rating, and that rating screens are right per region",
+        "Age ratings only apply to films and TV; games use the platform holder's own content guidelines instead"
       ],
       "answer": 2,
       "explanation": "If shipped content differs from what was declared (for example unlockable content not disclosed), the rating can be revoked. QA helps verify declared content and region-specific requirements."
@@ -105,10 +105,10 @@
       "id": "game-cert-009",
       "question": "You disconnect the network cable while the game is uploading a leaderboard score. What is the most important expectation?",
       "options": [
-        "The game should freeze until the cable is back",
+        "The game should freeze on the upload screen until the cable is plugged back in",
         "The game shows a clear message, does not hang, and recovers when the connection returns",
-        "The score should be deleted",
-        "The game must close"
+        "The score should be deleted, so the player has to play again to post a new one",
+        "The game must close and return to the home screen, to avoid sending partial data"
       ],
       "answer": 1,
       "explanation": "Network loss at every online touchpoint (matchmaking, purchases, uploads) is a standard compliance test. Hangs or infinite spinners are failures."
@@ -117,10 +117,10 @@
       "id": "game-cert-010",
       "question": "What is a release candidate (RC) build in console development?",
       "options": [
-        "A build containing debug menus for QA",
+        "A build with debug menus and cheats enabled so QA can test faster",
         "A build the team believes is ready to ship and submits for final testing and certification",
-        "The first playable prototype",
-        "A build only for marketing screenshots"
+        "The first playable prototype that is shown to the publisher",
+        "A build made only for capturing marketing screenshots, trailers and press previews"
       ],
       "answer": 1,
       "explanation": "An RC must be complete, without debug features or placeholder content. If it fails certification, a new RC is made and the cycle repeats."
@@ -129,10 +129,10 @@
       "id": "game-cert-011",
       "question": "A tester finds that a debug menu can still be opened in the submission build with a button combination. Why is this serious?",
       "options": [
-        "It's a localisation issue",
-        "It is a nice easter egg and should stay",
-        "Submission builds must not contain debug or test functionality; it is a certification failure and may let players cheat or crash the game",
-        "It only matters for PC games"
+        "It's a localisation issue, because the debug menu text is usually only in English and not translated",
+        "It's a nice easter egg that players will enjoy finding, so it should stay in the final release build",
+        "Submission builds must not contain debug features; it fails certification and may let players cheat or crash the game",
+        "It only matters for PC games, because console players have no way to enter button combinations in menus"
       ],
       "answer": 2,
       "explanation": "Release builds must be free of debug UI and test code paths. Leftover debug menus fail certification and can expose unfinished content."
@@ -141,10 +141,10 @@
       "id": "game-cert-012",
       "question": "Why do game QA teams keep a test bench with different console models, storage types and display settings?",
       "options": [
-        "To make test passes slower",
-        "Only to test controller colours",
-        "Certification and real players cover many hardware configurations; bugs often appear only on one model, storage type, resolution or HDR setting",
-        "Because emulators are not allowed"
+        "To make test passes slower, so testers have more time to notice small visual bugs on each model",
+        "Only to test that different controller colours and editions are recognised correctly by the game",
+        "Bugs often appear on only one console model, storage type, resolution or HDR setting, and certification covers them all",
+        "Because platform holders don't allow emulators, so every test must run on a physical console in the office"
       ],
       "answer": 2,
       "explanation": "A test bench mirrors the configurations the platform will test (for example base and pro consoles, external storage, different video modes). Coverage across these is planned, not left to chance."

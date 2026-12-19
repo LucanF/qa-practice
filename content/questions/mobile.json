@@ -9,10 +9,10 @@
       "id": "mobile-001",
       "question": "Which is specific to mobile app testing compared to web?",
       "options": [
-        "Checking button labels",
+        "Checking that button labels, icons and error messages are correct and consistent on every screen of the app",
         "Interruptions (calls, notifications), network switching, permissions, battery, orientation, background/foreground",
-        "Checking spelling",
-        "Testing login"
+        "Checking spelling and grammar in all texts, error messages and notifications",
+        "Testing login, logout and password reset with valid and invalid credentials"
       ],
       "answer": 1,
       "explanation": "Also: install, update and uninstall, OS versions, screen sizes, push notifications, deep links and store builds."
@@ -21,10 +21,10 @@
       "id": "mobile-002",
       "question": "What does responsive design testing verify?",
       "options": [
-        "How fast the application responds",
+        "How fast the application responds to user input",
         "How the layout adapts to different screen sizes and orientations",
-        "How quickly users complete tasks",
-        "The application's uptime"
+        "How quickly users complete their tasks on each screen",
+        "How much of the time the application is available"
       ],
       "answer": 1,
       "explanation": "'Responsive' means the layout adapts to the viewport. Speed is performance testing."
@@ -34,9 +34,9 @@
       "question": "Which is the difference between a native, a hybrid and a mobile web app?",
       "options": [
         "Native is built for one platform with its SDK; hybrid wraps web code in a native shell; mobile web runs in the browser",
-        "They are all the same",
-        "Hybrid apps run only on tablets",
-        "Mobile web apps must be installed from the store"
+        "They are the same thing; the terms are used by different vendors to describe one kind of app",
+        "Native apps run only on phones, hybrid apps only on tablets, and mobile web apps only on desktop computers and laptops",
+        "Mobile web apps must be installed from the store; native and hybrid apps are opened in a browser"
       ],
       "answer": 0,
       "explanation": "The type affects which tools you use and which platform-specific risks apply."
@@ -46,9 +46,9 @@
       "question": "How should you choose which devices to test on?",
       "options": [
         "Use analytics and market data to cover the most used OS versions, screen sizes and manufacturers, plus key edge cases",
-        "Only the newest iPhone",
-        "Every device ever made",
-        "Only emulators"
+        "Test only on the newest iPhone and the newest Android flagship, because most users upgrade their phone every year",
+        "Test on every device ever made, because any device could be used by a customer at some point",
+        "Test only on emulators and simulators, because they behave exactly like real devices in all cases"
       ],
       "answer": 0,
       "explanation": "Combine real devices for key models, emulators/simulators for breadth, and cloud device farms (BrowserStack, Sauce Labs, Firebase Test Lab)."
@@ -58,9 +58,9 @@
       "question": "A user starts a payment, gets a phone call, and returns to the app 2 minutes later. What should you verify?",
       "options": [
         "The app resumes in a consistent state: the payment is either completed or safely recoverable, with no duplicate charge",
-        "The app plays a sound",
-        "The app closes",
-        "Nothing, calls are out of scope"
+        "The app plays a notification sound when the user comes back, so they notice the payment",
+        "The app closes and restarts from the home screen, so the user can start the payment again from the beginning",
+        "Nothing in particular, because incoming calls are handled by the OS and are out of scope"
       ],
       "answer": 0,
       "explanation": "Interruption testing: calls, SMS, notifications, low battery, switching apps, locking the screen."
@@ -70,9 +70,9 @@
       "question": "What should you check when the app asks for camera permission and the user denies it?",
       "options": [
         "The app explains why it needs it, keeps working where possible, and lets the user grant it later",
-        "The app crashes",
-        "The app asks again in a loop",
-        "The app deletes user data"
+        "The app crashes, so the user understands that the permission is required",
+        "The app asks again in a loop until the user finally grants the permission it needs to continue",
+        "The app signs the user out and deletes local data for privacy reasons"
       ],
       "answer": 0,
       "explanation": "Test grant, deny, 'only this time', and revoking permission in system settings while the app is running."
@@ -82,9 +82,9 @@
       "question": "Which network conditions should a mobile app be tested under?",
       "options": [
         "Wi-Fi, 4G/5G, slow 3G, offline, and switching between them mid-action",
-        "Only fast Wi-Fi",
-        "Only offline",
-        "Only Ethernet"
+        "Only fast Wi-Fi, since most users are at home or in the office",
+        "Only offline mode, because online is covered by API tests",
+        "Only wired Ethernet through a desktop network bridge"
       ],
       "answer": 0,
       "explanation": "Look for timeouts, retries, offline messages, data sync and no data loss when the connection drops."
@@ -94,9 +94,9 @@
       "question": "Why test app UPDATES and not only fresh installs?",
       "options": [
         "Existing users upgrade with existing data, settings and sessions, which can break with migrations",
-        "Updates are always safe",
-        "Fresh installs are rare",
-        "App stores test updates for you"
+        "Updates are always safe, because the app store reviews and tests every new version before it is released",
+        "Fresh installs are rare, so most testing time should go to the update path anyway",
+        "App stores test updates for you, so the team only needs to test fresh installs"
       ],
       "answer": 0,
       "explanation": "Test upgrading from the previous versions in use: data migration, logged-in sessions, cached data, and feature flags."

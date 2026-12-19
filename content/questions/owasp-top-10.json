@@ -81,10 +81,10 @@
       "id": "owasp-007",
       "question": "What is an SBOM, and why does it matter for supply chain security?",
       "options": [
-        "A load-testing report",
+        "A load-testing report that lists how each component of the software behaved under peak traffic",
         "A list of all components and versions in the software, so you can quickly find affected products when a library vulnerability is announced",
-        "A browser security setting",
-        "A type of penetration test"
+        "A browser security setting that blocks scripts from components that are not on an approved list",
+        "A type of penetration test that attacks each third-party component of the software one at a time to find which libraries are vulnerable"
       ],
       "answer": 1,
       "explanation": "A Software Bill of Materials lists every dependency. When a library like Log4j has a critical bug, an SBOM tells you within minutes whether you're affected."
@@ -93,10 +93,10 @@
       "id": "owasp-008",
       "question": "A login form sends the password in the URL: /login?user=ana&password=Secret1. What is the main risk?",
       "options": [
-        "None, if the site uses HTTPS",
+        "None, as long as the site uses HTTPS everywhere",
         "The password ends up in browser history, server logs and proxies",
-        "The page loads more slowly",
-        "Only SEO is affected"
+        "The page loads more slowly, because the URL is longer than usual",
+        "Only search engine ranking is affected by the URL"
       ],
       "answer": 1,
       "explanation": "Even over HTTPS, URLs are stored in history and logs. Sensitive data belongs in the request body. This is an A04 Cryptographic Failures (sensitive data exposure) issue."
@@ -105,7 +105,7 @@
       "id": "owasp-009",
       "question": "Which is the best way to store user passwords?",
       "options": [
-        "Encrypted with AES so admins can recover them",
+        "Encrypted with AES so admins can recover them when users forget",
         "Hashed with a slow, salted algorithm such as bcrypt or Argon2",
         "Hashed with MD5",
         "Base64 encoded"
@@ -117,10 +117,10 @@
       "id": "owasp-010",
       "question": "You type O'Brien in a search box and get a SQL syntax error. What should you report?",
       "options": [
-        "Nothing, apostrophes are rare",
+        "Nothing: names with apostrophes are rare, so it's not worth reporting a bug",
         "A possible SQL injection: the input reaches the query without parameterisation",
-        "A usability issue only",
-        "A performance issue"
+        "A usability issue only: the error message should be friendlier",
+        "A performance issue: the query is slow when it contains symbols"
       ],
       "answer": 1,
       "explanation": "A database error from a single quote strongly suggests the input is pasted into SQL. That's A05 Injection; the fix is parameterised queries."
@@ -153,10 +153,10 @@
       "id": "owasp-013",
       "question": "What is an \"abuse case\"?",
       "options": [
-        "A test written by a hacker",
+        "A test written by an external hacker during a bug bounty programme",
         "A scenario describing how someone could misuse a feature, used to design negative and security tests",
-        "A production incident report",
-        "A load test"
+        "A production incident report that describes how a feature was misused by a real attacker",
+        "A load test that sends far more requests than a real user ever would"
       ],
       "answer": 1,
       "explanation": "For each use case (\"apply a coupon\"), write abuse cases (\"apply it twice\", \"apply it to someone else's cart\"). They are a key tool against A06."
@@ -177,10 +177,10 @@
       "id": "owasp-015",
       "question": "You log out, then press Back and refresh, and you are still logged in. What is the likely problem?",
       "options": [
-        "Browser cache only, not a bug",
+        "Browser cache only, so it's expected and not a bug",
         "The session is not invalidated on the server at logout",
-        "A CSS issue",
-        "A performance problem"
+        "A CSS issue that hides the logged-out state",
+        "A performance problem in the logout request"
       ],
       "answer": 1,
       "explanation": "Logout must end the session on the server, not just delete the cookie in the browser. Otherwise old tokens keep working (A07)."
@@ -190,9 +190,9 @@
       "question": "A page loads a script from a CDN. What protects users if the CDN file is changed by an attacker?",
       "options": [
         "Subresource Integrity (an integrity hash on the script tag)",
-        "Minifying the script",
-        "Loading it with async",
-        "Using HTTP/2"
+        "Minifying the script so it is harder to read",
+        "Loading the script with the async attribute",
+        "Serving the script over HTTP/2 instead of HTTP/1.1 from the CDN"
       ],
       "answer": 0,
       "explanation": "With SRI the browser checks the file's hash and refuses to run a modified script. This is an A08 Software or Data Integrity control."
@@ -214,9 +214,9 @@
       "question": "Why did the 2025 list rename A09 to \"Security Logging & Alerting Failures\"?",
       "options": [
         "To stress that logs only help if someone is alerted and acts on them",
-        "Because logging is no longer required",
-        "Because it was merged with monitoring tools",
-        "Because GDPR banned logging"
+        "Because logging is no longer required for compliance under the 2025 list",
+        "Because it was merged into the monitoring tools category",
+        "Because GDPR now forbids logging of security events"
       ],
       "answer": 0,
       "explanation": "A log nobody looks at doesn't stop an attack. Testers can check that security events are logged and that the alerts actually reach someone."
@@ -228,7 +228,7 @@
         "A10 Mishandling of Exceptional Conditions",
         "A05 Injection",
         "A04 Cryptographic Failures",
-        "A03 Software Supply Chain Failures"
+        "A03 Software Supply Chain Failures (2025)"
       ],
       "answer": 0,
       "explanation": "\"Failing open\" on errors is exactly what A10, new in 2025, is about. Systems should fail safely and deny access when a check can't be completed."
@@ -237,10 +237,10 @@
       "id": "owasp-020",
       "question": "As a tester, what's the most useful way to use the OWASP Top 10?",
       "options": [
-        "As a complete security test plan",
+        "As a complete security test plan: if all ten categories are tested and pass, the application can be considered secure and ready to release",
         "As awareness: a checklist of the most common risks to include in test ideas, with the OWASP Testing Guide (WSTG) for the detailed how-to",
-        "Only security specialists should read it",
-        "Only to pass compliance audits"
+        "Not at all: only security specialists should read it, because testers lack the tools to act on the findings",
+        "Only to pass compliance audits, by showing auditors a document that maps each category to a policy"
       ],
       "answer": 1,
       "explanation": "The Top 10 is an awareness document, not a full standard. Use it to shape test ideas and conversations, and use WSTG and ASVS for detailed testing and requirements."

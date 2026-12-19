@@ -21,10 +21,10 @@
       "id": "sql-002",
       "question": "What is the difference between INNER JOIN and LEFT JOIN?",
       "options": [
-        "No difference",
+        "There is no difference; both return the same rows and the keyword is optional",
         "INNER returns only matching rows; LEFT returns all rows from the left table plus matches (NULL where none)",
-        "LEFT returns only unmatched rows",
-        "INNER JOIN is always faster so it's always used"
+        "LEFT returns only the rows from the left table that have no matching row at all in the right table",
+        "INNER JOIN is always faster, so it's used everywhere and LEFT JOIN is deprecated"
       ],
       "answer": 1,
       "explanation": "Useful in QA: LEFT JOIN … WHERE right.id IS NULL finds orphan records."
@@ -45,10 +45,10 @@
       "id": "sql-004",
       "question": "How do you find duplicate emails in a users table?",
       "options": [
-        "SELECT DISTINCT email FROM users;",
+        "SELECT DISTINCT email FROM users ORDER BY email;",
         "SELECT email, COUNT(*) FROM users GROUP BY email HAVING COUNT(*) > 1;",
-        "SELECT * FROM users WHERE email = email;",
-        "DELETE FROM users WHERE duplicate;"
+        "SELECT * FROM users WHERE email = email AND id > 1 ORDER BY email;",
+        "SELECT email FROM users WHERE COUNT(email) > 1;"
       ],
       "answer": 1,
       "explanation": "DISTINCT hides duplicates rather than finding them."

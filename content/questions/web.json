@@ -9,10 +9,10 @@
       "id": "web-001",
       "question": "When testing a web form with required fields, what is the most important capability to verify?",
       "options": [
-        "The field has a red asterisk next to the label",
+        "The field has a red asterisk next to its label to show users clearly that it is required",
         "The form prevents submission and shows an error message when required fields are empty",
-        "The field label is bold",
-        "The field has placeholder text"
+        "The field label is shown in bold so users notice it is important",
+        "The field has placeholder text that explains what should be entered"
       ],
       "answer": 1,
       "explanation": "Functional behaviour beats cosmetics: the system must block invalid submission and tell the user why."
@@ -21,10 +21,10 @@
       "id": "web-002",
       "question": "You're testing a shopping cart. What is critical to verify?",
       "options": [
-        "The cart icon is in the top right corner",
+        "The cart icon is shown in the top right corner of every page",
         "When item quantities change, subtotal and total recalculate correctly",
-        "The cart page has a friendly design",
-        "Items link to their product page"
+        "The cart page has a friendly design that matches the brand style",
+        "Each item in the cart links back to its product detail page"
       ],
       "answer": 1,
       "explanation": "Money calculations are the highest-risk part of a cart. Prefer the functional, business-critical option over cosmetic ones."
@@ -45,10 +45,10 @@
       "id": "web-004",
       "question": "What is the difference between localStorage and sessionStorage?",
       "options": [
-        "No difference",
+        "There is no difference; both are cleared when the browser is closed",
         "localStorage persists after the browser is closed; sessionStorage is cleared when the tab closes",
-        "sessionStorage is sent to the server with every request",
-        "localStorage is encrypted"
+        "sessionStorage is sent to the server with every request, like a cookie; localStorage never is",
+        "localStorage is encrypted by the browser, while sessionStorage is not"
       ],
       "answer": 1,
       "explanation": "Neither is sent to the server automatically; cookies are."
@@ -57,10 +57,10 @@
       "id": "web-005",
       "question": "Cross-browser testing primarily checks:",
       "options": [
-        "That the backend works",
+        "That the backend services work correctly whichever browser or version is used",
         "That the application looks and behaves consistently across browsers and versions",
-        "Server load",
-        "API contracts"
+        "That the servers can handle the load of many different browsers",
+        "That the API contracts between frontend and backend are respected"
       ],
       "answer": 1,
       "explanation": "Combine it with responsive testing. Pairwise helps pick browser × OS combinations."
@@ -70,9 +70,9 @@
       "question": "A user double-clicks the 'Place order' button. What should you verify?",
       "options": [
         "Only one order is created (button disabled while processing and/or server-side duplicate protection)",
-        "Two orders are created",
-        "The page reloads",
-        "The button changes colour"
+        "Two orders are created, because the user clicked the button twice on purpose and both should be honoured",
+        "The page reloads and clears the form, so the user has to fill it in again",
+        "The button changes colour on the second click to show it was pressed twice"
       ],
       "answer": 0,
       "explanation": "Double submission is a classic bug. Check both the UI and the backend (idempotency)."
@@ -82,9 +82,9 @@
       "question": "What does a 'Copy as cURL' from the Network tab help with?",
       "options": [
         "Reproducing the exact request outside the browser and attaching it to a bug report",
-        "Copying the page design",
-        "Clearing the cache",
-        "Translating the page"
+        "Copying the page's HTML and CSS so the same design can be reused in another project",
+        "Clearing the browser cache for that request so it is downloaded again",
+        "Translating the page into another language using the browser's tools"
       ],
       "answer": 0,
       "explanation": "Developers can replay the request instantly, and you can modify it to test edge cases."

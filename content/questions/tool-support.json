@@ -10,9 +10,9 @@
       "question": "Which is a realistic BENEFIT of test automation?",
       "options": [
         "Less repetitive manual work and more consistent, repeatable execution",
-        "No more test maintenance",
-        "Finding all defects",
-        "No need for skilled testers"
+        "No more test maintenance once the scripts have been written and reviewed",
+        "Finding all of the defects that manual testing would miss",
+        "No more need for skilled testers to design the test cases"
       ],
       "answer": 0,
       "explanation": "Benefits: saves time on repetitive work, consistency, objective measurements, faster feedback. It does not remove maintenance or the need for skills."
@@ -22,9 +22,9 @@
       "question": "Which is a common RISK of introducing a test tool?",
       "options": [
         "Unrealistic expectations about what the tool can do and underestimating the effort to maintain tests",
-        "Tests become more consistent",
-        "Faster feedback",
-        "Better reporting"
+        "Tests become more consistent and repeatable, so results are easier to compare between runs",
+        "Feedback on each change arrives faster, so developers have to react to failures more often",
+        "Reporting becomes more detailed, so stakeholders receive more information than they asked for"
       ],
       "answer": 0,
       "explanation": "Other risks: vendor going out of business, poor support, tool not compatible with your platform, over-reliance on the tool."
@@ -33,10 +33,10 @@
       "id": "tool-support-003",
       "question": "What should an organisation do FIRST when introducing a new test tool?",
       "options": [
-        "Buy enterprise licences for everyone",
+        "Buy enterprise licences for everyone so all teams can start",
         "Run a pilot project to evaluate the tool in the real context",
-        "Automate every existing test case at once",
-        "Stop manual testing"
+        "Automate every existing test case at once to show quick value",
+        "Stop manual testing so the team is forced to use the new tool"
       ],
       "answer": 1,
       "explanation": "A pilot shows how the tool fits processes and infrastructure, what the real costs and benefits are, and what standards are needed before a wider rollout."
@@ -46,7 +46,7 @@
       "question": "Jira, Azure DevOps or YouTrack are primarily used in testing as:",
       "options": [
         "Defect and test management tools",
-        "Performance testing tools",
+        "Performance and load testing tools for web apps",
         "Static analysis tools",
         "Database clients"
       ],
@@ -60,7 +60,7 @@
         "Unit testing frameworks",
         "Performance and load testing tools",
         "Accessibility checkers",
-        "Requirement management tools"
+        "Requirement and test case management tools"
       ],
       "answer": 1,
       "explanation": "These tools generate load and measure response times and throughput."
@@ -70,9 +70,9 @@
       "question": "Which tool category runs automated checks on every commit and reports the result back to the team?",
       "options": [
         "CI/CD pipelines such as GitHub Actions, GitLab CI or Jenkins",
-        "Spreadsheets",
-        "Screen recorders",
-        "Wikis"
+        "Spreadsheets shared by the team that list test results per build",
+        "Screen recorders that capture each test session for later review",
+        "Wikis such as Confluence where test plans and results are stored"
       ],
       "answer": 0,
       "explanation": "Continuous integration runs builds and tests automatically, giving fast feedback and enabling continuous delivery."
@@ -82,9 +82,9 @@
       "question": "Containers and virtualisation (e.g. Docker) help testing mainly by:",
       "options": [
         "Providing consistent, reproducible test environments that are quick to create and destroy",
-        "Writing test cases automatically",
-        "Replacing test data",
-        "Removing the need for monitoring"
+        "Writing test cases automatically from the application's container images and their configuration files",
+        "Replacing test data, because containers already include production data",
+        "Removing the need for monitoring, since containers restart automatically"
       ],
       "answer": 0,
       "explanation": "Environments as code reduce 'works on my machine' problems and make parallel test environments cheap."
@@ -94,9 +94,9 @@
       "question": "Which tool helps you inspect and modify HTTP traffic between a mobile app and its backend?",
       "options": [
         "A proxy such as Charles, Fiddler or mitmproxy",
-        "A linter",
-        "A spreadsheet",
-        "A code coverage tool"
+        "A linter such as ESLint or SwiftLint",
+        "A spreadsheet with request logs exported from the server",
+        "A code coverage tool such as JaCoCo"
       ],
       "answer": 0,
       "explanation": "Debugging proxies show requests and responses and can throttle, rewrite or replay them, which is very useful for mobile and API testing."

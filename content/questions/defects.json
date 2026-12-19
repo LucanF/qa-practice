@@ -11,7 +11,7 @@
       "options": [
         "To identify root causes and prevent future defects",
         "To review, prioritise, assign and decide how to resolve defects",
-        "To verify that all reported defects are reproducible",
+        "To verify that every reported defect is reproducible and correctly written",
         "To negotiate timelines with development"
       ],
       "answer": 1,
@@ -57,10 +57,10 @@
       "id": "defects-005",
       "question": "A developer marks your bug 'Cannot reproduce'. What is the best first step?",
       "options": [
-        "Close the bug",
+        "Close the bug, since the developer has the final say on whether it is real",
         "Re-check it, add more detail (exact data, environment, logs, video) and discuss with the developer",
-        "Escalate to the manager immediately",
-        "Reopen it without comment"
+        "Escalate to the manager straight away so the developer is told to look again",
+        "Reopen it without any changes, because you already know it happens on your machine and the developer should look harder"
       ],
       "answer": 1,
       "explanation": "Collaborate: reproduce again, compare environments and data, attach evidence, pair with the developer."
@@ -69,10 +69,10 @@
       "id": "defects-006",
       "question": "After a developer fixes a bug and sets it to 'Resolved', what does the tester do next?",
       "options": [
-        "Close it immediately",
+        "Close it straight away, because the developer has already tested the fix",
         "Retest; if it works move to Verified/Closed, otherwise Reopen",
-        "Delete it",
-        "Move it back to New"
+        "Delete it, so the bug list only shows issues that are still open",
+        "Move it back to New, so it goes through triage again before closing"
       ],
       "answer": 1,
       "explanation": "New → Open → In progress → Resolved → Retest → Verified/Closed, or Reopened. Other end states: Rejected, Duplicate, Deferred."
@@ -81,10 +81,10 @@
       "id": "defects-007",
       "question": "Which bug title is the most useful?",
       "options": [
-        "Checkout broken",
-        "Bug in payment",
+        "Checkout is broken for some users on payment, please check this urgently",
+        "Bug in payment: something wrong with the card form",
         "Checkout: 'Pay' button stays disabled after entering a valid card on Safari 17",
-        "Please fix ASAP"
+        "Please fix ASAP: Pay button problem reported by customer"
       ],
       "answer": 2,
       "explanation": "A good title says what, where and under which condition, so triage can understand it without opening the ticket."
@@ -94,9 +94,9 @@
       "question": "What is the main purpose of root cause analysis on defects?",
       "options": [
         "To find why defects were introduced so similar defects can be prevented",
-        "To decide who to blame",
-        "To close defects faster",
-        "To increase the number of defects found"
+        "To decide which person or team is to blame for each defect that reached production",
+        "To close defects faster by skipping the investigation step",
+        "To increase the number of defects that testers report"
       ],
       "answer": 0,
       "explanation": "RCA (e.g. 5 Whys, fishbone diagrams) looks for process causes such as unclear requirements or missing reviews, and leads to process improvement."

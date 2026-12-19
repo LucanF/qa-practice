@@ -21,10 +21,10 @@
       "id": "test-management-002",
       "question": "What is a Requirements Traceability Matrix (RTM) used for?",
       "options": [
-        "Tracking developer hours",
+        "Tracking how many hours each developer spends on every requirement",
         "Mapping requirements to test cases (and defects) to show coverage",
-        "Listing environments",
-        "Storing passwords for test accounts"
+        "Listing the test environments and which versions are deployed to each",
+        "Storing the usernames and passwords of the shared test accounts"
       ],
       "answer": 1,
       "explanation": "Traceability shows each requirement is covered by tests and supports impact analysis when a requirement changes."
@@ -33,10 +33,10 @@
       "id": "test-management-003",
       "question": "Which of these is a typical exit criterion?",
       "options": [
-        "The test environment is ready",
+        "The test environment has been set up and the test data is ready to use",
         "All critical and high defects are fixed or have an agreed workaround, and planned tests are executed",
-        "Test cases are written",
-        "The developer says it's done"
+        "All test cases have been written and reviewed by the business analysts",
+        "The developers say the feature is done and ready to be handed over to QA, and the sprint review is scheduled"
       ],
       "answer": 1,
       "explanation": "Entry criteria = what must be true to start. Exit criteria (Definition of Done) = when to stop: coverage reached, no open critical bugs, sign-off."
@@ -45,10 +45,10 @@
       "id": "test-management-004",
       "question": "You have one day before release and not enough time for the full regression suite. What is the best approach?",
       "options": [
-        "Skip testing",
+        "Skip testing this time and rely on production monitoring to catch any problems",
         "Select tests by risk (critical flows, changed areas, historically buggy areas) and report what was not covered",
-        "Run tests in alphabetical order",
-        "Ask developers to test"
+        "Run the regression tests in alphabetical order until the time runs out, then stop and release whatever has been covered",
+        "Ask the developers to test their own changes and release if they report no issues"
       ],
       "answer": 1,
       "explanation": "Risk-based selection plus transparency: stakeholders can then make an informed go/no-go decision."
@@ -57,10 +57,10 @@
       "id": "test-management-005",
       "question": "What does a test plan typically contain?",
       "options": [
-        "Only the list of test cases",
+        "Only the list of test cases with their detailed steps, test data and expected results for each feature",
         "Scope, approach, resources, schedule, environments, entry/exit criteria, risks and deliverables",
-        "Source code",
-        "Bug reports"
+        "The source code of the features to be tested and their unit tests",
+        "The bug reports raised during previous releases and their status"
       ],
       "answer": 1,
       "explanation": "A plan describes objectives, scope, approach, roles, schedule, environments, tools, entry/exit criteria, risks and mitigations."
@@ -69,7 +69,7 @@
       "id": "test-management-006",
       "question": "Which is a PRODUCT risk rather than a PROJECT risk?",
       "options": [
-        "The test environment will be delivered late",
+        "The test environment will be delivered two weeks late",
         "A calculation may give wrong results to customers",
         "A key tester may leave the team",
         "The budget may be cut"
@@ -81,7 +81,7 @@
       "id": "test-management-007",
       "question": "Which estimation technique uses the knowledge of experts who estimate independently and then converge?",
       "options": [
-        "Wideband Delphi (e.g. Planning Poker)",
+        "Wideband Delphi",
         "Ratio-based estimation",
         "Extrapolation",
         "Three-point estimation"
@@ -106,9 +106,9 @@
       "question": "What is the main purpose of test monitoring and control?",
       "options": [
         "Gathering information on test progress and taking corrective actions when needed",
-        "Writing test scripts",
-        "Fixing defects",
-        "Approving the budget"
+        "Writing and maintaining the automated test scripts for each release",
+        "Fixing the defects found during testing before the end of the sprint so the release can go ahead",
+        "Approving the testing budget and assigning testers to each project"
       ],
       "answer": 0,
       "explanation": "Monitoring collects metrics (progress, coverage, defects). Control uses them to steer: reprioritise, change the schedule, add resources."
@@ -118,9 +118,9 @@
       "question": "Why is configuration management important for testing?",
       "options": [
         "It makes sure all test items and testware are uniquely identified and version-controlled, so results are reproducible",
-        "It replaces defect management",
-        "It is only needed for hardware",
-        "It speeds up test execution"
+        "It replaces defect management, because every change to the code and every bug fix is already tracked in version control",
+        "It is only needed for hardware and physical devices, not for software or test documentation",
+        "It mainly speeds up test execution by letting several testers run the same suite in parallel"
       ],
       "answer": 0,
       "explanation": "You must know exactly which build, configuration and test version produced a result, otherwise defects cannot be reproduced or traced."
@@ -142,9 +142,9 @@
       "question": "What should a test progress report include?",
       "options": [
         "Progress against plan, key metrics, blocking issues, risks and next steps",
-        "Only the number of test cases written",
-        "Personal opinions about developers",
-        "Only the defects found yesterday"
+        "Only the number of test cases written so far in each area",
+        "Personal opinions about how well each developer is performing",
+        "Only the list of defects found during the previous working day and who found them"
       ],
       "answer": 0,
       "explanation": "Reports are tailored to the audience but typically show period, progress, deviations, impediments, metrics, new and changed risks, and planned work."

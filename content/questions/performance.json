@@ -22,9 +22,9 @@
       "question": "What is a soak (endurance) test designed to find?",
       "options": [
         "Problems that appear only after running for a long time, such as memory leaks or connection pool exhaustion",
-        "Spelling mistakes",
-        "Broken links",
-        "Security vulnerabilities"
+        "Spelling and grammar mistakes in error messages that only appear when the system has been busy for a long time",
+        "Broken links and missing images in pages that are rarely visited by real users",
+        "Security vulnerabilities such as SQL injection in forms used by many users at once"
       ],
       "answer": 0,
       "explanation": "Run a realistic load for hours or days and watch memory, connections, disk and response times drift."
@@ -34,9 +34,9 @@
       "question": "Why is the 95th percentile (p95) response time often more useful than the average?",
       "options": [
         "It shows the experience of the slowest 5% of users, which averages hide",
-        "It is always lower than the average",
-        "It is easier to calculate",
-        "It ignores errors"
+        "It is always lower than the average, so it makes the results look better",
+        "It is easier to calculate than the average and needs fewer samples",
+        "It ignores errors, so failed requests don't distort the result"
       ],
       "answer": 0,
       "explanation": "A few very slow requests barely move the average but hurt real users. SLAs are often defined on p95 or p99."
@@ -46,9 +46,9 @@
       "question": "What does 'throughput' mean in performance testing?",
       "options": [
         "The number of requests or transactions processed per unit of time",
-        "The time for one request",
-        "The number of users logged in",
-        "The size of the database"
+        "The time taken to process a single request from start to end",
+        "The number of users who are logged in at the same moment",
+        "The amount of data stored in the database during the test"
       ],
       "answer": 0,
       "explanation": "Throughput (e.g. requests per second) together with response time and error rate describes performance under load."
@@ -58,9 +58,9 @@
       "question": "What is 'think time' in a load test script?",
       "options": [
         "A pause that simulates the time a real user spends between actions",
-        "The time the server takes to respond",
-        "The time to write the script",
-        "The time the test runner needs to start"
+        "The time the server takes to process a request and respond",
+        "The time the performance engineer spends writing the script",
+        "The time the test runner needs to start up all of the virtual users before the test"
       ],
       "answer": 0,
       "explanation": "Without think time, a few virtual users produce unrealistic load. Realistic scenarios also need realistic data and user mixes."
@@ -69,10 +69,10 @@
       "id": "performance-006",
       "question": "During a load test, response times rise sharply while the database CPU is at 100% and app servers are mostly idle. The likely bottleneck is:",
       "options": [
-        "The application servers",
+        "The application servers (thread pools or garbage collection)",
         "The database (slow queries, missing indexes or locking)",
-        "The load generator",
-        "The user's browser"
+        "The load generator (not enough CPU to create the traffic)",
+        "The users' browsers (slow rendering of the result pages)"
       ],
       "answer": 1,
       "explanation": "Correlate response times with resource metrics. A saturated resource with idle neighbours usually points to the bottleneck."
@@ -81,10 +81,10 @@
       "id": "performance-007",
       "question": "Which is the BEST environment for meaningful performance results?",
       "options": [
-        "A developer laptop",
+        "A developer laptop, because it is easy to repeat the tests there quickly and compare runs",
         "An environment as close to production as possible in size, configuration and data volume",
-        "Production during peak hours without warning",
-        "Any environment, results scale linearly"
+        "Production during peak hours, without telling the operations team",
+        "Any environment at all, because results scale linearly with hardware"
       ],
       "answer": 1,
       "explanation": "Results from a much smaller environment cannot be extrapolated reliably. Data volume matters a lot for database performance."
@@ -94,9 +94,9 @@
       "question": "What is a performance baseline?",
       "options": [
         "A reference measurement used to compare future results and detect regressions",
-        "The maximum number of users ever",
-        "The first bug found",
-        "A type of stress test"
+        "The maximum number of users the system has ever handled at once",
+        "The first performance defect found in a new version of the system",
+        "A type of stress test that pushes the system step by step to its breaking point"
       ],
       "answer": 0,
       "explanation": "Record a baseline, then compare each release to it. Automating lightweight performance checks in CI catches regressions early."
@@ -118,9 +118,9 @@
       "question": "What should a performance test report clearly state?",
       "options": [
         "Goals and acceptance thresholds, the load model, environment, results versus thresholds, bottlenecks found and recommendations",
-        "Only that the test passed",
-        "Only the tool used",
-        "Only the maximum number of users"
+        "Only a pass or fail verdict, since stakeholders don't need the details of the load model, the environment or the bottlenecks found",
+        "Only the name and version of the tool used, so that anyone can repeat the test later with the same script",
+        "Only the maximum number of virtual users reached before the first error appeared in the load generator logs"
       ],
       "answer": 0,
       "explanation": "Numbers without context (load model, environment, thresholds) are hard to act on."

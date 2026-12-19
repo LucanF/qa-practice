@@ -11,9 +11,9 @@
       "question": "A tester keeps missing bugs in the payments area, but is strong in exploratory testing of the UI. What should a lead do first?",
       "options": [
         "Assess the skill gap (domain knowledge vs technique), then plan support such as pairing, training or adjusted assignments",
-        "Ignore it; everyone misses bugs",
-        "Ask a developer to test payments instead",
-        "Remove the tester from the team"
+        "Ignore it for now, since every tester misses some bugs and the overall defect numbers for the whole team still look fine",
+        "Ask a developer to test the payments area instead, and keep the tester focused only on exploratory UI work",
+        "Move the tester off the team, because missing bugs in a critical area shows they are not suited to the role"
       ],
       "answer": 0,
       "explanation": "Leads analyse skills across areas (testing, domain, technical, soft skills) and develop people. Playing to strengths while closing gaps builds a resilient team."
@@ -23,9 +23,9 @@
       "question": "Which is a common demotivating factor for testers?",
       "options": [
         "Being seen only as a 'gate' at the end, with no say in quality decisions and their findings ignored",
-        "Getting feedback on bug report quality",
-        "Being invited to refinement sessions",
-        "Having clear goals"
+        "Getting regular, specific feedback on the quality of their bug reports from the lead and from developers",
+        "Being invited to refinement sessions where stories are discussed before they are built",
+        "Having clear, measurable goals for each release that the whole team has agreed on"
       ],
       "answer": 0,
       "explanation": "Recognition, involvement early in the lifecycle and seeing their findings acted on motivate testers. Being treated as a bottleneck does the opposite."
@@ -34,10 +34,10 @@
       "id": "lead-team-003",
       "question": "Two weeks before release, the product owner wants to skip regression testing to ship a feature faster. What is the best response from a QA lead?",
       "options": [
-        "Agree silently",
-        "Run regression secretly anyway",
-        "Explain the specific risks of skipping it, offer options (e.g. risk-based subset, automation, phased rollout) and let the responsible person make an informed decision",
-        "Refuse and block the release"
+        "Agree without comment, since the product owner owns the backlog and the release date, and quality is a shared responsibility anyway",
+        "Agree in the meeting but run the full regression suite quietly afterwards, so the risk is covered without starting an argument",
+        "Explain the specific risks, offer options (risk-based subset, automation, phased rollout) and let the risk owner decide",
+        "Refuse and block the release until full regression has been run, because skipping it would break the team's agreed test process"
       ],
       "answer": 2,
       "explanation": "QA informs risk-based decisions rather than owning the release. Offering options with clear trade-offs builds trust and keeps quality visible."
@@ -47,9 +47,9 @@
       "question": "What is the main purpose of a test completion report?",
       "options": [
         "To summarise what was tested, the results, remaining risks and lessons learned, so stakeholders can decide and the team can improve",
-        "To list every test case step",
-        "To assign blame for defects",
-        "To replace the test plan"
+        "To list every test case step that was executed, so auditors can repeat the exact same testing later on",
+        "To record which developers introduced the most defects, so the team knows where to focus its reviews",
+        "To replace the test plan for the next release, so the team doesn't have to write a new plan from scratch every time"
       ],
       "answer": 0,
       "explanation": "Completion reports help with the release decision and feed process improvement. Tailor the detail to the audience."
@@ -58,10 +58,10 @@
       "id": "lead-team-005",
       "question": "During a retrospective, the team realises most escaped defects came from unclear acceptance criteria. Which improvement action fits best?",
       "options": [
-        "Ban stories without bugs",
-        "Stop tracking escaped defects",
+        "Reject any story that produced bugs in the previous sprint until it is rewritten",
+        "Stop tracking escaped defects, since they mostly come from unclear requirements and the team can't change those",
         "Add a review of acceptance criteria (e.g. three amigos or example mapping) before development starts",
-        "Add more testers at the end of the sprint"
+        "Add more testers at the end of the sprint to catch the defects before release"
       ],
       "answer": 2,
       "explanation": "Root-cause analysis points to where defects are introduced. Fixing the cause upstream (better requirements) is cheaper than catching more downstream."
@@ -71,9 +71,9 @@
       "question": "Testers in two time zones report the same defect differently, and developers complain the reports are hard to use. What should the lead do?",
       "options": [
         "Agree on a defect report template and severity/priority definitions, with examples, and review reports regularly at first",
-        "Stop the second team from reporting",
-        "Only accept bugs with videos",
-        "Let developers rewrite all reports"
+        "Stop the second team from reporting bugs, so that all reports come from one place and look the same",
+        "Only accept bug reports that include a video, because videos remove the need for a written description",
+        "Let developers rewrite every incoming report into their own preferred format before they start working on the fix"
       ],
       "answer": 0,
       "explanation": "Shared definitions and templates make defect data consistent and useful, both for fixing and for metrics."
@@ -83,9 +83,9 @@
       "question": "What is the difference between severity and priority, from a lead's point of view in triage?",
       "options": [
         "Severity is the impact on the system or user; priority is how soon the business wants it fixed. A lead aligns both with stakeholders in triage",
-        "Priority is set by the tester, severity by the customer",
-        "They are always equal",
-        "Severity only applies to crashes"
+        "Priority is set by the tester when reporting; severity is set by the customer when the bug reaches them. A lead only checks both are filled in",
+        "They are always equal: a high-severity bug is always high priority, so a lead only needs to agree one value per bug in triage",
+        "Severity applies only to crashes and data loss; every other bug just gets a priority, which the lead sets alone after the meeting"
       ],
       "answer": 0,
       "explanation": "A typo on the home page may be low severity but high priority. A crash in a rarely used admin tool may be the opposite. Triage resolves these trade-offs."
@@ -95,9 +95,9 @@
       "question": "The team has 300 flaky UI tests and developers have started ignoring red builds. What should a QA lead prioritise?",
       "options": [
         "Restore trust: quarantine flaky tests, track and fix root causes, and set a policy so a red build always means something",
-        "Delete all automation",
-        "Add more UI tests",
-        "Rerun failures until they pass"
+        "Delete all of the UI automation and go back to manual regression, because flaky tests cost more than they save",
+        "Add more UI tests to raise coverage, so that the real failures stand out more clearly among the flaky ones",
+        "Configure the pipeline to rerun failed tests until they pass, so builds turn green and developers trust them again"
       ],
       "answer": 0,
       "explanation": "An ignored pipeline gives no protection. A quarantine plus fix-or-delete policy, with ownership, brings back the value of automation."
@@ -106,10 +106,10 @@
       "id": "lead-team-009",
       "question": "Which skill matters most when a QA lead reports quality to senior management?",
       "options": [
-        "Showing the full list of test cases",
+        "Showing the full list of test cases and their status, so managers see the detail",
         "Translating test results into business risk and options, in short, clear language",
-        "Using as many metrics as possible",
-        "Explaining the test tool's settings"
+        "Using as many metrics and charts as possible, so every angle of quality is covered",
+        "Explaining the test tools and their settings, so managers understand how results are made"
       ],
       "answer": 1,
       "explanation": "Executives decide based on risk, cost and time. A few meaningful indicators with a clear recommendation are more useful than raw data."
@@ -118,9 +118,9 @@
       "id": "lead-team-010",
       "question": "A new test team was just formed and there is frequent conflict about how work should be done. In Tuckman's model, which stage is this and what helps?",
       "options": [
-        "Norming; add more process tools",
-        "Performing; leave the team alone",
-        "Adjourning; disband the team",
+        "Norming; add more process tools so the team settles faster",
+        "Performing; leave the team alone so they can work it out",
+        "Adjourning; disband the team and form a new one instead",
         "Storming; help the team agree on working norms, roles and goals"
       ],
       "answer": 3,
@@ -131,9 +131,9 @@
       "question": "An external testing vendor delivers many low-value bug reports. What should the lead do?",
       "options": [
         "Clarify expectations (scope, priorities, report quality), give feedback with examples and track agreed quality metrics",
-        "Accept it; vendors are always like this",
-        "Cancel the contract immediately",
-        "Hide the reports from developers"
+        "Accept it, because external vendors always produce lower-value reports than an internal team would",
+        "Cancel the contract straight away and move all of the vendor's testing work back to the internal team",
+        "Hide the vendor's reports from developers, and only pass on the ones the lead personally thinks are worth fixing"
       ],
       "answer": 0,
       "explanation": "Outsourced testing needs clear scope, acceptance criteria for deliverables, communication channels and feedback loops, like an internal team."
@@ -142,10 +142,10 @@
       "id": "lead-team-012",
       "question": "When is it reasonable to accept a known defect into a release?",
       "options": [
-        "When the tester who found it agrees",
-        "Whenever the deadline is close",
-        "Never; all known defects must be fixed",
-        "When stakeholders understand the impact, the risk is acceptable, there is a workaround or monitoring, and it is documented (e.g. known issues list)"
+        "When the tester who found it agrees that it can wait, since they understand the defect better than anyone else on the team",
+        "Whenever the deadline is close, because shipping on time is always more important than fixing every known problem in the product",
+        "Never: all known defects must be fixed before a release, otherwise the team is knowingly shipping a product with bugs in it",
+        "When stakeholders understand the impact, the risk is acceptable, there's a workaround or monitoring, and it's documented"
       ],
       "answer": 3,
       "explanation": "Releasing with known issues is normal. What matters is an informed, documented decision by the people who own the risk."
@@ -154,10 +154,10 @@
       "id": "lead-team-013",
       "question": "What is shift-left testing, from a lead's planning perspective?",
       "options": [
-        "Moving test activities earlier: reviews of requirements, testability in design, unit and API tests, so defects are prevented or found sooner",
-        "Running tests from right to left in the pipeline",
-        "Testing only in production",
-        "Moving testers to another team"
+        "Moving test activities earlier (requirement reviews, testability in design, unit and API tests) to find defects sooner",
+        "Running the tests in the pipeline from right to left, so the slowest end-to-end tests run first and finish sooner",
+        "Moving all testing into production, so defects are found by monitoring real users instead of by testers before release",
+        "Moving testers from the QA team into development teams, so they report to engineering managers instead of a QA lead"
       ],
       "answer": 0,
       "explanation": "Early testing is one of the seven testing principles. Leads plan for it by involving testers in refinement and design, not just execution."
@@ -166,10 +166,10 @@
       "id": "lead-team-014",
       "question": "How should a QA lead use metrics such as 'bugs found per tester'?",
       "options": [
-        "As the main input for promotions",
-        "Only for junior testers",
+        "As the main input for promotions and pay reviews",
+        "Only for junior testers, to track how fast they learn the product and whether they need more training or support",
         "Carefully, or not at all: they are easy to game and can harm collaboration; prefer team-level quality and flow metrics",
-        "Publish a weekly leaderboard"
+        "Publish a weekly leaderboard to motivate the team"
       ],
       "answer": 2,
       "explanation": "Individual counts encourage splitting bugs and reporting trivial issues. Metrics should drive improvement, not competition."

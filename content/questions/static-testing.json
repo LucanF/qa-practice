@@ -9,7 +9,7 @@
       "id": "static-testing-001",
       "question": "Which is an example of static testing?",
       "options": [
-        "Executing test cases in the test environment",
+        "Executing test cases in the test environment with real data",
         "Reviewing a requirements document for ambiguities",
         "Running a load test",
         "Exploratory testing of a new feature"
@@ -21,7 +21,7 @@
       "id": "static-testing-002",
       "question": "Which type of defect is EASIER to find with static testing than with dynamic testing?",
       "options": [
-        "A memory leak that appears after hours of use",
+        "A memory leak that appears only after several hours of use",
         "A requirement that contradicts another requirement",
         "A slow page under heavy load",
         "A crash on a specific device"
@@ -46,9 +46,9 @@
       "question": "In a walkthrough, who usually leads the meeting?",
       "options": [
         "The author of the work product",
-        "An external auditor",
-        "The test manager only",
-        "The customer"
+        "An external auditor or the QA manager",
+        "The test manager",
+        "The project sponsor"
       ],
       "answer": 0,
       "explanation": "Walkthroughs are led by the author, often to educate the audience, gain consensus or find defects."
@@ -59,7 +59,7 @@
       "options": [
         "Author",
         "Moderator (facilitator)",
-        "Scribe (recorder)",
+        "Scribe (recorder of findings)",
         "Reviewer"
       ],
       "answer": 1,
@@ -70,9 +70,9 @@
       "question": "What does a static analysis tool typically detect?",
       "options": [
         "Unreachable code, undefined variables, coding standard violations and security weaknesses",
-        "Usability problems",
-        "Whether users like the design",
-        "Network latency in production"
+        "Usability problems that confuse real users of the application",
+        "Whether users like the visual design, the colour scheme and the overall look and feel of the product",
+        "Network latency and response times of the system in production"
       ],
       "answer": 0,
       "explanation": "Static analysis inspects code without running it: dead code, unused or undefined variables, complexity, standard violations and known vulnerable patterns."
@@ -82,9 +82,9 @@
       "question": "What is a key benefit of early static testing?",
       "options": [
         "Defects are found before they are built into code, which makes them much cheaper to fix",
-        "It replaces all dynamic testing",
-        "It requires no human effort",
-        "It guarantees zero defects in production"
+        "It replaces dynamic testing, so test execution can be skipped",
+        "It needs no human effort, because tools can review every document",
+        "It guarantees that no defects will be found once the product is in production, so less testing is needed later"
       ],
       "answer": 0,
       "explanation": "Finding a requirements defect during review costs far less than fixing it after it is coded, tested and released."
@@ -96,7 +96,7 @@
         "A failure",
         "An omission (missing requirement)",
         "A performance defect",
-        "A configuration defect"
+        "A configuration defect in the tracker"
       ],
       "answer": 1,
       "explanation": "Reviews are good at finding missing, ambiguous or contradictory requirements. Nothing has failed yet because nothing has run."
@@ -106,9 +106,9 @@
       "question": "Which success factor is MOST important for reviews?",
       "options": [
         "Clear objectives, the right participants, and a culture where defects are welcomed and not used to blame the author",
-        "Making reviews as long as possible",
-        "Reviewing the whole system in one meeting",
-        "Using reviews to evaluate the author's performance"
+        "Long review meetings that cover as much material as possible in each session",
+        "Reviewing the whole system in a single meeting so that every reviewer sees the full picture",
+        "Using review findings to evaluate the author's performance, so that authors are motivated to improve their work before every review"
       ],
       "answer": 0,
       "explanation": "Reviews succeed when they have clear objectives, suitable review types, adequate time, small chunks, trained participants and a safe culture."
@@ -118,9 +118,9 @@
       "question": "Which statement about static and dynamic testing is TRUE?",
       "options": [
         "They complement each other: static testing finds defects directly, dynamic testing finds failures that reveal defects",
-        "Static testing finds failures, dynamic testing finds defects",
-        "Dynamic testing is always cheaper",
-        "Static testing can only be done by tools"
+        "They are opposites: static testing finds failures in running code, dynamic testing finds defects in documents",
+        "Dynamic testing is always cheaper than static testing, so static testing is only used when there is time left",
+        "Static testing can only be done by tools, while dynamic testing can only be done by people running the system"
       ],
       "answer": 0,
       "explanation": "Static testing finds defects in work products directly. Dynamic testing executes the software and observes failures, which then need debugging to locate the defect."

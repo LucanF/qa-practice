@@ -33,10 +33,10 @@
       "id": "api-003",
       "question": "In REST API design, what does 'stateless' mean?",
       "options": [
-        "The API doesn't use a database",
+        "The API doesn't use a database to store any of its data",
         "Each request contains all the information needed to process it",
-        "The API doesn't return status codes",
-        "The server has no state at all"
+        "The API never returns status codes, only response bodies with messages",
+        "The server keeps no data of any kind between deployments"
       ],
       "answer": 1,
       "explanation": "The server keeps no client session between requests, so each request carries what it needs (e.g. an auth token). The server can still have a database."
@@ -45,10 +45,10 @@
       "id": "api-004",
       "question": "What is the purpose of an API gateway?",
       "options": [
-        "To store API documentation",
+        "To store and publish the API documentation for each version",
         "To act as a single entry point handling routing, authentication and rate limiting",
-        "To generate API test cases",
-        "To compile API code"
+        "To generate API test cases automatically from incoming traffic",
+        "To compile the API source code and run its unit tests before it is deployed to servers"
       ],
       "answer": 1,
       "explanation": "The gateway sits in front of services: routing, auth, rate limiting, logging, caching, request transformation."
@@ -117,10 +117,10 @@
       "id": "api-010",
       "question": "An API returns 429. What does it mean?",
       "options": [
-        "Resource moved",
+        "Moved Permanently: the resource has a new URL",
         "Too Many Requests: rate limit exceeded",
-        "Validation error",
-        "Server crashed"
+        "Unprocessable Entity: the body failed validation",
+        "Internal Server Error: the server crashed"
       ],
       "answer": 1,
       "explanation": "Often sent with a Retry-After header."
@@ -141,10 +141,10 @@
       "id": "api-012",
       "question": "In API testing, what should you check besides the status code?",
       "options": [
-        "Nothing else",
+        "Nothing else: if the status code is right, the request worked as expected",
         "Response body (schema and values), headers, response time and side effects (data actually saved)",
-        "Only the response time",
-        "Only the headers"
+        "Only the response time, because the functional checks are already covered by the status code itself",
+        "Only the headers, because the body is already checked by the API's own schema"
       ],
       "answer": 1,
       "explanation": "Also negative tests: missing or invalid auth, missing fields, wrong types, boundaries, duplicates, and that errors don't leak internals."
@@ -153,10 +153,10 @@
       "id": "api-013",
       "question": "Where is a JWT bearer token usually sent?",
       "options": [
-        "In the URL query string",
+        "In the URL query string, e.g. ?access_token=<token>",
         "In the Authorization header: 'Authorization: Bearer <token>'",
-        "In the response body",
-        "In the User-Agent header"
+        "In the request body, as a field next to the other data",
+        "In the User-Agent header, together with the client name"
       ],
       "answer": 1,
       "explanation": "Tokens in URLs leak into logs and history. A JWT payload is only base64url-encoded, not encrypted."
@@ -165,10 +165,10 @@
       "id": "api-014",
       "question": "In Postman, what are environment variables mainly used for?",
       "options": [
-        "Styling the UI",
+        "Styling the Postman UI with different colours per project",
         "Reusing values like base URL or tokens and switching between DEV/QA/UAT easily",
-        "Storing test results",
-        "Running load tests"
+        "Storing the results of each collection run so they can be used for later test reports",
+        "Running load tests with many virtual users at the same time"
       ],
       "answer": 1,
       "explanation": "e.g. {{baseUrl}}/users. Also: pre-request scripts, pm.test assertions, the Collection Runner and Newman for CI."
@@ -178,9 +178,9 @@
       "question": "What is the main difference between PUT and POST?",
       "options": [
         "PUT is idempotent and replaces a resource at a known URI; POST creates a resource or triggers an action and is not idempotent",
-        "POST is faster",
-        "PUT cannot have a body",
-        "No difference"
+        "POST is faster because it skips validation; PUT validates the whole resource before saving it, so it is slower under load",
+        "PUT cannot have a request body, so it only works for small updates; POST must always include a JSON body",
+        "There is no real difference: both create or replace resources, and the choice is only a naming convention"
       ],
       "answer": 0,
       "explanation": "Calling the same PUT twice leaves the same state; the same POST twice may create two records. Payment APIs use idempotency keys on POST for this reason."
@@ -190,9 +190,9 @@
       "question": "What is contract testing?",
       "options": [
         "Checking that a provider API and its consumers agree on request and response formats, e.g. with an OpenAPI schema or Pact",
-        "Testing legal contracts",
-        "Load testing an API",
-        "Testing only the UI"
+        "Checking the legal contracts between the company and its API partners, such as SLAs and usage terms",
+        "Load testing an API to confirm it meets the response times promised in its service level agreement",
+        "Testing only the UI of each consumer application against a mocked backend, so that the tests never need to call real APIs"
       ],
       "answer": 0,
       "explanation": "Contract tests catch breaking changes (renamed fields, changed types) before integration environments do."
@@ -216,7 +216,7 @@
         "405 Method Not Allowed",
         "404 Not Found",
         "200 OK",
-        "418 I'm a teapot"
+        "404 Not Found (route missing)"
       ],
       "answer": 0,
       "explanation": "405, ideally with an Allow header listing the supported methods."

@@ -9,10 +9,10 @@
       "id": "accessibility-001",
       "question": "Accessibility testing is usually done against which standard?",
       "options": [
-        "ISO 9001",
+        "ISO 9001 (Quality Management Systems)",
         "WCAG (Web Content Accessibility Guidelines)",
-        "PCI DSS",
-        "GDPR"
+        "PCI DSS (card data security)",
+        "GDPR (EU data protection)"
       ],
       "answer": 1,
       "explanation": "WCAG 2.2 levels A, AA and AAA. Most laws (EAA, Section 508, EN 301 549) point to WCAG AA."
@@ -46,9 +46,9 @@
       "question": "Which is the quickest manual check that catches many accessibility issues?",
       "options": [
         "Navigate the whole page using only the keyboard (Tab, Shift+Tab, Enter, Space, arrows, Esc)",
-        "Zoom the page to 50%",
-        "Change the browser",
-        "Disable cookies"
+        "Zoom the page out to 50% and check that nothing overlaps or disappears",
+        "Open the page in a different browser and compare the layout side by side",
+        "Disable cookies and JavaScript, then check that the whole page still loads correctly"
       ],
       "answer": 0,
       "explanation": "Check that every control is reachable, the focus is visible, the order is logical, and there are no keyboard traps."
@@ -58,9 +58,9 @@
       "question": "An icon-only button (e.g. a trash can) has no text. What does a screen reader user need?",
       "options": [
         "An accessible name, e.g. aria-label=\"Delete item\" or visually hidden text",
-        "A bigger icon",
-        "A tooltip on hover only",
-        "A red colour"
+        "A bigger, higher-contrast icon so that everyone can recognise it",
+        "A tooltip that appears when the mouse pointer hovers over the icon button",
+        "A red colour, which is widely understood to mean delete or danger"
       ],
       "answer": 0,
       "explanation": "Without an accessible name a screen reader announces just 'button'. Hover tooltips are not available to keyboard or touch users."
@@ -70,9 +70,9 @@
       "question": "Which is an accessibility defect?",
       "options": [
         "Form errors are shown only by turning the field border red",
-        "Images have meaningful alt text",
-        "Headings follow a logical h1–h2–h3 order",
-        "Links describe their destination"
+        "Images have meaningful alt text that describes their purpose",
+        "Headings follow a logical h1–h2–h3 order on every page",
+        "Links describe their destination instead of saying 'click here'"
       ],
       "answer": 0,
       "explanation": "Colour alone must not convey information (WCAG 1.4.1). Add text and an icon, and associate the message with the field."
@@ -82,9 +82,9 @@
       "question": "What can automated accessibility tools (axe, Lighthouse, WAVE) reliably do?",
       "options": [
         "Find a part of the issues, such as missing alt text, low contrast or missing labels; manual testing is still needed",
-        "Guarantee full WCAG compliance",
-        "Replace screen reader testing",
-        "Judge whether alt text is meaningful"
+        "Guarantee full WCAG compliance, as long as the scan reports zero issues on every page of the site",
+        "Replace screen reader testing completely, because they read the same accessibility tree that screen readers use",
+        "Judge whether alt text is meaningful, by comparing the text with what the image actually shows"
       ],
       "answer": 0,
       "explanation": "Automated tools catch roughly a third of issues. Meaning, focus order and real usability need human checks."
@@ -94,9 +94,9 @@
       "question": "What should happen to keyboard focus when a modal dialog opens?",
       "options": [
         "Focus moves into the dialog, stays trapped inside while it is open, and returns to the trigger when it closes",
-        "Focus stays on the page behind",
-        "Focus moves to the browser address bar",
-        "Nothing, focus is not important"
+        "Focus stays on the page behind, so the user can keep their place in the content",
+        "Focus moves to the browser address bar, so the user can easily leave the page",
+        "Focus goes to the first link on the page behind it, and the dialog is announced separately by the browser"
       ],
       "answer": 0,
       "explanation": "Also: Esc closes the dialog, and the dialog has a role and an accessible name."
@@ -106,9 +106,9 @@
       "question": "Which screen readers are commonly used for testing?",
       "options": [
         "NVDA and JAWS (Windows), VoiceOver (macOS/iOS), TalkBack (Android)",
-        "Postman and Insomnia",
-        "JMeter and k6",
-        "Jira and Confluence"
+        "Postman, Insomnia and Bruno (API clients used by testers)",
+        "JMeter, k6 and Gatling (load and performance testing)",
+        "Jira, Confluence and Trello (team planning and docs)"
       ],
       "answer": 0,
       "explanation": "Test with at least one desktop and one mobile screen reader, since behaviour differs between them."
