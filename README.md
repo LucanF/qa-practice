@@ -2,7 +2,7 @@
 
 Free, open-source practice for software testers. Learn testing, prepare for interviews and ISTQB-style certification, and practise API testing against a real sandbox API.
 
-**Live:** __LIVE_URL__
+**Live:** https://qa-practice.vercel.app
 
 ![CI](https://github.com/LucanF/qa-practice/actions/workflows/ci.yml/badge.svg)
 
@@ -26,10 +26,10 @@ The structure follows the public [ISTQB CTFL v4.0 syllabus](https://www.istqb.or
 
 ## API Lab sandbox
 
-Base URL: `__LIVE_URL__/api/v1`
+Base URL: `https://qa-practice.vercel.app/api/v1`
 
 ```bash
-curl -i -X POST __LIVE_URL__/api/v1/auth/login \
+curl -i -X POST https://qa-practice.vercel.app/api/v1/auth/login \
   -H 'Content-Type: application/json' \
   -d '{"email":"alice@example.com","password":"Passw0rd!"}'
 ```
@@ -43,7 +43,7 @@ npm install
 npm run dev          # http://localhost:5173
 npm test             # content + API suite unit tests (Vitest)
 npm run test:e2e     # UI tests (Playwright)
-BASE_URL=__LIVE_URL__ npx playwright test sandbox-http   # API suite over real HTTP
+BASE_URL=https://qa-practice.vercel.app npx playwright test sandbox-http   # API suite over real HTTP
 ```
 
 To enable Google sign-in locally, copy `.env.example` to `.env.local` and fill in your Firebase web config (free Spark plan). Then enable **Authentication → Google** and **Firestore**, and publish [`firestore.rules`](firestore.rules).
