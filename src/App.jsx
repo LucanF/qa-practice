@@ -63,7 +63,7 @@ export default function App() {
         </div>
       </header>
       <main id="content">
-        <div className="wrap">{page}</div>
+        <div className="wrap"><div className="page" key={route}>{page}</div></div>
       </main>
       <footer>
         <div className="wrap">
