@@ -1,0 +1,105 @@
+{
+  "category": "Java",
+  "order": 9.5,
+  "track": "web",
+  "cards": [
+    {
+      "id": "iq-java-001",
+      "question": "What is the difference between == and equals()?",
+      "keyPoints": [
+        "== compares references for objects, and values for primitives",
+        "equals() compares the content, when the class defines it",
+        "Example: two Strings with the same text from an API can be different objects",
+        "Mention hashCode: the two belong together"
+      ]
+    },
+    {
+      "id": "iq-java-002",
+      "question": "Which collections do you use in tests, and when?",
+      "keyPoints": [
+        "List: order matters, duplicates allowed, for example rows of a table",
+        "Set: unique values, a quick check for duplicates",
+        "Map: key to value, for example comparing two systems by payment id"
+      ]
+    },
+    {
+      "id": "iq-java-003",
+      "question": "Why do you not use double for money?",
+      "keyPoints": [
+        "0.1 + 0.2 is not exactly 0.3",
+        "BigDecimal, created from a String, with an explicit rounding mode",
+        "compareTo instead of equals, because 2.0 and 2.00 have a different scale",
+        "Or whole bani in a long"
+      ]
+    },
+    {
+      "id": "iq-java-004",
+      "question": "Explain object-oriented programming with an example from test automation.",
+      "keyPoints": [
+        "Encapsulation: a Page Object hides its locators",
+        "Inheritance: a base test opens and closes the browser. Say that you prefer composition",
+        "Polymorphism: code works with WebDriver, whether it is Chrome or Firefox",
+        "Abstraction: the test says pay(30), not which button is clicked"
+      ]
+    },
+    {
+      "id": "iq-java-005",
+      "question": "What is the difference between checked and unchecked exceptions?",
+      "keyPoints": [
+        "Checked: the compiler forces you to handle or declare them, for example IOException",
+        "Unchecked: RuntimeException, usually a mistake in the code, for example NullPointerException",
+        "In tests, let unexpected exceptions fail the test. Never use an empty catch"
+      ]
+    },
+    {
+      "id": "iq-java-006",
+      "question": "How do you structure a good JUnit 5 test?",
+      "keyPoints": [
+        "Arrange, act, assert",
+        "One reason to fail, and a name that says what should happen",
+        "Own data in @BeforeEach, no shared static state",
+        "Parameterised tests for boundary values",
+        "I check that the test can fail"
+      ]
+    },
+    {
+      "id": "iq-java-007",
+      "question": "How would you test a REST API in Java?",
+      "keyPoints": [
+        "REST Assured: given, when, then",
+        "Status, body, headers, and the state afterwards",
+        "Negative tests: no token, someone else's data, invalid values",
+        "Shared setup in a RequestSpecification, secrets outside the code"
+      ]
+    },
+    {
+      "id": "iq-java-008",
+      "question": "A UI test in Java is flaky. What do you do?",
+      "keyPoints": [
+        "Reproduce it: run it many times, look at logs and screenshots",
+        "Typical reasons: fixed sleeps, shared data, animations, the order of tests",
+        "Explicit waits for a condition, own data for each test",
+        "Quarantine with a ticket. A retry only hides it"
+      ]
+    },
+    {
+      "id": "iq-java-009",
+      "question": "What is a stream? Give an example from testing.",
+      "keyPoints": [
+        "A pipeline over data: filter, map, collect",
+        "Example: all failed payments, their ids, as a sorted list",
+        "A loop is also fine when it is easier to read"
+      ]
+    },
+    {
+      "id": "iq-java-010",
+      "question": "How well do you know Java?",
+      "keyPoints": [
+        "Be honest and concrete: what you built and tested",
+        "For example: unit tests with JUnit 5, API tests with REST Assured, Page Objects with Selenium",
+        "Say what you are learning at the moment, and how you learn",
+        "Offer to show code"
+      ]
+    }
+  ]
+}

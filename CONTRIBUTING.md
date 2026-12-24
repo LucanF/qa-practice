@@ -80,3 +80,12 @@ CI runs the same checks plus the Playwright UI tests on every pull request.
 ## Code changes
 
 Bug fixes and features are welcome too. Please open an issue first for bigger changes. Keep the app usable without an account, keep it accessible (keyboard, screen readers, contrast) and keep hosting free.
+
+## Changing the course
+
+Missions live in `src/course/<track>/`. Each one has an `id`, `title`, `min` (minutes), `idea`, `task`, `starter`, `solution`, `hints` and `why`.
+
+- Keep it short: one idea, an example, then something to do. Simple English.
+- Use invented companies and data only.
+- For `kind: 'tests'`, `sut` holds the code under test. `Lab.bug` switches the planted bugs that are listed in `mutants`.
+- Open `/#/verify` in the app: every solution must pass and every starter must fail. The end-to-end tests check the same.

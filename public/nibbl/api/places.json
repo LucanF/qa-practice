@@ -1,0 +1,6 @@
+[
+  { "id": 1, "name": "Bistro Verde", "city": "Cluj", "open": true },
+  { "id": 2, "name": "Taco Loco", "city": "Cluj", "open": true },
+  { "id": 3, "name": "Zama", "city": "Iasi", "open": false },
+  { "id": 4, "name": "Supa Bar", "city": "Iasi", "open": true }
+]

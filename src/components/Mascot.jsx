@@ -40,7 +40,7 @@ export function useMascotHidden() {
 
 // Silk: a 2-bit pixel spider that hangs on a thread beside the page and reacts to answers.
 // Everything that moves is a transform or opacity change, so it stays on the compositor.
-export default function Mascot({ route }) {
+export default function Mascot({ route, corner = false }) {
   const { mood, msg, y, n } = useMascot();
   const [hidden] = useMascotHidden();
   const pupils = useRef(null);
@@ -106,7 +106,7 @@ export default function Mascot({ route }) {
   const eyesOpen = mood === 'idle' || mood === 'think';
 
   return (
-    <div className={`silk m-${mood}`} style={{ '--y': `${top}px`, '--s': (top + 4) / (window.innerHeight || 800), '--d': 14 / (window.innerHeight || 800) }} aria-hidden="true">
+    <div className={`silk m-${mood}${corner ? ' corner' : ''}`} style={{ '--y': `${top}px`, '--s': (top + 4) / (window.innerHeight || 800), '--d': 14 / (window.innerHeight || 800) }} aria-hidden="true">
       <span className="silk-thread" />
       <div className="silk-move">
         {msg && (

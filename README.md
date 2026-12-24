@@ -1,12 +1,31 @@
 # QA Practice
 
-Free, open-source practice for software testers. Learn testing, prepare for interviews and ISTQB-style certification, and practise API testing against a real sandbox API.
+A free, open-source, hands-on course for software testers: Java, Playwright + TypeScript, SQL, web security (CTF), testing theory and everyday work situations. Plus exam practice, interview questions and a sandbox API.
 
 **Live:** https://qa-practice.vercel.app
 
 ![CI](https://github.com/LucanF/qa-practice/actions/workflows/ci.yml/badge.svg)
 
-## What's inside
+## The course
+
+149 short missions (2 to 15 minutes). One step at a time, one idea per screen, and progress is saved after each one.
+
+| Track | Missions | What you do |
+| --- | --- | --- |
+| 🧠 **QA essentials** | 28 | The theory in small bites: a picture, one idea, one thing to do. |
+| ☕ **Java** | 60 | From the first line to JUnit 5, REST Assured and Selenium style suites. Real `javac`, running in your browser. Your tests must catch planted bugs. |
+| 🎭 **Playwright + TypeScript** | 15 | Tests against a practice app and copies of it with planted bugs. |
+| 🗄️ **SQL** | 13 | Real SQLite in the browser. |
+| 🚩 **CTF** | 20 | Break into a simulated staging site with a small browser, request, cookie and decoder tools. No request leaves the page. |
+| 💼 **A day at work** | 13 | Bug reports, short messages, decisions. |
+
+`#/map` shows all skills and where you are. **Focus** hides everything except the exercise.
+
+In the browser, JUnit, REST Assured and Selenium are small stand-ins with the same method names, and Playwright is a small copy of its API. To work with the real tools, continue in [`java-lab`](java-lab/README.md) (JDK 21, Maven) and [`playwright-lab`](playwright-lab/README.md).
+
+All companies, people and data in the exercises are invented.
+
+## What else is inside
 
 | Section | What you do |
 | --- | --- |
@@ -59,6 +78,9 @@ To enable Google sign-in locally, copy `.env.example` to `.env.local` and fill i
 content/questions/*.json   multiple-choice questions, one file per topic
 content/interview/*.json   interview questions with key points
 content/api-lab/suite.json API Lab test cases (happy path and negative)
+src/course/                the course: one folder per track, ui/ has the players
+public/nibbl/              the practice app (add ?bug=name for a planted bug)
+java-lab/, playwright-lab/ the same skills with the real tools
 src/mock-api/              ShopLite sandbox API and the test runner
 api/sandbox.js             the sandbox as a Vercel serverless function
 scripts/                   content validation and Postman export
@@ -71,4 +93,4 @@ New questions, fixes and translations are very welcome. See [CONTRIBUTING.md](CO
 
 ## Licence
 
-[MIT](LICENSE)
+[MIT](LICENSE). The build also copies [java-wasm](https://www.npmjs.com/package/@live-codes/java-wasm) (OpenJDK's javac and TeaVM; its licence and notices are published next to it in `engines/java/`) and [sql.js](https://github.com/sql-js/sql.js) (MIT). `scripts/copy-engines.mjs` patches the Java worker so that it can compile several files.

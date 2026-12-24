@@ -81,7 +81,8 @@ test('leaving an exam and coming back resumes it', async ({ page }) => {
   await page.getByRole('button', { name: 'Next', exact: true }).click();
   const question = await page.locator('h2, .q').first().textContent();
   await page.getByRole('link', { name: 'Home' }).first().click();
-  await page.getByRole('link', { name: 'Exam' }).first().click();
+  await page.getByRole('button', { name: 'Practice' }).click();
+  await page.getByRole('link', { name: 'Exam', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Start' })).toHaveCount(0);
   await expect(page.locator('h2, .q').first()).toHaveText(question);
 });

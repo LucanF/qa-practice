@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main]
+    branches: [main, 'claude/**']
   pull_request:
 
 jobs:
@@ -26,3 +26,29 @@ jobs:
         with:
           name: playwright-report
           path: playwright-report
+
+  labs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Playwright lab (sample answers)
+        run: npm run lab:playwright -- --solutions
+      - name: Java lab (the exercises compile)
+        working-directory: java-lab
+        run: mvn -B -q test-compile
+      - name: Java lab (sample answers)
+        run: |
+          npm run lab:server &
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://localhost:4300/api/v1/health
+          cd java-lab && mvn -B clean test -Psolutions

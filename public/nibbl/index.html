@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nibbl</title>
+<!-- Practice application for the Playwright track. Add ?bug=name to the address to switch on one planted bug. -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #17332b; background: #f1f7f3; }
+  header { display: flex; gap: 16px; align-items: center; padding: 10px 16px; background: #0f6b4f; color: #fff; }
+  header b { font-size: 20px; } header a { color: #fff; } header nav { display: flex; gap: 12px; margin-left: auto; }
+  main { padding: 16px; max-width: 640px; margin: auto; } h1 { font-size: 24px; margin: 0 0 12px; }
+  label { display: block; font-weight: 600; margin: 10px 0 4px; } label.inline { display: flex; gap: 8px; align-items: center; }
+  input:not([type=checkbox]), select { font: inherit; padding: 8px; width: 100%; border: 1px solid #7fa394; border-radius: 8px; background: #fff; color: inherit; }
+  button { font: inherit; font-weight: 600; padding: 8px 16px; margin-top: 12px; border: 0; border-radius: 8px; background: #0f6b4f; color: #fff; cursor: pointer; }
+  button:disabled { background: #9db5ab; cursor: default; } button.light { background: #d5e8de; color: #17332b; }
+  .card { background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 16px; } .big { font-size: 32px; font-weight: 700; }
+  [role=alert] { color: #a11d1d; font-weight: 600; } table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 6px; border-bottom: 1px solid #d5e8de; }
+  ul { list-style: none; padding: 0; } li { background: #fff; border-radius: 10px; padding: 10px 12px; margin: 8px 0; display: flex; gap: 8px; align-items: center; } li button { margin: 0 0 0 auto; }
+  dialog { border: 0; border-radius: 14px; padding: 20px; width: 300px; } .soft { color: #55736a; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const BUG = window.__bug || new URLSearchParams(location.search).get('bug') || '';
+const bug = (name) => BUG === name;
+const app = document.getElementById('app');
+const later = (ms, fn) => setTimeout(fn, ms);
+const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const $ = (sel) => document.querySelector(sel);
+let user = null, balance = null, payments = [
+  { date: '2027-01-18', place: 'Bistro Verde', type: 'Lunch', amount: 38 },
+  { date: '2027-01-19', place: 'Taco Loco', type: 'Lunch', amount: 42 },
+  { date: '2027-01-19', place: 'Gift Corner', type: 'Gift', amount: 120 },
+  { date: '2027-01-20', place: 'Supa Bar', type: 'Lunch', amount: 25 },
+];
+
+const shell = (body) => `<header><b>Nibbl</b><nav aria-label="Main"><a href="#/card">My card</a><a href="#/places">Places</a><a href="#/pay">Pay</a></nav></header><main>${body}</main>`;
+
+function login() {
+  app.innerHTML = `<main><div class="card"><h1>Log in to Nibbl</h1><form>
+    <label for="email">Email</label><input id="email" type="email" autocomplete="off" />
+    <label for="pin">PIN</label><input id="pin" type="password" autocomplete="off" />
+    <button>Log in</button><p role="alert" hidden></p></form></div></main>`;
+  $('form').onsubmit = (e) => {
+    e.preventDefault();
+    const okPin = $('#pin').value === '1234' || bug('any-pin');
+    if ($('#email').value === 'ana@nibbl.test' && okPin) { user = 'Ana'; location.hash = '#/card'; return; }
+    const a = $('[role=alert]');
+    a.textContent = bug('vague-error') ? 'Something went wrong' : 'Wrong email or PIN';
+    a.hidden = false;
+  };
+}
+
+function rows(list) {
+  return list.map((p) => `<tr><td>${p.date}</td><td>${p.place}</td><td>${p.type}</td><td>${p.amount} lei</td></tr>`).join('');
+}
+function card() {
+  app.innerHTML = shell(`<h1>Hi, ${bug('wrong-name') ? 'undefined' : user}</h1>
+    <div class="card"><span class="soft">Balance</span><div class="big" data-testid="balance">…</div><button id="top">Top up</button><p role="status"></p></div>
+    <div class="card"><h2>Payments</h2><label for="type">Type</label><select id="type"><option>All</option><option>Lunch</option><option>Gift</option></select>
+    <table><thead><tr><th>Date</th><th>Place</th><th>Type</th><th>Amount</th></tr></thead><tbody></tbody></table><p id="sum"></p></div>
+    <dialog aria-labelledby="dt"><h2 id="dt">Top up</h2><form method="dialog"><label for="sumup">Amount in lei</label><input id="sumup" inputmode="numeric" /><p role="alert" hidden></p><button value="ok">Confirm</button> <button class="light" value="no">Cancel</button></form></dialog>`);
+  const showBalance = () => { if ($('[data-testid=balance]')) $('[data-testid=balance]').textContent = `${balance} lei`; };
+  const table = () => {
+    const t = $('#type').value;
+    const list = payments.filter((p) => t === 'All' || p.type === t || (bug('filter-ignored') && t === 'Gift'));
+    $('tbody').innerHTML = rows(list);
+    const sum = (bug('sum-all') ? payments : list).reduce((s, p) => s + p.amount, 0);
+    $('#sum').textContent = `Total: ${sum} lei`;
+  };
+  $('#type').onchange = table; table();
+  if (balance === null) fetch('api/card.json').then((r) => r.json()).then((c) => later(350, () => { balance = bug('wrong-balance') ? c.balance * 10 : c.balance; showBalance(); }));
+  else later(50, showBalance);
+  const dlg = $('dialog');
+  $('#top').onclick = () => { $('#sumup').value = ''; dlg.querySelector('[role=alert]').hidden = true; dlg.showModal(); };
+  const add = (n) => later(150, () => { balance += n; showBalance(); if ($('[role=status]')) $('[role=status]').textContent = `Added ${n} lei`; });
+  let busy = false;
+  dlg.querySelector('form').onsubmit = (e) => {
+    if (e.submitter && e.submitter.value === 'no') return;
+    e.preventDefault();
+    const n = Number($('#sumup').value);
+    if (!(n >= 10 && n <= (bug('topup-limit') ? 5000 : 500))) { const a = dlg.querySelector('[role=alert]'); a.textContent = 'Enter an amount from 10 to 500'; a.hidden = false; return; }
+    if (busy && !bug('double-submit')) return;
+    busy = true; add(n);
+    later(250, () => { busy = false; dlg.close(); });
+  };
+}
+
+function places() {
+  app.innerHTML = shell(`<h1>Places near you</h1><label for="q">Search</label><input id="q" type="search" /><div id="list"><p class="soft">Loading…</p></div>`);
+  const favourites = new Set();
+  let all = [];
+  const draw = () => {
+    if (!$('#list')) return;
+    const q = $('#q').value.trim();
+    const hit = all.filter((p) => (bug('case-search') ? p.name.includes(q) : p.name.toLowerCase().includes(q.toLowerCase())));
+    $('#list').innerHTML = hit.length ? `<ul>${hit.map((p) => `<li><b>${p.name}</b> <span class="soft">${p.city}</span> ${p.open || bug('closed-hidden') ? '' : '<span>Closed</span>'}<button class="light" aria-pressed="${favourites.has(p.id)}" data-id="${p.id}">Favourite</button></li>`).join('')}</ul>` : (bug('blank-empty') ? '' : '<p>No places found</p>');
+    $('#list').querySelectorAll('button').forEach((b) => { b.onclick = () => { const id = Number(b.dataset.id); if (favourites.has(id)) favourites.delete(id); else favourites.add(bug('wrong-favourite') ? all[0].id : id); draw(); }; });
+  };
+  const load = () => {
+    $('#list').innerHTML = '<p class="soft">Loading…</p>';
+    fetch('api/places.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => later(200, () => { all = d; draw(); })).catch(() => {
+      if (bug('silent-error')) return;
+      $('#list').innerHTML = '<p role="alert">Could not load places</p><button>Try again</button>';
+      $('#list button').onclick = bug('dead-retry') ? null : load;
+    });
+  };
+  $('#q').oninput = draw; load();
+}
+
+function pay() {
+  if (balance === null) balance = 240;
+  app.innerHTML = shell(`<h1>Pay</h1><form class="card"><label for="place">Place</label><select id="place"><option value="">Choose…</option><option>Bistro Verde</option><option>Taco Loco</option></select>
+    <label for="amount">Amount in lei</label><input id="amount" inputmode="decimal" /><label class="inline"><input type="checkbox" id="food" /> This is a food purchase</label>
+    <button disabled>Pay now</button><p role="alert" hidden></p></form><p role="status"></p>`);
+  const btn = $('form button');
+  const check = () => { btn.disabled = bug('always-enabled') ? false : !($('#place').value && $('#amount').value && ($('#food').checked || bug('no-food-check'))); };
+  $('form').oninput = check; check();
+  $('form').onsubmit = (e) => {
+    e.preventDefault();
+    const n = Number($('#amount').value), a = $('[role=alert]');
+    const fail = (t) => { a.textContent = t; a.hidden = false; };
+    a.hidden = true; $('[role=status]').textContent = '';
+    if (!(n > 0) && !bug('negative-pay')) return fail('Enter an amount above 0');
+    if (n > (bug('limit-off') ? 1000 : 200)) return fail('The daily limit is 200 lei');
+    btn.disabled = true;
+    const place = $('#place').value;
+    later(250, () => {
+      balance -= n;
+      payments = [...payments, ...(bug('no-history') ? [] : [{ date: '2027-01-21', place, type: 'Lunch', amount: n }])];
+      if (!$('form')) return;
+      $('[role=status]').textContent = `Paid ${bug('wrong-receipt') ? n * 100 : n} lei at ${place}`;
+      $('form').reset(); check();
+    });
+  };
+}
+
+function route() {
+  const r = location.hash.replace(/^#\/?/, '') || 'login';
+  if (r === 'login') { user = null; return login(); }
+  if (!user) { location.hash = '#/login'; return login(); }
+  ({ card, places, pay }[r] || card)();
+}
+// Set the hash ourselves: inside the course the page runs in a srcdoc frame, where "#/pay" would resolve against the parent.
+addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a) { e.preventDefault(); location.hash = a.getAttribute('href'); } });
+addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
