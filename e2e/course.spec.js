@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test';
 
+// The full browser, like users have it. The smaller headless shell crashes on Linux when a WebAssembly program hits a null.
+test.use({ channel: 'chromium' });
+
 test.beforeEach(async ({ page }) => {
   page.on('pageerror', (e) => { throw e; });
 });
