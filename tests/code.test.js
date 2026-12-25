@@ -39,7 +39,7 @@ describe('programming from zero: content', () => {
     }
   });
   it('every [[word]] is in the dictionary', () => {
-    for (const m of all) for (const [, w] of JSON.stringify(m).matchAll(/\[\[([^\]]+)\]\]/g)) expect(WORDS[(w.split('|')[1] || w).toLowerCase()], `${m.id}: ${w}`).toBeTruthy();
+    for (const m of all) for (const [, w] of JSON.stringify(m).matchAll(/\[\[([^\]\"]+)\]\]/g)) expect(WORDS[(w.split('|')[1] || w).toLowerCase()], `${m.id}: ${w}`).toBeTruthy();
   });
   it('every question has different options and one right answer', () => {
     for (const l of [...guided.map((m) => m.look), ...Object.values(CONCEPTS).flatMap((c) => c.asks)]) {

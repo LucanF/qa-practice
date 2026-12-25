@@ -27,6 +27,7 @@ test('a whole mission: guess, see, change, write, keep', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Write your first program' }).click();
   await expect(page.getByRole('heading', { name: 'Say something' })).toBeVisible();
+  await page.getByRole('button', { name: 'Skip to the code' }).click();
   await expect(page.locator('#ws-run')).toBeDisabled();
   await page.getByRole('button', { name: /Good morning\s+4\s+4/ }).click();
   await expect(page.getByTestId('answer')).toHaveAttribute('data-right', 'false');
@@ -56,6 +57,7 @@ test('a whole mission: guess, see, change, write, keep', async ({ page }) => {
 test('everything fits on a laptop screen without scrolling the page', async ({ page }) => {
   for (const id of ['code-print', 'code-word-count', 'code-project-log']) {
     await page.goto(`/#/code/${id}`);
+    if (id === 'code-print') await step(page, 'Guess');
     await expect(page.locator('.cm-content')).toBeVisible();
     expect(await page.evaluate(() => [document.documentElement.scrollHeight <= innerHeight, document.documentElement.scrollWidth <= innerWidth])).toEqual([true, true]);
     await expect(page.locator('#ws-run')).toBeInViewport({ ratio: 1 });
@@ -176,6 +178,7 @@ test('I know this already: the checkpoint closes the whole module', async ({ pag
 test('on a phone there is one panel at a time, and nothing is cut off', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 740 });
   await page.goto('/#/code/code-print');
+  await step(page, 'Guess');
   await expect(page.locator('.only-small')).toContainText('Good morning');
   await page.locator('.opt').first().click();
   await page.getByRole('button', { name: 'Run it and see' }).click();

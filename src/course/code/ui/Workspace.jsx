@@ -1,5 +1,5 @@
 // The coding workspace: the guide on the left, the editor and a terminal on the right, all on one screen.
-// Guided missions go Guess → See → Change → Write → Keep. Projects go step by step with the learner's own code.
+// Guided missions go (Play →) Guess → See → Change → Write → Keep. Projects go step by step with the learner's own code.
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { progress, useProgress } from '../../../lib/progress.js';
 import { react } from '../../../lib/mascot.js';
@@ -16,6 +16,7 @@ import { metBefore } from '../learn.js';
 import Ask from './Ask.jsx';
 import Dictionary from './Dictionary.jsx';
 import Lines, { piecesOf } from './Lines.jsx';
+import Play, { playedAll } from '../play/Play.jsx';
 import StepView from './StepView.jsx';
 import Terminal from './Terminal.jsx';
 import Tests, { firstDifference } from './Tests.jsx';
@@ -35,7 +36,7 @@ function stepsOf(mission) {
   if (mission.kind === 'project') {
     return [...mission.steps.map((s, i) => ({ key: `p${i}`, label: String(i + 1), name: s.title, task: { ...s, hints: [s.hint] }, start: s.prepare || (i ? mission.steps[i - 1].solution : mission.starter), draft: `${mission.id}:p${i}` })), { key: 'keep', label: '★', name: 'Done' }];
   }
-  return GUIDED.map(([key, name], i) => {
+  return (mission.play ? [['play', 'Play'], ...GUIDED] : GUIDED).map(([key, name], i) => {
     const base = { key, label: String(i + 1), name };
     if (key === 'guess' || key === 'see') return { ...base, start: mission.look.code };
     if (key === 'change') return { ...base, start: mission.change.code, task: { ...mission.change, hints: [mission.change.hint] }, draft: `${mission.id}:change` };
@@ -101,9 +102,10 @@ export default function Workspace({ track, chapter, mission, skip, account }) {
   const steps = useMemo(() => stepsOf(mission), [mission]);
   const met = useMemo(() => metBefore(mission.id), [mission]);
   const [at, setAt] = useState(() => {
-    if (skip) return 3;
+    if (skip) return steps.findIndex((s) => s.key === 'write');
     const last = steps.findLastIndex((s) => s.draft && readDraft(s.draft));
-    return p.labs?.[mission.id] ? 0 : Math.max(0, last);
+    if (p.labs?.[mission.id]) return 0;
+    return last >= 0 ? last : mission.play && playedAll(mission.id) ? 1 : 0;
   });
   const step = steps[at];
   const task = step.task;
@@ -310,16 +312,20 @@ export default function Workspace({ track, chapter, mission, skip, account }) {
   const state = mission.concept ? stateOf(p.skills?.[mission.concept]) : null;
   const all = missionsOf(track);
 
+  const to = (key) => go(steps.findIndex((s) => s.key === key));
+  const playing = step.key === 'play';
+
   let guide;
   if (panel === 'fix') guide = <QuickFix concept={offer} onDone={() => { setPanel(null); setOffer(null); slips.current = {}; }} />;
   else if (panel === 'tutor') guide = <Tutor mission={mission} step={step.key} getCode={() => code.current} result={result} account={account} onClose={() => setPanel(null)} />;
+  else if (playing) guide = <Play key={mission.id} id={mission.id} screens={mission.play} onDone={() => to('guess')} />;
   else if (step.key === 'guess') {
     guide = (
       <>
         <p className="lead-in">Read the program. Do not run it yet.</p>
         <pre className="snippet only-small"><code>{mission.look.code}</code></pre>
         <Ask key={mission.id} ask={mission.look} showCode={false} onAnswer={guess}>
-          {() => <button className="btn" onClick={() => { go(1); setTimeout(() => document.getElementById('ws-run')?.click(), 60); }}>Run it and see</button>}
+          {() => <button className="btn" onClick={() => { to('see'); setTimeout(() => document.getElementById('ws-run')?.click(), 60); }}>Run it and see</button>}
         </Ask>
         {!guessed && <p className="note">A wrong guess is fine. It makes the answer stick better.</p>}
       </>
@@ -328,7 +334,7 @@ export default function Workspace({ track, chapter, mission, skip, account }) {
     guide = (
       <>
         <Md text={mission.idea} />
-        <div className="actions"><button className="btn" onClick={() => go(2)}>Got it, let me change it</button><button className="btn ghost" onClick={watch}>Watch it step by step</button></div>
+        <div className="actions"><button className="btn" onClick={() => to('change')}>Got it, let me change it</button><button className="btn ghost" onClick={watch}>Watch it step by step</button></div>
         <p className="note">You can change this program and run it again. Nothing can break.</p>
       </>
     );
@@ -364,7 +370,7 @@ export default function Workspace({ track, chapter, mission, skip, account }) {
   }
 
   return (
-    <article className="ws" data-pane={pane} data-testid="workspace">
+    <article className="ws" data-pane={pane} data-step={step.key} data-testid="workspace">
       <header className="ws-top">
         <a href={track.href} className="up"><span aria-hidden="true">{track.icon}</span> {chapter.name}</a>
         <h2>{mission.title}</h2>
@@ -383,12 +389,12 @@ export default function Workspace({ track, chapter, mission, skip, account }) {
           {steps.map((s, i) => <button key={s.key} aria-current={i === at ? 'step' : undefined} disabled={skip || (s.key === 'keep' && !p.labs?.[mission.id]) || (isProject && i > 0 && s.key !== 'keep' && !passed[steps[i - 1].key] && !readDraft(s.draft) && !p.labs?.[mission.id])} className={i < at || passed[s.key] ? 'done' : undefined} onClick={() => go(i)} title={s.name}><b aria-hidden="true">{passed[s.key] ? '✓' : s.label}</b> <span>{isProject ? <span className="visually-hidden">{s.name}</span> : s.name}</span></button>)}
         </nav>
         <div className="ws-text">
-          <h3 ref={head} tabIndex={-1}>{panel === 'fix' ? 'Quick fix' : panel === 'tutor' ? 'Your tutor' : isProject ? step.name : { guess: 'What will happen?', see: 'What happened, and why', change: 'Change it', write: 'Write your own', keep: 'Yours now' }[step.key]}</h3>
+          <h3 ref={head} tabIndex={-1} className={playing ? 'visually-hidden' : undefined}>{panel === 'fix' ? 'Quick fix' : panel === 'tutor' ? 'Your tutor' : isProject ? step.name : { play: 'Play', guess: 'What will happen?', see: 'What happened, and why', change: 'Change it', write: 'Write your own', keep: 'Yours now' }[step.key]}</h3>
           {guide}
         </div>
-        {tutor.on && panel !== 'tutor' && step.key !== 'keep' && <button className="ws-tutor-btn" onClick={() => setPanel('tutor')}><span aria-hidden="true">💬</span> Stuck? Ask the tutor</button>}
+        {tutor.on && panel !== 'tutor' && step.key !== 'keep' && !playing && <button className="ws-tutor-btn" onClick={() => setPanel('tutor')}><span aria-hidden="true">💬</span> Stuck? Ask the tutor</button>}
       </section>
-      <section className="ws-code" aria-label="Code">
+      {!playing && <section className="ws-code" aria-label="Code">
         <div className="ws-file"><span>Main.java</span>{step.key === 'guess' && <small>read only for now</small>}{step.start !== undefined && step.key !== 'guess' && <button className="linklike" onClick={reset}>Start again</button>}</div>
         <Suspense fallback={<div className="editor loading">Opening the editor…</div>}>
           <Editor lang="java-short" value={seed.code} version={`${mission.id}-${seed.n}`} label="Java code. Press Escape, then Tab, to leave the editor." tips readOnly={step.key === 'guess'} mark={mark} error={problem} onRun={start}
@@ -398,8 +404,8 @@ export default function Workspace({ track, chapter, mission, skip, account }) {
           {busy ? <button className="btn danger small" onClick={stop}>Stop</button> : <button id="ws-run" className="btn go" onClick={start} disabled={step.key === 'guess' || !step.start}>▶ Run{task ? ' and check' : ''}</button>}
           <span className="note" role="status">{busy || (step.key === 'guess' ? 'First your guess' : '⌘ / Ctrl + Enter')}</span>
         </div>
-      </section>
-      <section className="ws-output" aria-label="Output" data-edits={edits > 0}>
+      </section>}
+      {!playing && <section className="ws-output" aria-label="Output" data-edits={edits > 0}>
         <div className="ws-tabs" role="tablist" aria-label="Output">
           <button role="tab" aria-selected={tab === 'terminal'} onClick={() => setTab('terminal')}>Terminal</button>
           <button role="tab" aria-selected={tab === 'steps'} onClick={watch} disabled={step.key === 'guess' || Boolean(busy)}>Step by step</button>
@@ -412,7 +418,7 @@ export default function Workspace({ track, chapter, mission, skip, account }) {
           {tab === 'tests' && <Tests result={result} />}
           {tab === 'page' && <iframe className="ws-page" title="Your web page" sandbox="" srcDoc={page || '<p style="font-family:sans-serif">Run the program. What it prints becomes the page.</p>'} />}
         </div>
-      </section>
+      </section>}
       {words && <Dictionary onClose={() => setWords(false)} />}
     </article>
   );

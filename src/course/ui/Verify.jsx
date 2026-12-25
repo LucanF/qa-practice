@@ -13,6 +13,16 @@ async function verifyCode(m) {
     const r = await run(l.code, { input: l.input || [] });
     if (l.breaks ? r.line !== l.breaks : r.error || Boolean(r.crash) !== Boolean(l.crash) || tidy(r.out) !== tidy(l.options[l.a])) bad.push(`"${l.options[l.a]}" is not the output: ${r.error || r.crash || r.out}`);
   }
+  // The "Play" screens: every setting, order and picture must say what real Java says.
+  if (m.play) {
+    const [{ programsOf }, { full }] = await Promise.all([import('../code/play/kinds.js'), import('../code/kit.js')]);
+    for (const x of programsOf(m.play)) {
+      const code = full(x.code);
+      const r = await run(code, { input: x.input || [] });
+      const ok = x.refused ? r.error : x.breaks ? r.line === x.breaks && r.error : !r.error && !r.crash && (x.out === undefined || tidy(r.out) === tidy(x.out));
+      if (!ok) bad.push(`a Play screen is wrong: ${code} gives ${r.error || r.crash || r.out}`);
+    }
+  }
   let before = m.starter;
   for (const t of m.steps || [m.change, m.write]) {
     const good = await judge(t, t.solution);

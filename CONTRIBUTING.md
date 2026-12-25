@@ -99,3 +99,12 @@ A guided mission in `src/course/code/m1.js` to `m8.js` has five steps: `look` (a
 - Texts are short: at most 75 words for an idea and 55 for a task. `npm test` counts them.
 - `[[word]]` or `[[text|word]]` shows a tooltip. The word must be in `words.js`.
 - `/#/verify` runs every example, quick question, solution and starter with the real compiler.
+
+#### The "Play" step
+
+A mission may start with `play`: up to six screens with something to touch, before any real code. The texts are in `src/course/code/play/`, one file per module.
+
+- Order of the screens: a picture or an everyday object first, then the rule, then one screen that prepares the usual mistake, and at the end `recap`, with the picture next to the code.
+- One idea per screen, at most 35 words. Every wrong answer gets its own short reason. Nobody loses points.
+- Kinds: `order` (put lines in order), `knobs` (switch parts of a program), `boxes` (be the computer), `sort`, `fold` (tap the next operation), `share` (division and remainder), `pipe` (build a belt of machines), `spot` (tap the right place), `recap`. The rules are in `kinds.js`, the pictures in `Views.jsx`.
+- `/#/verify` runs every `knobs` setting and the programs behind the other screens with the real compiler. `sort` and `pipe` machines are checked by people.
