@@ -53,7 +53,7 @@ export default function Tutor({ mission, step, getCode, result, account, onClose
           <div className="talk" aria-live="polite">
             {talk.map((t, i) => <div key={i} className={t.role}><Md text={t.text} /></div>)}
             {busy && <p className="note" role="status">Thinking…</p>}
-            <div ref={end} />
+            <span ref={end} />
           </div>
           {error && <p className="exp is-bad" role="alert">{error}</p>}
           <div className="chips">{CHIPS.map((c) => <button key={c} disabled={busy} onClick={() => ask(c)}>{c}</button>)}</div>
