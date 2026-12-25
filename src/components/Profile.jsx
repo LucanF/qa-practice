@@ -133,12 +133,12 @@ export default function Profile({ account }) {
         <div className="meta">
           {confirmForget ? (
             <>
-              <span>This empties your record on the server and signs you out. The progress in this browser stays.</span>
-              <button className="btn small danger" disabled={confirmForget === 'busy'} onClick={async () => { setConfirmForget('busy'); try { await forget(); setConfirmForget(''); } catch (e) { console.error(e); setConfirmForget('failed'); } }}>Yes, delete my saved data</button>
+              <span>This deletes your saved progress and your account on our side. Google may ask you to sign in once more. The progress in this browser stays.</span>
+              <button className="btn small danger" disabled={confirmForget === 'busy'} onClick={async () => { setConfirmForget('busy'); try { await forget(); setConfirmForget(''); } catch (e) { console.error(e); setConfirmForget('failed'); } }}>Yes, delete it all</button>
               <button className="btn ghost small" onClick={() => setConfirmForget('')}>Cancel</button>
               {confirmForget === 'failed' && <span role="alert">That did not work. Check your connection and try again.</span>}
             </>
-          ) : <button className="btn ghost small" onClick={() => setConfirmForget('ask')}>Delete my saved data and sign out…</button>}
+          ) : <button className="btn ghost small" onClick={() => setConfirmForget('ask')}>Delete my account and saved data…</button>}
         </div>
       )}
       <p className="note"><a href="#/privacy">Privacy and cookies</a> · <a href="#/terms">Terms of use</a></p>

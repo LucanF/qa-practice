@@ -89,3 +89,13 @@ Missions live in `src/course/<track>/`. Each one has an `id`, `title`, `min` (mi
 - Use invented companies and data only.
 - For `kind: 'tests'`, `sut` holds the code under test. `Lab.bug` switches the planted bugs that are listed in `mutants`.
 - Open `/#/verify` in the app: every solution must pass and every starter must fail. The end-to-end tests check the same.
+
+### Programming from zero
+
+A guided mission in `src/course/code/m1.js` to `m8.js` has five steps: `look` (a program and a question about its output), `idea`, `change`, `write`, and `work` + `uni` (why it matters, and the academic name).
+
+- `concept` names the one idea it teaches. Every idea has an entry in `src/course/healer/concepts.js`: what it `needs`, one sentence, and two quick questions.
+- `task.cases` runs the program with an `input` and compares the output. `checks` calls methods. `must` and `mustNot` are style rules.
+- Texts are short: at most 75 words for an idea and 55 for a task. `npm test` counts them.
+- `[[word]]` or `[[text|word]]` shows a tooltip. The word must be in `words.js`.
+- `/#/verify` runs every example, quick question, solution and starter with the real compiler.

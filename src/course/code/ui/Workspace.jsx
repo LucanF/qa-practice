@@ -391,7 +391,7 @@ export default function Workspace({ track, chapter, mission, skip, account }) {
       <section className="ws-code" aria-label="Code">
         <div className="ws-file"><span>Main.java</span>{step.key === 'guess' && <small>read only for now</small>}{step.start !== undefined && step.key !== 'guess' && <button className="linklike" onClick={reset}>Start again</button>}</div>
         <Suspense fallback={<div className="editor loading">Opening the editor…</div>}>
-          <Editor lang="java" value={seed.code} version={`${mission.id}-${seed.n}`} label="Java code. Press Escape, then Tab, to leave the editor." tips readOnly={step.key === 'guess'} mark={mark} error={problem} onRun={start}
+          <Editor lang="java-short" value={seed.code} version={`${mission.id}-${seed.n}`} label="Java code. Press Escape, then Tab, to leave the editor." tips readOnly={step.key === 'guess'} mark={mark} error={problem} onRun={start}
             onChange={(v) => { code.current = v; setEdits((n) => n + 1); if (step.draft) saveDraft(step.draft, v); }} />
         </Suspense>
         <div className="ws-run">

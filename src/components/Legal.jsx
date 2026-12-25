@@ -22,7 +22,7 @@ export function Terms() {
       <h3>What we cannot promise</h3>
       <p>We work carefully, but there may be mistakes in the lessons. The AI tutor can be wrong. The site may change, pause or lose data, so download your progress in your profile if it matters to you. As far as the law allows, we are not liable for damage that comes from using a free site. Your rights as a consumer stay as they are.</p>
       <h3>Ending it</h3>
-      <p>You can stop at any time and delete your saved data in your profile. We may block accounts that harm the site or other people.</p>
+      <p>You can stop at any time and delete your account in your profile. We may block accounts that harm the site or other people.</p>
       <h3>Changes and contact</h3>
       <p>If these terms change in a way that matters, you will be asked again. <Contact /></p>
     </article>
@@ -56,7 +56,7 @@ export function Privacy() {
         <li><b>Ads and tracking:</b> none.</li>
       </ul>
       <h3>How long, and your rights</h3>
-      <p>We keep the data until you delete it. In your <a href="#/profile">profile</a> you can download it, delete it, and take back your consent. You can also ask to see, correct or fully erase your account, and you can complain to your data protection authority (in Romania: ANSPDCP).</p>
+      <p>We keep the data until you delete it. In your <a href="#/profile">profile</a> you can download it, or delete it together with your account: that also takes back your consent. You can also ask us to show or correct it, and you can complain to your data protection authority (in Romania: ANSPDCP).</p>
       <h3>Contact</h3>
       <p><Contact /></p>
     </article>

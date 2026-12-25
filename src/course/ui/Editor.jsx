@@ -2,16 +2,17 @@ import { useEffect, useRef } from 'react';
 import { basicSetup } from 'codemirror';
 import { Decoration, EditorView, hoverTooltip, keymap } from '@codemirror/view';
 import { Compartment, EditorState, Prec, StateEffect, StateField } from '@codemirror/state';
-import { HighlightStyle, indentUnit, syntaxHighlighting } from '@codemirror/language';
+import { HighlightStyle, LanguageSupport, indentUnit, syntaxHighlighting } from '@codemirror/language';
 import { indentWithTab } from '@codemirror/commands';
 import { setDiagnostics } from '@codemirror/lint';
 import { tags as t } from '@lezer/highlight';
-import { java } from '@codemirror/lang-java';
+import { java, javaLanguage } from '@codemirror/lang-java';
 import { javascript } from '@codemirror/lang-javascript';
 import { sql } from '@codemirror/lang-sql';
 import { JAVA_WORDS } from '../code/words.js';
 
-const LANG = { java: () => java(), ts: () => javascript({ typescript: true }), sql: () => sql() };
+// 'java-short' is a file that starts with void main(), without a class around it.
+const LANG = { java: () => java(), 'java-short': () => new LanguageSupport(javaLanguage.configure({ top: 'ClassContent' })), ts: () => javascript({ typescript: true }), sql: () => sql() };
 const theme = EditorView.theme({
   '&': { backgroundColor: 'var(--code-bg)', color: 'var(--code-ink)', height: '100%' },
   '.cm-content': { fontFamily: 'var(--mono)', fontSize: '14px', lineHeight: '1.6', caretColor: 'var(--marker)', padding: '10px 0' },
@@ -68,7 +69,7 @@ export default function Editor({ lang, value, version, onChange, onRun, error, l
         doc: value,
         extensions: [
           Prec.highest(keymap.of([{ key: 'Mod-Enter', run: () => { live.current.onRun?.(); return true; } }])),
-          basicSetup, keymap.of([indentWithTab]), LANG[lang](), indentUnit.of(lang === 'java' ? '    ' : '  '), theme, syntaxHighlighting(colors),
+          basicSetup, keymap.of([indentWithTab]), LANG[lang](), indentUnit.of(lang.startsWith('java') ? '    ' : '  '), theme, syntaxHighlighting(colors),
           marked, tips ? wordTips : [], locked.current.of(EditorState.readOnly.of(readOnly)),
           wrap.of(window.innerWidth < 700 ? EditorView.lineWrapping : []),
           EditorView.contentAttributes.of({ 'aria-label': label || 'Code editor', spellcheck: 'false' }),

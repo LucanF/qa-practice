@@ -102,7 +102,7 @@ export default function App() {
   else if (route === 'code' && sub === 'checkup') page = <Checkup />;
   else if (coding) page = <Workspace track={track} chapter={chapter} mission={mission} skip={extra === 'skip'} account={account} />;
   else if (mission) page = <MissionPage track={track} chapter={chapter} mission={mission} />;
-  else if (track) page = <TrackPage track={track} />;
+  else if (track) page = <TrackPage track={track} account={account} />;
   else if (route === 'map') page = <CourseMap />;
   else if (route === 'verify') page = <Verify />;
   else if (route === 'exam') page = <Quiz key="exam" mode="exam" />;

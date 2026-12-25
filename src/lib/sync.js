@@ -23,7 +23,13 @@ async function getServices() {
         import('firebase/firestore'),
       ]);
       const app = initializeApp(config);
-      return { auth, store, authInstance: auth.getAuth(app), db: store.getFirestore(app) };
+      const authInstance = auth.getAuth(app);
+      const db = store.getFirestore(app);
+      if (import.meta.env.VITE_FIREBASE_EMULATOR) { // tests only, see README
+        auth.connectAuthEmulator(authInstance, 'http://localhost:9099', { disableWarnings: true });
+        store.connectFirestoreEmulator(db, 'localhost', 8080);
+      }
+      return { auth, store, authInstance, db };
     })();
   }
   return services;
@@ -116,14 +122,20 @@ export function useAccount() {
     setAsking(null);
     if (user$.current) await signOut();
   };
-  /** Empties the record on the server and signs out. The progress in this browser stays. */
+  /** Empties the record, deletes the account (name, e-mail, photo) and signs out. The progress in this browser stays. */
   const forget = async () => {
-    const { store, db } = await getServices();
+    const { auth, authInstance, store, db } = await getServices();
+    const u = authInstance.currentUser;
     clearTimeout(pushTimer);
     progress.setChangeHandler(null);
-    await store.setDoc(store.doc(db, 'progress', user$.current.uid), { data: '{}', updatedAt: Date.now() });
+    await store.setDoc(store.doc(db, 'progress', u.uid), { data: '{}', updatedAt: Date.now() });
+    try { await auth.deleteUser(u); } catch (e) {
+      // Google wants to see the person again when the sign-in is old.
+      if (e.code !== 'auth/requires-recent-login') throw e;
+      await auth.reauthenticateWithPopup(u, new auth.GoogleAuthProvider());
+      await auth.deleteUser(u);
+    }
     dropConsent();
-    await signOut();
   };
   return { user, status, asking, askSignIn, agree, decline, signOut, forget };
 }

@@ -6,7 +6,7 @@ import { dayNumber, dueToday } from '../healer/healer.js';
 
 const mins = (list) => list.reduce((n, m) => n + m.min, 0);
 
-export default function TrackPage({ track }) {
+export default function TrackPage({ track, account }) {
   const p = useProgress();
   const all = missionsOf(track);
   const done = doneIn(all, p);
@@ -23,6 +23,7 @@ export default function TrackPage({ track }) {
       </div>
       {due > 0 && <p className="due"><span aria-hidden="true">🩹</span> {due} short question{due > 1 ? 's' : ''} about what you learned before. <a href="#/code/checkup">Do the daily check</a></p>}
       {code && <Skills />}
+      {code && done > 0 && account.status === 'signed-out' && <p className="note">Your progress is saved in this browser only. <button className="linklike" onClick={account.askSignIn}>Save it with Google</button></p>}
       {track.id === 'java' && <p className="note">Want to try something of your own? <a href="#/java/playground">Open the Java playground</a>.</p>}
       <ol className="chapters">
         {track.chapters.map((c, i) => {

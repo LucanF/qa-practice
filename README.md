@@ -1,6 +1,6 @@
 # QA Practice
 
-A free, open-source, hands-on course for software testers: Java, Playwright + TypeScript, SQL, web security (CTF), testing theory and everyday work situations. Plus exam practice, interview questions and a sandbox API.
+A free, open-source, hands-on course: programming from zero, then everything a software tester needs. Java, Playwright + TypeScript, SQL, web security (CTF), testing theory and everyday work situations. Plus exam practice, interview questions and a sandbox API.
 
 **Live:** https://qa-practice.vercel.app
 
@@ -8,10 +8,11 @@ A free, open-source, hands-on course for software testers: Java, Playwright + Ty
 
 ## The course
 
-149 short missions (2 to 15 minutes). One step at a time, one idea per screen, and progress is saved after each one.
+201 short missions (2 to 15 minutes). One step at a time, one idea per screen, and progress is saved after each one.
 
 | Track | Missions | What you do |
 | --- | --- | --- |
+| 🌱 **Programming from zero** | 52 | For people who never wrote code. Guess, see, change, write, in real Java, with a terminal beside the lesson. |
 | 🧠 **QA essentials** | 28 | The theory in small bites: a picture, one idea, one thing to do. |
 | ☕ **Java** | 60 | From the first line to JUnit 5, REST Assured and Selenium style suites. Real `javac`, running in your browser. Your tests must catch planted bugs. |
 | 🎭 **Playwright + TypeScript** | 15 | Tests against a practice app and copies of it with planted bugs. |
@@ -24,6 +25,16 @@ A free, open-source, hands-on course for software testers: Java, Playwright + Ty
 In the browser, JUnit, REST Assured and Selenium are small stand-ins with the same method names, and Playwright is a small copy of its API. To work with the real tools, continue in [`java-lab`](java-lab/README.md) (JDK 21, Maven) and [`playwright-lab`](playwright-lab/README.md).
 
 All companies, people and data in the exercises are invented.
+
+### Programming from zero
+
+8 modules, 48 missions and 4 projects. The guide is on the left, the editor and a terminal on the right, and nothing needs scrolling through documentation.
+
+- **Step by step:** every program can be watched line by line, with its variables, calls and lists (`src/course/java/trace.js`).
+- **The learning healer:** it notices which idea a mistake comes from, offers a one-minute fix beside your code (one level down if needed), and asks again after 1, 4 and 11 days. Rules only, no AI (`src/course/healer/`).
+- **Words:** underlined words and Java keywords explain themselves in a tooltip.
+- **“At university this is called…”:** the academic term in English and Romanian, after you have used the idea.
+- **AI tutor:** optional, for signed-in learners. Hints only, never the solution.
 
 ## What else is inside
 
@@ -46,7 +57,9 @@ The structure follows the public [ISTQB CTFL v4.0 syllabus](https://www.istqb.or
 ## Your data
 
 - Progress is stored in your browser (`localStorage`). No account, no tracking.
-- Optional: sign in with Google to sync progress across devices. Only your Firebase user id and your progress are stored (Firestore document `progress/{uid}`).
+- Optional: sign in with Google to sync progress across devices. A dialog explains what is stored and links to the terms and the privacy page. Nothing is sent before the learner agrees (`src/lib/consent.js`; raise `CONSENT_VERSION` when the text changes in a way that matters).
+- What is stored: the Firestore document `progress/{uid}`. Its `data` is JSON with the progress, the state of each idea (`skills`) and `modules`: missions done, runs, hints and opened solutions per module. Never code. The maintainer can read it in the Firebase console.
+- Learners can delete their record and account in **Profile**.
 
 ## API Lab sandbox
 
@@ -72,6 +85,10 @@ BASE_URL=https://qa-practice.vercel.app npx playwright test sandbox-http   # API
 
 To enable Google sign-in locally, copy `.env.example` to `.env.local` and fill in your Firebase web config (free Spark plan). Then enable **Authentication → Google** and **Firestore**, and publish [`firestore.rules`](firestore.rules).
 
+To try the sign-in without a real project, start the Firebase emulators for Auth (9099) and Firestore (8080) and set `VITE_FIREBASE_EMULATOR=1`.
+
+The AI tutor (`api/tutor.js`) runs on Vercel only. It uses the [AI Gateway](https://vercel.com/docs/ai-gateway) with the deployment's own token, so there is no key to store. Its button shows when the gateway has credit. `TUTOR_MODEL` changes the model.
+
 ## Project layout
 
 ```
@@ -79,10 +96,13 @@ content/questions/*.json   multiple-choice questions, one file per topic
 content/interview/*.json   interview questions with key points
 content/api-lab/suite.json API Lab test cases (happy path and negative)
 src/course/                the course: one folder per track, ui/ has the players
+src/course/code/           Programming from zero: m1.js to m8.js, its workspace in ui/
+src/course/healer/         ideas, quick questions, and the rules that find and repair gaps
 public/nibbl/              the practice app (add ?bug=name for a planted bug)
 java-lab/, playwright-lab/ the same skills with the real tools
 src/mock-api/              ShopLite sandbox API and the test runner
 api/sandbox.js             the sandbox as a Vercel serverless function
+api/tutor.js               the AI tutor of “Programming from zero”
 scripts/                   content validation and Postman export
 e2e/                       Playwright tests
 ```
