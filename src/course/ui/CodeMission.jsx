@@ -1,7 +1,8 @@
-// The player for java, playwright and sql missions: idea → job → check → win.
+// The player for java, playwright and sql missions: (play →) idea → job → check → win.
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { react } from '../../lib/mascot.js';
 import Md from './Md.jsx';
+import Play, { playedAll } from '../code/play/Play.jsx';
 import { explainError } from './explain.js';
 
 const Editor = lazy(() => import('./Editor.jsx'));
@@ -54,7 +55,7 @@ export default function CodeMission({ mission, track, done, onWin, children }) {
   const draft = readDraft(mission.id);
   const playground = mission.kind === 'free';
   const lang = track.lang || 'java';
-  const [step, setStep] = useState(draft || done || !mission.idea ? 'job' : 'idea');
+  const [step, setStep] = useState(draft || done || !mission.idea ? 'job' : mission.play && !playedAll(mission.id) ? 'play' : 'idea');
   const [seed, setSeed] = useState({ code: draft ?? mission.starter, n: 0 });
   const code = useRef(seed.code);
   const [busy, setBusy] = useState('');
@@ -97,13 +98,15 @@ export default function CodeMission({ mission, track, done, onWin, children }) {
   };
 
   const canSolve = tries >= 2 || hints >= (mission.hints?.length || 0) || done;
+  if (step === 'play') return <section className="mission-play" aria-label="Play"><Play key={mission.id} id={mission.id} screens={mission.play} end="Now in real SQL" onDone={() => setStep('idea')} /></section>;
   return (
     <div className={`mission ${lang}`}>
       <section className="brief" aria-label="Instructions">
         {mission.idea && !playground && (
           <div className="tabs" role="tablist">
-            <button role="tab" aria-selected={step === 'idea'} onClick={() => setStep('idea')}>1. The idea</button>
-            <button role="tab" aria-selected={step === 'job'} onClick={() => setStep('job')}>2. Your job</button>
+            {mission.play && <button role="tab" aria-selected="false" onClick={() => setStep('play')}>1. Play</button>}
+            <button role="tab" aria-selected={step === 'idea'} onClick={() => setStep('idea')}>{mission.play ? 2 : 1}. The idea</button>
+            <button role="tab" aria-selected={step === 'job'} onClick={() => setStep('job')}>{mission.play ? 3 : 2}. Your job</button>
           </div>
         )}
         {step === 'idea' ? (

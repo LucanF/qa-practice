@@ -19,7 +19,7 @@ async function verifyCode(m) {
     for (const x of programsOf(m.play)) {
       const code = full(x.code);
       const r = await run(code, { input: x.input || [] });
-      const ok = x.refused ? r.error : x.breaks ? r.line === x.breaks && r.error : !r.error && !r.crash && (x.out === undefined || tidy(r.out) === tidy(x.out));
+      const ok = x.refused ? r.error : x.breaks ? r.line === x.breaks && r.error : !r.error && Boolean(r.crash) === Boolean(x.crash) && (x.out === undefined || tidy(r.out) === tidy(x.out));
       if (!ok) bad.push(`a Play screen is wrong: ${code} gives ${r.error || r.crash || r.out}`);
     }
   }

@@ -1,38 +1,9 @@
 // What the "Play" screens look like. Each view draws its state and reports taps with act(). Only transform and opacity move.
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useMemo } from 'react';
 import { shuffled } from '../../ui/shuffle.js';
-import { KINDS, MACHINES, belt, folded, outputOf, printedBy } from './kinds.js';
-
-/** Things with the same data-fly glide from their old place to the new one. */
-function useFly(dep) {
-  const root = useRef(null);
-  const old = useRef(new Map());
-  useLayoutEffect(() => {
-    const now = new Map();
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const base = root.current.getBoundingClientRect();
-    for (const el of root.current.querySelectorAll('[data-fly]')) {
-      for (const a of el.getAnimations()) if (a.id === 'fly') a.cancel();
-      const r = el.getBoundingClientRect();
-      const at = { x: r.left - base.left, y: r.top - base.top };
-      const was = old.current.get(el.dataset.fly);
-      now.set(el.dataset.fly, at);
-      if (still || !was || Math.abs(was.x - at.x) + Math.abs(was.y - at.y) < 2) continue;
-      el.animate([{ transform: `translate(${was.x - at.x}px, ${was.y - at.y}px)`, zIndex: 3 }, { transform: 'none', zIndex: 3 }], { id: 'fly', duration: 420, easing: 'cubic-bezier(.3, .9, .3, 1.1)' });
-    }
-    old.current = now;
-  }, [dep]);
-  return root;
-}
-
-const Printer = ({ out, bad, idle }) => (
-  <figure className={`pl-printer${bad ? ' bad' : ''}`}>
-    <figcaption>The printer</figcaption>
-    <div className="slot" aria-hidden="true"><i /></div>
-    <div className="paper" aria-live="polite">{bad ? <p className="stopped">✕ Java does not start</p> : out.length ? out.map((l, i) => <p key={i}>{l}</p>) : <p className="empty">{idle || ' '}</p>}</div>
-  </figure>
-);
-const Wanted = ({ text }) => <figure className="pl-wanted"><figcaption>You want this</figcaption><div className="paper">{text.split('\n').map((l, i) => <p key={i}>{l}</p>)}</div></figure>;
+import { Bits, Bubble, Halve, Line, Match, Memory, Query, Rows, Stream } from './Pictures.jsx';
+import { KINDS, MACHINES, belt, folded, outputOf, printedBy, printedIn } from './kinds.js';
+import { Printer, Wanted, useFly } from './parts.jsx';
 
 function Order({ s, value, beat, phase, act }) {
   const root = useFly(value.join());
@@ -65,7 +36,7 @@ function Knobs({ s, value, beat, phase, act }) {
   return (
     <div className="pl-split">
       <pre className="pl-code pl-switches">{s.code.split('\n').map((l, i) => (
-        <span key={i} className="row">{l.split(/\{(\d)\}/).map((part, k) => (k % 2 ? <button key={k} className="pl-knob" onClick={() => act(Number(part))} aria-label={`${s.knobs[part][value[part]]}. Tap to change.`}><b key={value[part]}>{s.knobs[part][value[part]]}</b><i aria-hidden="true">⇅</i></button> : part))}</span>
+        <span key={i} className="row">{l.split(/\{(\d)\}/).map((part, k) => (k % 2 ? <button key={k} className="pl-knob" onClick={() => act(Number(part))} aria-label={`${s.knobs[part][value[part]].trim() || 'nothing'}. Tap to change.`}><b key={value[part]}>{s.knobs[part][value[part]].trim() || '…'}</b><i aria-hidden="true">⇅</i></button> : part))}</span>
       ))}</pre>
       <div className="pl-papers"><Wanted text={s.goal} /><Printer out={ran && !bad ? text.split('\n').slice(0, beat) : []} bad={bad} /></div>
     </div>
@@ -120,7 +91,7 @@ function Boxes({ s, value, missed, act }) {
   const done = s.steps.slice(0, value);
   const names = [...new Set(s.steps.filter((x) => x.box).map((x) => x.box))];
   const inside = (name, until) => done.slice(0, until).findLastIndex((x) => x.box === name);
-  const text = (i) => s.steps[i].options[s.steps[i].a];
+  const text = (i) => s.steps[i].put ?? s.steps[i].options[s.steps[i].a];
   return (
     <div ref={root}>
       <div className="pl-split">
@@ -129,7 +100,7 @@ function Boxes({ s, value, missed, act }) {
           {step && (
             <div className="pl-ask" key={value}>
               <p>{step.q.split('`').map((t, i) => (i % 2 ? <code key={i}>{t}</code> : t))}</p>
-              <div className="pl-pool row">{step.options.map((o, k) => <button key={o} className={`pl-token int${missed === k ? ' jam' : ''}`} data-fly={k === step.a ? `t${value}` : undefined} onClick={() => act(k)}>{o}</button>)}</div>
+              <div className="pl-pool row">{step.options.map((o, k) => <button key={o} className={`pl-token int${missed === k ? ' jam' : ''}`} data-fly={k === step.a && step.put === undefined ? `t${value}` : undefined} onClick={() => act(k)}>{o}</button>)}</div>
             </div>
           )}
         </div>
@@ -146,7 +117,7 @@ function Boxes({ s, value, missed, act }) {
               );
             })}
           </div>
-          <Printer out={done.filter((x) => x.out).map((x) => x.options[x.a])} />
+          <Printer out={printedIn(s, value)} />
         </div>
       </div>
     </div>
@@ -220,4 +191,4 @@ function Spot({ s, value, missed, act }) {
 
 const Recap = ({ s }) => <dl className="pl-recap">{s.rows.map((r, i) => <div key={r.code} style={{ '--i': i }}><dt>{r.see}</dt><dd><code>{r.code}</code></dd></div>)}</dl>;
 
-export const VIEWS = { order: Order, knobs: Knobs, pipe: Pipe, share: Share, boxes: Boxes, sort: Sort, fold: Fold, spot: Spot, recap: Recap };
+export const VIEWS = { order: Order, knobs: Knobs, pipe: Pipe, share: Share, boxes: Boxes, sort: Sort, fold: Fold, spot: Spot, recap: Recap, memory: Memory, line: Line, bits: Bits, halve: Halve, bubble: Bubble, stream: Stream, rows: Rows, query: Query, match: Match };

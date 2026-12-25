@@ -1,3 +1,5 @@
+import play from './play.js';
+
 const T = String.raw;
 export const SCHEMA = [
   ['merchants', 'id, name, city'],
@@ -183,7 +185,7 @@ Refunds belong to a payment. Payment 104 has one of 20 lei.`,
   why: 'You wrote the same check in Java at the end of the Java track. Two independent ways to the same number: that is how you prove a report is right.' },
 ];
 const all = [reading, summary, joins, work];
-all.flat().forEach((m) => { m.kind = 'sql'; });
+all.flat().forEach((m) => Object.assign(m, { kind: 'sql', play: play[m.id], min: m.min + 2 }));
 export default {
   id: 'sql', name: 'SQL', icon: '🗄️', href: '#/sql', lang: 'sql',
   tagline: 'Ask the database what really happened. A real SQLite database, right in the page.',

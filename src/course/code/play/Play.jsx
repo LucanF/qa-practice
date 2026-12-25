@@ -13,7 +13,7 @@ export const playedAll = (id) => readAt(id) === ALL;
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BEAT = 650;
 
-function Screen({ s, last, onNext }) {
+function Screen({ s, first, last, end, onNext }) {
   const kind = KINDS[s.kind];
   // run kinds keep an answer in value; tap kinds count the right taps in it.
   const [value, setValue] = useState(() => (kind.tap ? 0 : kind.start?.(s)));
@@ -24,7 +24,12 @@ function Screen({ s, last, onNext }) {
   const next = useRef(null);
   const head = useRef(null);
 
-  useEffect(() => { head.current?.focus({ preventScroll: true }); }, []);
+  useEffect(() => {
+    head.current?.focus({ preventScroll: true });
+    // On a page that scrolls, the next screen starts at its top.
+    const page = head.current?.closest('.mission-play');
+    if (page && !first) page.scrollIntoView();
+  }, []);
   const verdict = (r) => {
     setSay(r.say || '');
     setPhase(r.ok ? 'ok' : 'bad');
@@ -36,7 +41,7 @@ function Screen({ s, last, onNext }) {
     if (phase !== 'run') return undefined;
     const beats = kind.beats(s, value);
     if (beat >= beats) { const t = setTimeout(() => verdict(kind.grade(s, value)), beats && !calm() ? 350 : 0); return () => clearTimeout(t); }
-    const t = setTimeout(() => setBeat((b) => b + 1), calm() ? 0 : beat ? BEAT : 150);
+    const t = setTimeout(() => setBeat((b) => b + 1), calm() ? 0 : beat ? Math.min(BEAT, 3000 / beats) : 150);
     return () => clearTimeout(t);
   }, [phase, beat]); // eslint-disable-line
 
@@ -67,7 +72,7 @@ function Screen({ s, last, onNext }) {
         <div className="play-say" aria-live="polite" data-testid="play-say">{say && <><strong>{phase === 'ok' ? 'Yes!' : phase === 'bad' ? 'Not yet.' : ''}</strong> <Md text={say} /></>}</div>
         <div className="actions">
           {phase !== 'ok' && miss.n >= 2 && <button className="btn ghost small" disabled={phase === 'run'} onClick={showMe}>Show me</button>}
-          {phase === 'ok' ? <button ref={next} className="btn" onClick={onNext}>{last ? 'Now in real Java' : 'Continue'}</button>
+          {phase === 'ok' ? <button ref={next} className="btn" onClick={onNext}>{last ? end : 'Continue'}</button>
             : !kind.tap && <button className="btn go" disabled={phase === 'run' || !kind.ready(s, value)} onClick={run}>{phase === 'run' ? 'Running…' : `${kind.button}${phase === 'bad' ? ' again' : ''}`}</button>}
         </div>
       </div>
@@ -75,7 +80,7 @@ function Screen({ s, last, onNext }) {
   );
 }
 
-export default function Play({ id, screens, onDone }) {
+export default function Play({ id, screens, onDone, end = 'Now in real Java' }) {
   const [at, setAt] = useState(() => { const n = readAt(id); return n < screens.length ? n : 0; });
   const [far, setFar] = useState(() => Math.min(readAt(id), screens.length - 1));
   const go = (n) => { setAt(n); setFar((f) => Math.max(f, n)); if (!playedAll(id)) saveAt(id, Math.max(n, far)); };
@@ -88,7 +93,7 @@ export default function Play({ id, screens, onDone }) {
         </ol>
         <button className="linklike" onClick={leave}>Skip to the code</button>
       </div>
-      <Screen key={at} s={screens[at]} last={at === screens.length - 1} onNext={() => (at === screens.length - 1 ? leave() : go(at + 1))} />
+      <Screen key={at} s={screens[at]} first={at === 0} last={at === screens.length - 1} end={end} onNext={() => (at === screens.length - 1 ? leave() : go(at + 1))} />
     </div>
   );
 }

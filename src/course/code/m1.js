@@ -1,5 +1,4 @@
 import { look, mission, uni } from './kit.js';
-import play from './play/m1.js';
 
 const J = String.raw;
 export default [
@@ -150,4 +149,4 @@ IO.println("Change: " + (paid - total));`, hints: ['Read two numbers, calculate 
   work: 'People who read the message fix it in one minute. People who are afraid of it need an hour. That is most of the difference.',
   uni: uni('syntax and semantic errors', 'erori de sintaxă și de semantică', 'prog', 'A syntax error breaks the grammar: a missing `;`. A semantic error is good grammar without a meaning: a name that does not exist. A logic error is the worst one: the program runs and is wrong.', 'Which of the three can a compiler not find for you?', 'The logic error. The compiler does not know what you wanted. That is why tests exist.'),
 }),
-].map((m) => ({ ...m, play: play[m.id], min: m.min + 2 }));
+];
