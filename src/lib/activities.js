@@ -3,6 +3,7 @@
 // shows up in Stats as soon as it is added here. Each item needs a unique id and a group.
 import { LAB_TASKS } from '../terminal/tasks.js';
 import { TRACKS } from '../course/tracks.js';
+import { GAME, LEVELS } from '../games/night/levels.js';
 
 export const OWASP_GAMES = [
   { id: 'owasp-game-idor', title: 'Peek at the order', tag: 'A01' },
@@ -14,5 +15,6 @@ export const OWASP_GAMES = [
 export const ACTIVITIES = [
   ...TRACKS.map((t) => ({ name: t.name, icon: t.icon, href: t.href, items: t.chapters.flatMap((c) => c.missions.map((m) => ({ id: m.id, title: m.title, group: c.name }))) })),
   { name: 'Terminal Lab', icon: '💻', href: '#/terminal', items: LAB_TASKS },
+  { name: GAME.name, icon: GAME.icon, href: GAME.href, items: LEVELS.map((l) => ({ id: l.id, title: l.title, group: 'Levels' })) },
   { name: 'OWASP games', icon: '🛡️', href: '#/owasp', items: OWASP_GAMES.map((g) => ({ ...g, group: 'Badges' })) },
 ];

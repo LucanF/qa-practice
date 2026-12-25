@@ -55,7 +55,7 @@ const wordTips = hoverTooltip((view, pos) => {
 }, { hoverTime: 350 });
 
 /** value is only read when the editor starts or when `version` changes, so typing never fights React. */
-export default function Editor({ lang, value, version, onChange, onRun, error, label, mark, readOnly = false, tips = false }) {
+export default function Editor({ lang, value, version, onChange, onRun, error, label, mark, readOnly = false, tips = false, api }) {
   const host = useRef(null);
   const view = useRef(null);
   const live = useRef({});
@@ -77,6 +77,13 @@ export default function Editor({ lang, value, version, onChange, onRun, error, l
         ],
       }),
     });
+    // For buttons that type for the learner, which helps most on a phone.
+    if (api) api.current = { insert(text) {
+      const v = view.current;
+      const { from, to } = v.state.selection.main;
+      v.dispatch({ changes: { from, to, insert: text }, selection: { anchor: from + text.length }, scrollIntoView: true });
+      v.focus();
+    } };
     return () => view.current.destroy();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang, version]);

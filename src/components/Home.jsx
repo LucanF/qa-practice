@@ -6,6 +6,7 @@ import { TRACKS, doneIn, missionsOf, nextIn, nextOnRoute, trackById } from '../c
 import { Pick } from '../course/ui/CardsMission.jsx';
 import Md from '../course/ui/Md.jsx';
 import { dayNumber, dueToday } from '../course/healer/healer.js';
+import { GAME, LEVELS, starsOf } from '../games/night/levels.js';
 import { moduleOf } from '../course/code/learn.js';
 
 /** One question from a lesson that is already done: remembering is what makes it stick. */
@@ -38,6 +39,7 @@ export default function Home() {
   const today = days.at(-1).n;
   const due = dueToday(p.skills, dayNumber()).length;
   const codeNext = nextIn(trackById('code'), p);
+  const stars = LEVELS.reduce((n, l) => n + starsOf(p, l.id), 0);
   const codeDone = doneIn(missionsOf(trackById('code')), p);
 
   return (
@@ -67,6 +69,11 @@ export default function Home() {
           <a className="btn" href={`#/code/${codeNext.id}`}>{codeDone ? 'Continue' : 'Write your first program'}</a>
         </section>
       )}
+      <section className="zero night-card" aria-label={GAME.name}>
+        <div><h3><span aria-hidden="true">{GAME.icon}</span> {GAME.name}</h3>
+          <p>A game. You write Java, the spider does what it says. {stars ? `${stars} of ${LEVELS.length * 3} stars so far.` : 'Eight short levels, from your first command to a maze.'}</p></div>
+        <a className="btn" href={GAME.href}>{stars ? 'Keep playing' : 'Play'}</a>
+      </section>
       <WarmUp p={p} />
 
       <h3 className="section-title">Or choose your own way</h3>

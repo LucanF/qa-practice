@@ -7,7 +7,7 @@ const J = String.raw;
 const IMPORTS = 'import java.util.*; import java.util.function.*; import java.util.stream.*; import java.math.*; import java.time.*;';
 
 // Same names as in java.lang.IO of Java 25. The engine has println, but not readln.
-const IO_JAVA = J`
+export const IO_JAVA = J`
 class IO {
   static void println(Object o) { System.out.println(o); }
   static void println() { System.out.println(); }
@@ -25,7 +25,7 @@ class IO {
     return s;
   }
 }`;
-const LAB_JAVA = J`
+export const LAB_JAVA = J`
 import java.math.BigDecimal; import java.util.*;
 class Lab {
   interface Thunk { Object get() throws Throwable; }
@@ -110,27 +110,30 @@ export function messages(text) {
   return out;
 }
 
+/** What the compiler says about the learner's own lines: { error, line, mismatch }. */
+export function compileProblem(text, code) {
+  const lines = code.split('\n').length;
+  const hits = messages(text);
+  const own = hits.find((h) => h.file === 'Main' && h.line <= lines);
+  if (own) return { error: `Main.java:${own.line}: error: ${own.text.trim()}`, line: own.line };
+  // Only the lines after the learner's code complain: a brace is missing, or a name does not fit the checks.
+  const last = hits.find((h) => h.file === 'Main');
+  const plain = codeOnly(code);
+  if ((plain.match(/}/g) || []).length > (plain.match(/{/g) || []).length) return { error: `Main.java:${lines}: error: class, interface, enum, or record expected`, line: lines };
+  if (/reached end of file|illegal start|expected/.test(last?.text || text)) return { error: `Main.java:${lines}: error: reached end of file while parsing`, line: lines };
+  const name = last?.text.match(/symbol:\s+(?:method|variable|class) (\w+)/)?.[1];
+  return { mismatch: true, error: `Your code is correct Java, but ${name ? `the checks cannot find \`${name}\` with the right parameters` : 'something in it does not have the shape that the task asks for'}. Compare the names and the types with the task.`, line: null };
+}
+
 /**
  * Compiles and runs. input: the lines typed so far.
  * Returns { out, need, error, line, crash, crashLine, checks }.
  */
 export async function run(code, { input = [], checks = '', compileOnly = false } = {}) {
-  const lines = code.split('\n').length;
   if (!/\bmain\s*\(/.test(codeOnly(code))) return { out: '', error: 'error: no main method found in Main.java', line: null, checks: [] };
   const w = wrap(code, compileOnly ? '' : checks);
   const r = await runJava(files(w.file, compileOnly ? '' : w.call, compileOnly ? '' : checks), 'LabMain', feed(input), 10000);
-  if (r.compileError) {
-    const hits = messages(r.compileError);
-    const own = hits.find((h) => h.file === 'Main' && h.line <= lines);
-    if (own) return { out: '', error: `Main.java:${own.line}: error: ${own.text.trim()}`, line: own.line, checks: [] };
-    // Only the lines after the learner's code complain: a brace is missing, or a name does not fit the checks.
-    const last = hits.find((h) => h.file === 'Main');
-    const plain = codeOnly(code);
-    if ((plain.match(/}/g) || []).length > (plain.match(/{/g) || []).length) return { out: '', error: `Main.java:${lines}: error: class, interface, enum, or record expected`, line: lines, checks: [] };
-    if (/reached end of file|illegal start|expected/.test(last?.text || r.compileError)) return { out: '', error: `Main.java:${lines}: error: reached end of file while parsing`, line: lines, checks: [] };
-    const name = last?.text.match(/symbol:\s+(?:method|variable|class) (\w+)/)?.[1];
-    return { out: '', mismatch: true, error: `Your code is correct Java, but ${name ? `the checks cannot find \`${name}\` with the right parameters` : 'something in it does not have the shape that the task asks for'}. Compare the names and the types with the task.`, line: null, checks: [] };
-  }
+  if (r.compileError) return { out: '', checks: [], ...compileProblem(r.compileError, code) };
   const { events, out } = parse(r.stdout);
   const thrown = events.find((e) => e.kind === 'THROW');
   const frames = events.filter((e) => e.kind === 'FRAME');

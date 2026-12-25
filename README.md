@@ -36,6 +36,10 @@ All companies, people and data in the exercises are invented.
 - **“At university this is called…”:** the academic term in English and Romanian, after you have used the idea.
 - **AI tutor:** optional, for signed-in learners. Hints only, never the solution.
 
+### Silk's Night Shift
+
+A game at `#/night`: you write real Java, and the spider walks through a server room and catches bugs. Eight levels, from single commands to a maze. The same program has to survive several nights, the line that runs lights up, and the slider rewinds to the moment it went wrong. Levels are data in `src/games/night/levels.js`; the rules are in `silk.js`.
+
 ## What else is inside
 
 | Section | What you do |

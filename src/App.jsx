@@ -14,6 +14,8 @@ import Playground from './course/ui/Playground.jsx';
 import Verify from './course/ui/Verify.jsx';
 import Workspace from './course/code/ui/Workspace.jsx';
 import Checkup from './course/healer/Checkup.jsx';
+import Night, { NightMap } from './games/night/Night.jsx';
+import { GAME, LEVELS } from './games/night/levels.js';
 import Consent from './components/Consent.jsx';
 import { Privacy, Terms } from './components/Legal.jsx';
 import { useFocus } from './course/ui/focus.js';
@@ -24,6 +26,7 @@ const ROUTES = [
   { path: 'home', label: 'Home' },
   { path: 'map', label: 'Course map', group: 'Learn' },
   ...TRACKS.map((t) => ({ path: t.id, label: `${t.icon} ${t.name}`, group: 'Learn' })),
+  { path: GAME.id, label: `${GAME.icon} ${GAME.name}`, group: 'Practice' },
   { path: 'exam', label: 'Exam', group: 'Practice' },
   { path: 'study', label: 'Study', group: 'Practice' },
   { path: 'interview', label: 'Interview Qs', group: 'Practice' },
@@ -93,13 +96,16 @@ export default function App() {
   const chapter = track?.chapters.find((c) => c.missions.some((m) => m.id === sub));
   const mission = chapter?.missions.find((m) => m.id === sub);
   const playground = route === 'java' && sub === 'playground';
-  const coding = route === 'code' && Boolean(mission);
+  const level = route === GAME.id ? LEVELS.find((l) => l.id === sub) : null;
+  const coding = (route === 'code' && Boolean(mission)) || Boolean(level);
   const small = sub === 'checkup' || ['cards', 'decision'].includes(mission?.kind);
   const quiet = focus && Boolean(mission);
 
   let page;
   if (playground) page = <Playground />;
   else if (route === 'code' && sub === 'checkup') page = <Checkup />;
+  else if (level) page = <Night key={level.id} level={level} />;
+  else if (route === GAME.id) page = <NightMap />;
   else if (coding) page = <Workspace track={track} chapter={chapter} mission={mission} skip={extra === 'skip'} account={account} />;
   else if (mission) page = <MissionPage track={track} chapter={chapter} mission={mission} />;
   else if (track) page = <TrackPage track={track} account={account} />;

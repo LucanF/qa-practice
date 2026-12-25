@@ -84,6 +84,12 @@ export const progress = {
     const old = state.stats?.[id] || {};
     commit({ ...state, stats: { ...state.stats, [id]: { ...old, [what]: (old[what] || 0) + 1 } }, updatedAt: Date.now() });
   },
+  /** Keeps the best number of stars for a game level. */
+  stars(id, n) {
+    const old = state.stats?.[id] || {};
+    if ((old.stars || 0) >= n) return;
+    commit({ ...state, stats: { ...state.stats, [id]: { ...old, stars: n } }, updatedAt: Date.now() });
+  },
   replace(next) {
     commit({ ...empty(), ...next }, { silent: true });
   },

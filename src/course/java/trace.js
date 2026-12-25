@@ -215,7 +215,8 @@ function between(s, from) {
   }
   return '';
 }
-function question(line) {
+/** The condition inside if, while or for. */
+export function question(line) {
   const m = line.match(/\b(if|while|for)\s*\(/);
   if (!m) return '';
   const inner = between(line, m.index + m[0].length - 1);

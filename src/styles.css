@@ -747,3 +747,55 @@ dialog.ws-words > div { padding: 0 20px 20px; }
 }
 @media (max-width: 420px) { .ws-nav button { flex-direction: column; gap: 1px; padding: 5px 2px; } .ws-compare { grid-template-columns: 1fr; } .ws-tabs button { padding: 4px 10px; } }
 @media (max-height: 480px) { body.in-workspace #root { height: auto; min-height: 100dvh; } .ws { grid-template-rows: auto minmax(320px, auto) 300px; } }
+
+/* Silk's Night Shift */
+.night-intro { font-size: 19px; max-width: 60ch; }
+.night-map { list-style: none; margin: 24px 0 14px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.night-map a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; color: var(--ink); text-decoration: none; background: var(--sheet); border: 2px solid var(--ink); border-radius: var(--r); box-shadow: var(--hard-sm); }
+.night-map a:hover { transform: translate(-1px, -1px); box-shadow: var(--hard); }
+.night-map a > b { width: 38px; height: 38px; flex: none; display: grid; place-items: center; font: 700 19px var(--mono); background: #23243a; color: #ffd84a; border-radius: 2px; }
+.night-map a.next > b { background: var(--marker); color: var(--marker-ink); }
+.night-map a > span:nth-child(2) { flex: 1; display: grid; }
+.night-map small { color: var(--mute); font-size: 14px; }
+.night-stars { white-space: nowrap; font-size: 20px; line-height: 1; }
+.night-stars i { font-style: normal; color: var(--rule); }
+.night-stars i.on { color: light-dark(#d99a00, #ffd84a); }
+.night { height: 100%; display: grid; gap: 0 16px; padding-bottom: 12px; grid-template-columns: minmax(0, 7fr) minmax(360px, 6fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: 'top top' 'left code'; }
+.night .ws-top h2 span { font-family: var(--sans); }
+.night-sound { margin-left: auto; }
+.night-left { grid-area: left; display: flex; flex-direction: column; min-height: 0; background: var(--sheet); border: 2px solid var(--ink); border-radius: var(--r); box-shadow: var(--hard); overflow: hidden; }
+.night-screen { flex: 0 0 48%; position: relative; display: flex; flex-direction: column; background: #0d0e1c; color: #e9ebe1; }
+.night-canvas { flex: 1; min-height: 0; width: 100%; display: block; }
+.night-tabs { display: flex; gap: 6px; padding: 8px 10px 0; }
+.night-tabs button { min-height: 32px; padding: 2px 12px; border: 2px solid #4a4d78; border-radius: 3px; background: none; font-weight: 700; font-size: 14px; }
+.night-tabs button[aria-pressed='true'] { background: #ffd84a; border-color: #ffd84a; color: #23243a; }
+.night-hud { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 6px 12px; min-height: 36px; align-items: center; font: 700 15px var(--sans); }
+.night-hud .var { background: #ffd84a; color: #23243a; border-radius: 3px; padding: 1px 8px; }
+.night-play { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 2px solid var(--ink); background: var(--paper); }
+.night-play input { flex: 1; min-width: 50px; accent-color: var(--co2); }
+.night-play select { min-height: 36px; padding: 2px 6px; font-size: 14px; }
+.night-line { flex: none; min-height: 38px; padding: 7px 16px; border-bottom: 2px solid var(--rule); font-size: 15px; background: color-mix(in srgb, var(--marker) 16%, var(--sheet)); }
+.night-line p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.night-line .yes { color: var(--ok); }
+.night-line .no { color: var(--bad); }
+.night-talk { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 18px; }
+.night-talk > div > .exp { margin: 0 0 12px; padding: 10px 14px; }
+.night-talk .exp p { margin: 4px 0; }
+.night-talk .help { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; }
+.night-won .actions { margin-top: 10px; }
+.night-code { grid-area: code; }
+.night-words { flex: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0 2px; }
+.night-words button { min-height: 34px; padding: 3px 10px; border: 2px solid var(--rule); border-radius: 3px; background: var(--sheet); font: 14px var(--mono); }
+.night-words button:hover { border-color: var(--ink); }
+.night-words button.new { border-color: var(--ink); background: var(--marker); color: var(--marker-ink); }
+@media (max-width: 899px) {
+  .night { display: block; height: 100%; overflow-y: auto; }
+  .night .ws-top h2 { flex: 1; order: 0; font-size: 19px; }
+  .night-left { box-shadow: none; }
+  .night-screen { flex: none; height: 230px; }
+  .night-talk { overflow: visible; }
+  .night-code { margin-top: 12px; }
+  .night-code .editor { flex: none; height: 270px; }
+  .night-code .ws-run { position: sticky; bottom: 0; background: var(--paper); }
+  .night-words button { min-height: 40px; }
+}
