@@ -5,7 +5,7 @@ export const MAX_TICKS = 400;
 export const SILK_JAVA = J`
 class SilkStop extends Error { SilkStop() { super("the night is over"); } }
 class Silk {
-  static char[][] lab$map; static int lab$x, lab$y, lab$dir, lab$tick, lab$bugs; static boolean lab$over;
+  static char[][] lab$map; static int lab$x, lab$y, lab$dir, lab$tick, lab$bugs; static boolean lab$over; static java.util.List<String> lab$route;
   static final int[] lab$dx = { 0, 1, 0, -1 }, lab$dy = { -1, 0, 1, 0 };
 
   static void lab$load(String[] rows) {
@@ -54,18 +54,21 @@ class Silk {
     lab$after("open");
   }
   static boolean wallAhead() { char c = lab$ahead(); return c == '#' || c == 'L'; }
+  static boolean doorAhead() { return lab$ahead() == 'L'; }
+  static java.util.List<String> route() { return lab$route; }
   static boolean onBug() { return lab$map[lab$y][lab$x] == 'o'; }
   static boolean atExit() { return lab$map[lab$y][lab$x] == 'E'; }
   static boolean laserAhead() { return lab$lit(lab$ahead(), lab$tick + 1); }
 }`;
 
 /** One program for every night of a level. It stops at the first night that goes wrong. */
-export const nightMain = (call, nights) => `class LabMain {
+export const nightMain = (call, nights, routes = []) => `class LabMain {
   static final String[][] NIGHTS = { ${nights.map((rows) => `{ ${rows.map((r) => JSON.stringify(r)).join(', ')} }`).join(', ')} };
+  static final String[][] ROUTES = { ${nights.map((_, i) => `{ ${(routes[i] || []).map((w) => JSON.stringify(w)).join(', ')} }`).join(', ')} };
   public static void main(String[] a) {
     for (int n = 0; n < NIGHTS.length; n++) {
       Lab.out("NIGHT", "" + n);
-      Silk.lab$load(NIGHTS[n]); Step.left = 1500; Step.depth = 0;
+      Silk.lab$load(NIGHTS[n]); Silk.lab$route = java.util.List.of(ROUTES[n]); Step.left = 1500; Step.depth = 0;
       try { Main app = new Main(); ${call} Silk.lab$end(); if (!Silk.atExit()) return; }
       catch (SilkStop e) { return; }
       catch (Throwable e) {

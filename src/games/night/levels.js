@@ -1,6 +1,6 @@
 // The levels of "Silk's Night Shift".
 // Map: # wall, . floor, o bug, E door, L locked door, a b c lasers, and ^ > v < is Silk with the way she looks.
-// All nights of a level are played by the same program. par is the size of a short solution (see sizeOf in play.js).
+// routes: for each night, what route() gives. All nights of a level are played by the same program. par is the size of a short solution (see sizeOf in play.js).
 const J = String.raw;
 
 export const COMMANDS = {
@@ -14,6 +14,8 @@ export const COMMANDS = {
   'onBug()': 'True when a bug sits on this tile.',
   'atExit()': 'True when Silk stands in the door.',
   'laserAhead()': 'True when the next tile would burn you now.',
+  'route()': 'The way for tonight: a List<String> with the words "left" and "right".',
+  'doorAhead()': 'True when the locked door is right in front.',
 };
 
 export const LEVELS = [
@@ -244,7 +246,170 @@ void fetch() {
 }`,
     hints: ['Before every step, turn right. That is the hand on the wall.', 'If there is a wall now, turn left, and look again: `while (wallAhead()) { turnLeft(); }`', 'After `move()`, the two lines from "No false alarms" catch the bugs on the way.'],
   },
+  {
+    id: 'night-9', title: 'The snail', idea: 'a parameter', learn: 'parameter', par: 12,
+    brief: 'Five corridors, and only the length is different. Give your method a hole to fill: `go(2)`, `go(4)`, `go(6)`. One method, every corridor.',
+    adds: [],
+    nights: [['#########', '#o.....o#', '#.#####.#', '#.#>.o#.#', '#.###.#.#', '#o...o#.#', '#######.#', '#######E#']],
+    starter: J`void main() {
+    go(2);
+    go(2);
+}
+
+// Walk some steps, catch the bug in the corner,
+// and turn right for the next corridor.
+void go(int steps) {
+    move();
+    move();
+    grab();
+    turnRight();
+}`,
+    solution: J`void main() {
+    go(2);
+    go(2);
+    go(4);
+    go(4);
+    go(6);
+    while (!atExit()) {
+        move();
+    }
+}
+
+void go(int steps) {
+    for (int i = 0; i < steps; i++) {
+        move();
+    }
+    grab();
+    turnRight();
+}`,
+    hints: ['`go` always takes two steps, whatever you put in. Use `steps` in a loop: `for (int i = 0; i < steps; i++)`.', 'Now count the tiles from corner to corner: 2, 2, 4, 4, 6. After the last corner, walk until `atExit()`.'],
+  },
+  {
+    id: 'night-10', title: 'Report back', idea: 'return', learn: 'return', par: 13,
+    brief: 'Two corridors, then a locked door. The code is the number of **all** bugs. Let `sweep()` clean one corridor and **give back** how many it caught. Then add the two numbers.',
+    adds: [],
+    nights: [
+      ['########', '#>o.oo.#', '######o#', '######.#', '######o#', '######L#'],
+      ['########', '####>.o#', '######.#', '######.#', '######o#', '######L#'],
+      ['########', '##>ooo.#', '######.#', '######o#', '######o#', '######L#'],
+    ],
+    starter: J`void main() {
+    int first = sweep();
+    turnRight();
+    open(first);
+    move();
+}
+
+// Clean one corridor, and give back the number of bugs.
+int sweep() {
+    int bugs = 0;
+    while (!wallAhead()) {
+        move();
+        if (onBug()) {
+            grab();
+            bugs++;
+        }
+    }
+    return 0;
+}`,
+    solution: J`void main() {
+    int first = sweep();
+    turnRight();
+    int second = sweep();
+    open(first + second);
+    move();
+}
+
+int sweep() {
+    int bugs = 0;
+    while (!wallAhead()) {
+        move();
+        if (onBug()) {
+            grab();
+            bugs++;
+        }
+    }
+    return bugs;
+}`,
+    hints: ['Look at the last line of `sweep()`. It counts well, and then it always says 0.', 'After the turn, sweep the second corridor too: `int second = sweep();`. The code is `first + second`.'],
+  },
+  {
+    id: 'night-11', title: 'The note', idea: 'a list and for-each', learn: 'for-each', par: 10,
+    brief: 'A friend left a note with the way for tonight: `route()` is a **list** of words, "left" or "right". One word for each crossing. Take the words one by one.',
+    adds: ['route()'],
+    routes: [['left', 'right', 'right'], ['right', 'left'], ['left', 'right', 'right']],
+    nights: [
+      ['##########', '#........#', '####.###.#', '####.###o#', '#>...###.#', '####.###.#', '####.###o#', '####.###.#', '########E#'],
+      ['##########', '####.#####', '####.#####', '####.#####', '#>...#####', '####.#####', '####.#####', '#.....oo.E', '##########'],
+      ['#E########', '#o########', '#.###.####', '#.###.####', '#o###...<#', '#.###.####', '#.###.####', '#.......##', '##########'],
+    ],
+    starter: J`void main() {
+    for (String turn : route()) {
+        while (!wallAhead()) {
+            move();
+        }
+        turnLeft();
+    }
+}`,
+    solution: J`void main() {
+    for (String turn : route()) {
+        while (!wallAhead()) {
+            move();
+        }
+        if (turn.equals("left")) {
+            turnLeft();
+        } else {
+            turnRight();
+        }
+    }
+    while (!atExit()) {
+        move();
+        if (onBug()) {
+            grab();
+        }
+    }
+}`,
+    hints: ['The loop always turns left. Ask the word first: `if (turn.equals("left"))`. Text needs `equals`, not `==`.', 'When the list is over, one corridor is left, with bugs in it. You know that loop from "No false alarms".'],
+  },
+  {
+    id: 'night-12', title: 'The longest night', idea: 'everything together', learn: 'total', par: 11,
+    brief: 'Three mazes, and each one ends at a locked door. Keep your hand on the wall, count every bug, and open the door with that number. You have written all of these parts before.',
+    adds: ['doorAhead()'],
+    nights: [
+      ['###########', '#>..#.....L', '###.#.#.#.#', '#o#.#.#.#.#', '#.#.###.#.#', '#..o....#o#', '###########'],
+      ['###########', '#v#...#...#', '#.#.#.###.#', '#...#.#...L', '#####.#.#.#', '#o......#o#', '###########'],
+      ['###########', '#>.o..#...#', '#####.###.#', '#...#.#...L', '#.#.#.#.#.#', '#o#..o..#o#', '###########'],
+    ],
+    starter: J`void main() {
+    int count = 0;
+    while (!atExit()) {
+        turnRight();
+        while (wallAhead()) {
+            turnLeft();
+        }
+        move();
+    }
+}`,
+    solution: J`void main() {
+    int count = 0;
+    while (!atExit()) {
+        turnRight();
+        while (wallAhead()) {
+            if (doorAhead()) {
+                open(count);
+            } else {
+                turnLeft();
+            }
+        }
+        move();
+        if (onBug()) {
+            grab();
+            count++;
+        }
+    }
+}`,
+    hints: ['First the bugs: after `move()`, look, grab and count. You did that in "The vault".', 'For Silk, a locked door is a wall, so she turns away from it. Inside `while (wallAhead())`, ask `if (doorAhead())` and open it, `else` turn left.'],
+  },
 ];
 
-export const GAME = { id: 'night', name: "Silk's Night Shift", icon: '🕷️', href: '#/night' };
-export const starsOf = (p, id) => (p.labs?.[id] ? p.stats?.[id]?.stars || 1 : 0);
+export const GAME = { id: 'night', name: "Silk's Night Shift", icon: '🕷️', href: '#/night', say: 'Java. You write the commands, the spider walks.' };

@@ -78,7 +78,7 @@ export async function play(level, code) {
   if (!/\bmain\s*\(/.test(codeOnly(code))) return { error: 'error: no main method found in Main.java', line: null };
   const w = wrap(code);
   const file = w.file.replace(/\bclass\s+Main\b/, (m) => `${m} extends Silk`);
-  const go = (main) => runJava([['Step.java', STEP_JAVA], ['Lab.java', LAB_JAVA], ['IO.java', IO_JAVA], ['Silk.java', SILK_JAVA], ['Main.java', main], ['LabMain.java', nightMain(w.call, level.nights)]], 'LabMain', '', 10000);
+  const go = (main) => runJava([['Step.java', STEP_JAVA], ['Lab.java', LAB_JAVA], ['IO.java', IO_JAVA], ['Silk.java', SILK_JAVA], ['Main.java', main], ['LabMain.java', nightMain(w.call, level.nights, level.routes)]], 'LabMain', '', 10000);
   // First with reports for every line. Whatever that version cannot do, the plain program can.
   let shown = null;
   try { shown = instrument(file); } catch { /* the compiler explains it better */ }

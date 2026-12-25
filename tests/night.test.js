@@ -16,6 +16,7 @@ describe("Silk's Night Shift", () => {
       expect(edge).toMatch(/^[#EL]+$/);
       expect(startOf(rows).dir).toBeTypeOf('number');
     }
+    if (l.routes) { expect(l.routes).toHaveLength(l.nights.length); expect(l.routes.flat().every((w) => ['left', 'right'].includes(w))).toBe(true); }
   });
   it('the solution earns the star for short code, and every link and command exists', () => {
     const lessons = trackById('code').chapters.flatMap((c) => c.missions.map((m) => m.id));

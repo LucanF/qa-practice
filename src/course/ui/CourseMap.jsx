@@ -1,3 +1,4 @@
+import { GAMES } from '../../games/index.js';
 import { useProgress } from '../../lib/progress.js';
 import { SKILLS, TRACKS, doneIn, missionsOf, nextOnRoute, skillMissions, trackById } from '../tracks.js';
 
@@ -36,6 +37,7 @@ export default function CourseMap() {
       </div>
       <h3>Also in the app</h3>
       <ul className="also">
+        {GAMES.map((g) => <li key={g.id}><a href={g.href}>{g.name}</a>: {g.say}</li>)}
         <li><a href="#/exam">Exam</a> and <a href="#/study">Study</a>: questions in ISTQB style</li>
         <li><a href="#/interview">Interview questions</a>: say the answer out loud</li>
         <li><a href="#/api-lab">API Lab</a>: a real REST API with 54 checks</li>

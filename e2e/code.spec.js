@@ -23,6 +23,16 @@ for (let i = 1; i <= 8; i++) {
   });
 }
 
+// Every picture of the Play step says what real Java says.
+for (let i = 1; i <= 8; i++) {
+  test(`self-test: Play screens, module ${i}`, async ({ page }) => {
+    test.setTimeout(420_000);
+    await page.goto('/#/verify');
+    await page.getByRole('button', { name: `Test play ${i}` }).click();
+    await expect(page.getByTestId('verify')).toHaveText(/checked, 0 problems/, { timeout: 400_000 });
+  });
+}
+
 test('a whole mission: guess, see, change, write, keep', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Write your first program' }).click();

@@ -106,5 +106,18 @@ A mission may start with `play`: up to six screens with something to touch, befo
 
 - Order of the screens: a picture or an everyday object first, then the rule, then one screen that prepares the usual mistake, and at the end `recap`, with the picture next to the code.
 - One idea per screen, at most 35 words. Every wrong answer gets its own short reason. Nobody loses points.
-- Kinds: `order` (put lines in order), `knobs` (switch parts of a program), `boxes` (be the computer), `sort`, `fold` (tap the next operation), `share` (division and remainder), `pipe` (build a belt of machines), `spot` (tap the right place), `recap`. The rules are in `kinds.js`, the pictures in `Views.jsx`.
-- `/#/verify` runs every `knobs` setting and the programs behind the other screens with the real compiler. `sort` and `pipe` machines are checked by people.
+- Kinds for ideas: `order` (put lines in order), `knobs` (switch parts of a program), `boxes` (be the computer), `sort`, `fold` (tap the next operation), `share` (division and remainder), `pipe` (build a belt of machines), `spot` (tap the right place), `line` (which numbers are true), `recap`.
+- Kinds for what is inside: `memory` (names, arrows, objects and running methods, step by step), `bits`, `halve` (binary search), `bubble` (sorting), `stream`.
+- Kinds for SQL, in `src/course/sql/play.js`: `rows` (tap the rows a query returns), `query` (switch parts of a query), `match` (do a join by hand).
+- The rules are in `kinds.js`, with a comment for each kind that explains its fields. The pictures are in `Views.jsx` and `Pictures.jsx`.
+- `/#/verify` ("Test play 1" to "8") runs the programs behind the screens with the real compiler, and `npm test` runs the SQL ones with real SQLite. `sort` and `pipe` are checked by people.
+- Try each screen at 375 pixels: the important thing should be visible without scrolling.
+
+## Games
+
+A game is a folder in `src/games/` and one line in `src/games/index.js`. Its levels are data, and stars, level map, hints and drafts come from `kit.jsx`.
+
+- **Silk's Night Shift:** maps are text. A level needs a program that survives all its nights, and `par` is the size of a short one.
+- **The Lineup:** the clues must lead to exactly one person in both cities, and to a different one in each. `tests/lineup.test.js` checks that, and that no clue is there for nothing.
+- **Bug Defense:** `sut` is the program, `Lab.bug` switches the planted bugs. `par` is the number of test runs that is enough.
+- Level ids are saved with the learner's stars, so never change or reuse one. `e2e/games.spec.js` and `e2e/night.spec.js` play every level with the real engines.

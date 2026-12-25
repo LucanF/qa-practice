@@ -99,7 +99,13 @@ export default function Editor({ lang, value, version, onChange, onRun, error, l
     const v = view.current;
     if (!v) return;
     const line = mark?.line && mark.line <= v.state.doc.lines ? v.state.doc.line(mark.line) : null;
-    v.dispatch({ effects: [setMark.of(line ? { from: line.from, bad: mark.bad } : null), ...(line ? [EditorView.scrollIntoView(line.from, { y: 'nearest', yMargin: 30 })] : [])] });
+    v.dispatch({ effects: setMark.of(line ? { from: line.from, bad: mark.bad } : null) });
+    if (!line) return;
+    // Scrolls only the editor. CodeMirror's own scrollIntoView also moves the page, and on a phone that pushes the picture away.
+    const { top, bottom } = v.lineBlockAt(line.from);
+    const box = v.scrollDOM;
+    if (top < box.scrollTop + 30) box.scrollTop = top - 30;
+    else if (bottom + 50 > box.scrollTop + box.clientHeight) box.scrollTop = bottom + 50 - box.clientHeight;
   }, [mark, version]);
   return <div className="editor" ref={host} />;
 }

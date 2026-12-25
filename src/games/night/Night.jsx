@@ -3,7 +3,8 @@ import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { progress, useProgress } from '../../lib/progress.js';
 import Md from '../../course/ui/Md.jsx';
 import { explainError } from '../../course/ui/explain.js';
-import { COMMANDS, GAME, LEVELS, starsOf } from './levels.js';
+import { GameMap, Help, Stars, readDraft, saveDraft, starsOf } from '../kit.jsx';
+import { COMMANDS, GAME, LEVELS } from './levels.js';
 import { bugsIn, play, sizeOf, startOf } from './play.js';
 import { setSound, sound, soundOn } from './sound.js';
 import Stage from './Stage.jsx';
@@ -13,31 +14,8 @@ const DIRS = ['up', 'right', 'down', 'left'];
 const SPEEDS = [['Slow', 1.8], ['Normal', 1], ['Fast', 0.35]];
 const LASTS = { ask: 170, say: 900, start: 250, home: 700 };
 const lasts = (f, speed) => (LASTS[f.kind] || 330) * speed;
-const draftKey = (id) => `qa-practice-draft:${id}`;
-const readDraft = (id) => { try { return localStorage.getItem(draftKey(id)); } catch { return null; } };
-const saveDraft = (id, code) => { try { localStorage.setItem(draftKey(id), code); } catch { /* storage full */ } };
 
-const Stars = ({ n }) => <span className="night-stars" role="img" aria-label={`${n} of 3 stars`}>{[1, 2, 3].map((i) => <i key={i} className={i <= n ? 'on' : undefined} aria-hidden="true">★</i>)}</span>;
-
-export function NightMap() {
-  const p = useProgress();
-  const next = LEVELS.find((l) => !p.labs?.[l.id]) || LEVELS[0];
-  return (
-    <>
-      <h2>{GAME.icon} {GAME.name}</h2>
-      <p className="night-intro">Bugs come out at night, and Silk the spider hunts them. She has no buttons: <b>you write Java, she does what it says.</b></p>
-      <p><a className="btn big-btn" href={`${GAME.href}/${next.id}`}>{p.labs?.[LEVELS[0].id] ? `Play: ${next.title}` : 'Play'}</a></p>
-      <ol className="night-map">
-        {LEVELS.map((l, i) => (
-          <li key={l.id}><a href={`${GAME.href}/${l.id}`} className={l === next ? 'next' : undefined}>
-            <b aria-hidden="true">{i + 1}</b><span><strong>{l.title}</strong><small>{l.idea}</small></span><Stars n={starsOf(p, l.id)} />
-          </a></li>
-        ))}
-      </ol>
-      <p className="note">Every level is open. Stars: get out, catch every bug, keep the program short.</p>
-    </>
-  );
-}
+export const NightMap = () => <GameMap game={GAME} levels={LEVELS} note="get out, catch every bug, keep the program short.">Bugs come out at night, and Silk the spider hunts them. She has no buttons: <b>you write Java, she does what it says.</b></GameMap>;
 
 export default function Night({ level }) {
   const p = useProgress();
@@ -54,9 +32,7 @@ export default function Night({ level }) {
   const [told, setTold] = useState(false); // the film has reached its end once
   const [speed, setSpeed] = useState(1);
   const [loud, setLoud] = useState(soundOn);
-  const [hints, setHints] = useState(0);
   const [fails, setFails] = useState(0);
-  const [solution, setSolution] = useState(false);
   const before = useRef(0); // the stars of this level when Run was pressed
   const screen = useRef(null);
   const alive = useRef(true);
@@ -154,7 +130,7 @@ export default function Night({ level }) {
             </div>
           )}
           <Stage rows={rows} frames={frames} ms={lasts(frame, speed)} label={`Silk is in row ${frame.y + 1}, column ${frame.x + 1}, and looks ${DIRS[frame.dir]}. ${bugs - caught} of ${bugs} bugs are left.`} />
-          <div className="night-hud"><span>Bugs {caught}/{bugs}</span>{frame.vars.map((v) => <span key={v.name} className="var"><code>{v.name} = {v.value}</code></span>)}</div>
+          <div className="night-hud"><span>Bugs {caught}/{bugs}</span>{level.routes && <span>Note: {level.routes[at.night].join(', ')}</span>}{frame.vars.map((v) => <span key={v.name} className="var"><code>{v.name} = {v.value}</code></span>)}</div>
         </div>
         <div className="night-play">
           <button className="btn small" onClick={replay} disabled={!film}>{playing ? 'Pause' : 'Play'}</button>
@@ -179,15 +155,7 @@ export default function Night({ level }) {
             {result?.error && <div className="exp is-bad"><strong>{result.line ? `Look at line ${result.line}.` : 'The program did not start.'}</strong><Md text={explainError(result.error) || result.error} /></div>}
           </div>
           {!won && <Md text={level.brief} />}
-          {hints > 0 && !won && <ol className="hints">{level.hints.slice(0, hints).map((h) => <li key={h}><Md text={h} /></li>)}</ol>}
-          {solution && !won && <pre className="snippet"><code>{level.solution}</code></pre>}
-          {!won && (
-            <div className="help">
-              {hints < level.hints.length && <button className="btn ghost small" onClick={() => { setHints(hints + 1); progress.count(level.id, 'hints'); }}>{hints ? 'Another hint' : 'Give me a hint'}</button>}
-              {hints >= level.hints.length && fails > 1 && <button className="btn ghost small" aria-expanded={solution} onClick={() => { if (!solution) progress.count(level.id, 'solutions'); setSolution(!solution); }}>{solution ? 'Hide the solution' : 'Show a solution'}</button>}
-              {fails > 1 && <a href={`#/code/code-${level.learn}`}>Learn “{level.idea}” in 5 minutes</a>}
-            </div>
-          )}
+          {!won && <Help level={level} fails={fails} learn={`#/code/code-${level.learn}`} />}
         </div>
       </section>
 
@@ -198,7 +166,7 @@ export default function Night({ level }) {
             onChange={(v) => { code.current = v; setSize(sizeOf(v)); saveDraft(level.id, v); }} />
         </Suspense>
         <div className="night-words" role="group" aria-label="What Silk understands. Tap to put it in your code.">
-          {seen.map((c) => <button key={c} className={level.adds.includes(c) ? 'new' : undefined} title={COMMANDS[c]} aria-label={`${c}: ${COMMANDS[c]}`} onClick={() => typing.current?.insert(/^(wall|on|at|laser)/.test(c) ? c : `${c};`)}>{c}</button>)}
+          {seen.map((c) => <button key={c} className={level.adds.includes(c) ? 'new' : undefined} title={COMMANDS[c]} aria-label={`${c}: ${COMMANDS[c]}`} onClick={() => typing.current?.insert(/^(wall|on|at|laser|route|door)/.test(c) ? c : `${c};`)}>{c}</button>)}
         </div>
         <div className="ws-run">
           <button id="night-run" className="btn go" onClick={run} disabled={busy}>▶ {busy ? 'Compiling…' : 'Run'}</button>

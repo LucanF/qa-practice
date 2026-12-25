@@ -151,7 +151,7 @@ async function run(mission, code) {
     const caught = healthy && Boolean(by || (crash && lastBug === i + 1));
     return { name, caught, by: by?.name };
   });
-  return { pass: healthy && bugs.every((b) => b.caught), healthy, console: '', checks, bugs };
+  return { pass: healthy && bugs.every((b) => b.caught), healthy, console: '', checks, bugs, runs: rows };
 }
 
 /** Style rules are checked last, so the learner first sees what the code really does. */
@@ -159,7 +159,7 @@ export function broken(rules, src) {
   return [...(rules.must || []).filter((r) => !r.re.test(src)), ...(rules.mustNot || []).filter((r) => r.re.test(src))][0];
 }
 
-/** Result: { pass, console, error?, line?, checks: [{ name, ok, msg }], bugs? } */
+/** Result: { pass, console, error?, line?, checks: [{ name, ok, msg }], bugs?, runs? }. runs: every test on every version, { bug, name, ok, msg }. */
 export async function judge(mission, code) {
   const result = await run(mission, code);
   const rule = result.pass && broken(mission, codeOnly(code));

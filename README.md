@@ -36,9 +36,17 @@ All companies, people and data in the exercises are invented.
 - **“At university this is called…”:** the academic term in English and Romanian, after you have used the idea.
 - **AI tutor:** optional, for signed-in learners. Hints only, never the solution.
 
-### Silk's Night Shift
+- **Play first:** 48 Java and 13 SQL lessons start with a few small things to touch: arrows in the memory, a number line, a sorting belt, a join done by hand. Every claim in them is checked against real Java and real SQLite.
 
-A game at `#/night`: you write real Java, and the spider walks through a server room and catches bugs. Eight levels, from single commands to a maze. The same program has to survive several nights, the line that runs lights up, and the slider rewinds to the moment it went wrong. Levels are data in `src/games/night/levels.js`; the rules are in `silk.js`.
+### Games
+
+Three games teach the same skills. Levels are data (`levels.js`), every level is open, and there are three stars to win.
+
+| Game | Levels | What you do |
+| --- | --- | --- |
+| 🕷️ **Silk's Night Shift** (`#/night`) | 12 | You write real Java, and the spider walks through a server room and catches bugs: from single commands to methods, lists and a maze. The same program has to survive several nights, the line that runs lights up, and the slider rewinds to the moment it went wrong. |
+| 🕵️ **The Lineup** (`#/lineup`) | 9 | Twelve suspects and a few clues. You write one SQL query, and whoever does not fit leaves the light. The query must find the thief in a second city too, so typing a name does not help. |
+| 🚧 **Bug Defense** (`#/defense`) | 8 | Releases walk to your customers, and some are broken. Every JUnit test you write is a gate. Stop the bugs, and let the good release through. |
 
 ## What else is inside
 
@@ -101,6 +109,7 @@ content/interview/*.json   interview questions with key points
 content/api-lab/suite.json API Lab test cases (happy path and negative)
 src/course/                the course: one folder per track, ui/ has the players
 src/course/code/           Programming from zero: m1.js to m8.js, its workspace in ui/
+src/games/                 the games: night/, lineup/, defense/, and what they share in kit.jsx
 src/course/healer/         ideas, quick questions, and the rules that find and repair gaps
 public/nibbl/              the practice app (add ?bug=name for a planted bug)
 java-lab/, playwright-lab/ the same skills with the real tools

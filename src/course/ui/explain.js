@@ -33,6 +33,14 @@ const RULES = [
   [/StackOverflow/, 'The method calls itself and never stops. Which case should end it?'],
   [/UnsupportedOperationException/, 'This list cannot change. Copy it first: `new ArrayList<>(...)`.'],
   [/ConcurrentModification/, 'The list changed while you were walking through it. Build a new list instead.'],
+  // SQL
+  [/no such column: (\S+)/, (m) => `There is no column \`${m[1]}\`. Check the spelling. Text needs **single** quotes: \`'${m[1]}'\`.`],
+  [/no such table: (\S+)/, (m) => `There is no table \`${m[1]}\`. Check the spelling.`],
+  [/ambiguous column name: (\S+)/, (m) => `Two tables have a column \`${m[1]}\`. Say which one you mean, for example \`s.${m[1]}\`.`],
+  [/near "(.+?)": syntax error/, (m) => `SQL stopped reading at \`${m[1]}\`. The mistake is there, or just before it. The order is: SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.`],
+  [/incomplete input/, 'The query stops too early. Is a word, a bracket or a value missing at the end?'],
+  [/misuse of aggregate/, '`COUNT` and `SUM` work on a whole pile, so they cannot stand in `WHERE`. Put them in `HAVING`, after `GROUP BY`.'],
+  [/unrecognized token/, 'There is a character that SQL does not know. Often a closing quote `\'` is missing.'],
   [/NullPointerException/, 'Something was `null`, and you called a method on it. The line number tells you where.'],
 ];
 export function explainError(text = '') {
