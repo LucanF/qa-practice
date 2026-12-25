@@ -1,8 +1,30 @@
 // The course tests itself: every sample solution must pass, and every starter must not.
 import { useRef, useState } from 'react';
-import { TRACKS, missionsOf } from '../tracks.js';
+import { missionsOf, trackById } from '../tracks.js';
+
+/** Programming from zero: every guess and quick question must show the real output, every solution passes, every start fails. */
+async function verifyCode(m) {
+  const { judge, run } = await import('../code/run.js');
+  const { CONCEPTS } = await import('../healer/concepts.js');
+  const tidy = (s) => s.split('\n').map((l) => l.trimEnd()).join('\n').trim();
+  const bad = [];
+  const looks = m.kind === 'guided' ? [m.look, ...CONCEPTS[m.concept].asks] : [];
+  for (const l of looks) {
+    const r = await run(l.code, { input: l.input || [] });
+    if (l.breaks ? r.line !== l.breaks : r.error || Boolean(r.crash) !== Boolean(l.crash) || tidy(r.out) !== tidy(l.options[l.a])) bad.push(`"${l.options[l.a]}" is not the output: ${r.error || r.crash || r.out}`);
+  }
+  let before = m.starter;
+  for (const t of m.steps || [m.change, m.write]) {
+    const good = await judge(t, t.solution);
+    if (!good.pass) bad.push(`a solution fails: ${good.error || good.crash || JSON.stringify(good.checks.filter((c) => !c.ok))}`);
+    if ((await judge(t, t.prepare || t.code || t.starter || before)).pass) bad.push('a start already passes');
+    before = t.solution;
+  }
+  return [{ pass: !bad.length, error: bad.join('; ') }, { pass: false }];
+}
 
 async function verify(track, m, frame) {
+  if (track.id === 'code') return verifyCode(m);
   if (track.id === 'java') { const { judge } = await import('../java/harness.js'); return [await judge(m, m.solution), await judge(m, m.starter)]; }
   if (track.id === 'playwright') { const { judgePlaywright } = await import('../pw/mini.js'); return [await judgePlaywright(m, m.solution, frame), await judgePlaywright(m, m.starter, frame)]; }
   if (track.id === 'sql') { const [{ judgeSql }, { DATA }] = await Promise.all([import('../sql/engine.js'), import('../sql/index.js')]); return [await judgeSql(m, m.solution, DATA), await judgeSql(m, m.starter, DATA)]; }
@@ -13,27 +35,27 @@ async function verify(track, m, frame) {
 export default function Verify() {
   const frame = useRef(null);
   const [state, setState] = useState({ run: 0, bad: [], now: '' });
-  const start = async (ids) => {
+  const start = async (track, missions) => {
     let run = 0;
     const bad = [];
-    for (const track of TRACKS.filter((t) => ids.includes(t.id))) {
-      for (const m of missionsOf(track)) {
-        setState({ run, bad: [...bad], now: m.id });
-        try {
-          const [good, starter] = await verify(track, m, frame.current);
-          if (!good.pass) bad.push(`${m.id}: the solution fails. ${good.error || JSON.stringify(good.checks?.filter((c) => !c.ok) || good.bugs)}`.slice(0, 600));
-          if (starter.pass) bad.push(`${m.id}: the starter code already passes.`);
-        } catch (e) { bad.push(`${m.id}: ${e.message}`); }
-        run++;
-      }
+    for (const m of missions) {
+      setState({ run, bad: [...bad], now: m.id });
+      try {
+        const [good, starter] = await verify(track, m, frame.current);
+        if (!good.pass) bad.push(`${m.id}: the solution fails. ${good.error || JSON.stringify(good.checks?.filter((c) => !c.ok) || good.bugs)}`.slice(0, 600));
+        if (starter.pass) bad.push(`${m.id}: the starter code already passes.`);
+      } catch (e) { bad.push(`${m.id}: ${e.message}`); }
+      run++;
     }
     setState({ run, bad, now: '', over: true });
   };
+  // "Programming from zero" goes module by module: it has the most to run.
+  const jobs = [...trackById('code').chapters.map((c, i) => [`code ${i + 1}`, trackById('code'), c.missions]), ...['java', 'playwright', 'sql', 'ctf'].map((id) => [id, trackById(id), missionsOf(trackById(id))])];
   return (
     <>
       <h2>Course self-test</h2>
       <p className="lead">For people who change the course. Every sample solution must pass, and every starter must fail.</p>
-      <div className="actions">{['java', 'playwright', 'sql', 'ctf'].map((id) => <button key={id} className="btn ghost" disabled={Boolean(state.now)} onClick={() => start([id])}>Test {id}</button>)}</div>
+      <div className="actions">{jobs.map(([name, track, list]) => <button key={name} className="btn ghost" disabled={Boolean(state.now)} onClick={() => start(track, list)}>Test {name}</button>)}</div>
       <p role="status" data-testid="verify">{state.now ? `Running ${state.now}… (${state.run})` : state.over ? `${state.run} checked, ${state.bad.length} problems` : 'Ready'}</p>
       <ul>{state.bad.map((b) => <li key={b}>{b}</li>)}</ul>
       <iframe ref={frame} title="Practice app" style={{ width: '100%', height: 420, border: '2px solid var(--rule)' }} />

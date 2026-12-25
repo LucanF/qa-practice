@@ -3,11 +3,13 @@ const BASE = `${import.meta.env.BASE_URL}engines/java/`;
 let worker = null;
 let ready = null;
 let queue = Promise.resolve();
+let giveUp = null;
 
 function ask(message, timeout) {
   return new Promise((resolve, reject) => {
     const w = worker;
     const timer = timeout && setTimeout(() => { kill(); reject(new Error('timeout')); }, timeout);
+    giveUp = () => { clearTimeout(timer); kill(); reject(new Error('stopped')); };
     w.onerror = (e) => { clearTimeout(timer); kill(); reject(new Error(e.message || 'The Java engine crashed.')); };
     w.onmessage = ({ data }) => {
       if (data.type === 'progress') return;
@@ -22,6 +24,9 @@ function kill() {
   worker = null;
   ready = null;
 }
+
+/** Ends a program that is running now. The engine starts again by itself. */
+export const stopJava = () => giveUp?.();
 
 /** Downloads (about 8 MB, cached by the browser) and starts the compiler. Safe to call many times. */
 export function warmUp() {
@@ -43,11 +48,11 @@ const TRAPS = [
 export const explainTrap = (text) => TRAPS.find(([re]) => re.test(text))?.[1];
 
 /** files: [[name, source], ...]. Resolves to { ok, stdout, stderr, compileError, crash }. Never rejects. */
-export function runJava(files, mainClass, input = '') {
+export function runJava(files, mainClass, input = '', limit = 20000) {
   const job = queue.then(async () => {
     try {
       await warmUp();
-      const r = await ask({ cmd: 'run', source: files, mainClass, input }, 20000);
+      const r = await ask({ cmd: 'run', source: files, mainClass, input }, limit);
       const compiled = r.generateMs !== undefined;
       return {
         ok: r.ok,
@@ -57,8 +62,10 @@ export function runJava(files, mainClass, input = '') {
         stderr: r.stderr || '',
       };
     } catch (e) {
+      if (e.message === 'stopped') { warmUp().catch(() => {}); return { ok: false, stdout: '', stderr: '', compileError: '', crash: 'Stopped.' }; }
       const slow = e.message === 'timeout';
-      return { ok: false, stdout: '', stderr: '', compileError: '', crash: slow ? 'Your program ran for too long. Look for a loop that never ends.' : `The Java engine could not start: ${e.message}` };
+      if (slow) warmUp().catch(() => {});
+      return { ok: false, slow, stdout: '', stderr: '', compileError: '', crash: slow ? 'Your program ran for too long. Look for a loop that never ends.' : `The Java engine could not start: ${e.message}` };
     }
   });
   queue = job;

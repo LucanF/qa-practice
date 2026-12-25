@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react';
 
 const KEY = 'qa-practice-progress-v1';
-const empty = () => ({ seen: {}, wrong: {}, cards: {}, predict: {}, labs: {}, days: {}, updatedAt: 0 });
+const empty = () => ({ seen: {}, wrong: {}, cards: {}, predict: {}, labs: {}, days: {}, skills: {}, stats: {}, updatedAt: 0 });
 
 function load() {
   try {
@@ -67,6 +67,23 @@ export const progress = {
     if (state.labs[id]) return;
     commit({ ...state, labs: { ...state.labs, [id]: 1 }, days: bump(state.days), updatedAt: Date.now() });
   },
+  /** Marks several missions as done at once: "I know this already". It counts as one win. */
+  completeLabs(ids) {
+    const open = ids.filter((id) => !state.labs[id]);
+    if (!open.length) return;
+    commit({ ...state, labs: { ...state.labs, ...Object.fromEntries(open.map((id) => [id, 1])) }, days: bump(state.days), updatedAt: Date.now() });
+  },
+  /** One entry of the learning healer. change: (old entry or undefined) => new entry. */
+  updateSkill(id, change) {
+    const next = change(state.skills?.[id]);
+    if (next === state.skills?.[id]) return;
+    commit({ ...state, skills: { ...state.skills, [id]: { ...next, at: Date.now() } }, updatedAt: Date.now() });
+  },
+  /** what: runs | hints | solutions */
+  count(id, what) {
+    const old = state.stats?.[id] || {};
+    commit({ ...state, stats: { ...state.stats, [id]: { ...old, [what]: (old[what] || 0) + 1 } }, updatedAt: Date.now() });
+  },
   replace(next) {
     commit({ ...empty(), ...next }, { silent: true });
   },
@@ -81,9 +98,16 @@ export function mergeProgress(a, b) {
   for (const [id, n] of Object.entries(newer.seen || {})) seen[id] = Math.max(seen[id] || 0, n);
   const days = { ...older.days };
   for (const [day, n] of Object.entries(newer.days || {})) days[day] = Math.max(days[day] || 0, n);
+  // The learning healer: for each idea the newer entry wins. Counters: the higher one.
+  const skills = { ...older.skills };
+  for (const [id, x] of Object.entries(newer.skills || {})) if (!skills[id] || (x.at || 0) >= (skills[id].at || 0)) skills[id] = x;
+  const stats = { ...older.stats };
+  for (const [id, x] of Object.entries(newer.stats || {})) stats[id] = Object.fromEntries([...new Set([...Object.keys(stats[id] || {}), ...Object.keys(x)])].map((k) => [k, Math.max(stats[id]?.[k] || 0, x[k] || 0)]));
   return {
     seen,
     days,
+    skills,
+    stats,
     wrong: { ...older.wrong, ...newer.wrong },
     cards: { ...older.cards, ...newer.cards },
     predict: { ...older.predict, ...newer.predict },

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { basicSetup } from 'codemirror';
-import { EditorView, keymap } from '@codemirror/view';
-import { Compartment, EditorState, Prec } from '@codemirror/state';
+import { Decoration, EditorView, hoverTooltip, keymap } from '@codemirror/view';
+import { Compartment, EditorState, Prec, StateEffect, StateField } from '@codemirror/state';
 import { HighlightStyle, indentUnit, syntaxHighlighting } from '@codemirror/language';
 import { indentWithTab } from '@codemirror/commands';
 import { setDiagnostics } from '@codemirror/lint';
@@ -9,6 +9,7 @@ import { tags as t } from '@lezer/highlight';
 import { java } from '@codemirror/lang-java';
 import { javascript } from '@codemirror/lang-javascript';
 import { sql } from '@codemirror/lang-sql';
+import { JAVA_WORDS } from '../code/words.js';
 
 const LANG = { java: () => java(), ts: () => javascript({ typescript: true }), sql: () => sql() };
 const theme = EditorView.theme({
@@ -27,12 +28,38 @@ const colors = HighlightStyle.define([
   { tag: t.comment, color: '#9a9ebb', fontStyle: 'italic' }, { tag: [t.typeName, t.className], color: '#7fd6e8' }, { tag: [t.function(t.variableName), t.function(t.propertyName)], color: '#ffd84a' }, { tag: [t.annotation, t.meta], color: '#ff9fb0' },
 ]);
 
+// The line that "Step by step" is looking at.
+const setMark = StateEffect.define();
+const marked = StateField.define({
+  create: () => Decoration.none,
+  update(deco, tr) {
+    for (const e of tr.effects) if (e.is(setMark)) return e.value ? Decoration.set([Decoration.line({ class: e.value.bad ? 'cm-now bad' : 'cm-now' }).range(e.value.from)]) : Decoration.none;
+    return tr.docChanged ? Decoration.none : deco;
+  },
+  provide: (f) => EditorView.decorations.from(f),
+});
+
+/** A short explanation when the pointer rests on a Java word. */
+const wordTips = hoverTooltip((view, pos) => {
+  const at = view.state.wordAt(pos);
+  const entry = at && Object.hasOwn(JAVA_WORDS, view.state.sliceDoc(at.from, at.to)) && JAVA_WORDS[view.state.sliceDoc(at.from, at.to)];
+  if (!entry) return null;
+  return { pos: at.from, end: at.to, above: true, create() {
+    const dom = document.createElement('div');
+    dom.className = 'word-tip in-editor';
+    const [name, say, code] = entry;
+    for (const [tag, text] of [['b', name], ['p', say.replaceAll('`', '')], ['pre', code]]) if (text) dom.appendChild(Object.assign(document.createElement(tag), { textContent: text }));
+    return { dom };
+  } };
+}, { hoverTime: 350 });
+
 /** value is only read when the editor starts or when `version` changes, so typing never fights React. */
-export default function Editor({ lang, value, version, onChange, onRun, error, label }) {
+export default function Editor({ lang, value, version, onChange, onRun, error, label, mark, readOnly = false, tips = false }) {
   const host = useRef(null);
   const view = useRef(null);
   const live = useRef({});
   live.current = { onChange, onRun };
+  const locked = useRef(new Compartment());
   useEffect(() => {
     const wrap = new Compartment();
     view.current = new EditorView({
@@ -42,6 +69,7 @@ export default function Editor({ lang, value, version, onChange, onRun, error, l
         extensions: [
           Prec.highest(keymap.of([{ key: 'Mod-Enter', run: () => { live.current.onRun?.(); return true; } }])),
           basicSetup, keymap.of([indentWithTab]), LANG[lang](), indentUnit.of(lang === 'java' ? '    ' : '  '), theme, syntaxHighlighting(colors),
+          marked, tips ? wordTips : [], locked.current.of(EditorState.readOnly.of(readOnly)),
           wrap.of(window.innerWidth < 700 ? EditorView.lineWrapping : []),
           EditorView.contentAttributes.of({ 'aria-label': label || 'Code editor', spellcheck: 'false' }),
           EditorView.updateListener.of((u) => { if (u.docChanged) live.current.onChange(u.state.doc.toString()); }),
@@ -58,5 +86,12 @@ export default function Editor({ lang, value, version, onChange, onRun, error, l
     v.dispatch(setDiagnostics(v.state, line ? [{ from: line.from, to: line.to, severity: 'error', message: error.text }] : []));
     if (line) v.dispatch({ effects: EditorView.scrollIntoView(line.from, { y: 'center' }) });
   }, [error]);
+  useEffect(() => { view.current?.dispatch({ effects: locked.current.reconfigure(EditorState.readOnly.of(readOnly)) }); }, [readOnly, version]);
+  useEffect(() => {
+    const v = view.current;
+    if (!v) return;
+    const line = mark?.line && mark.line <= v.state.doc.lines ? v.state.doc.line(mark.line) : null;
+    v.dispatch({ effects: [setMark.of(line ? { from: line.from, bad: mark.bad } : null), ...(line ? [EditorView.scrollIntoView(line.from, { y: 'nearest', yMargin: 30 })] : [])] });
+  }, [mark, version]);
   return <div className="editor" ref={host} />;
 }

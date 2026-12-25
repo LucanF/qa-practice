@@ -1,3 +1,4 @@
+import code from './code/index.js';
 import basics from './basics/index.js';
 import java from './java/index.js';
 import pw from './pw/index.js';
@@ -5,7 +6,7 @@ import sql from './sql/index.js';
 import ctf from './ctf/index.js';
 import work from './work/index.js';
 
-export const TRACKS = [basics, java, pw, sql, ctf, work];
+export const TRACKS = [code, basics, java, pw, sql, ctf, work];
 export const trackById = (id) => TRACKS.find((t) => t.id === id);
 export const missionsOf = (track) => track.chapters.flatMap((c) => c.missions);
 export const doneIn = (missions, p) => missions.filter((m) => p.labs?.[m.id]).length;
@@ -16,9 +17,11 @@ export const nextIn = (track, p, after) => {
 };
 
 // The suggested order: short theory first, then code, with a break of another kind in between.
-const ROUTE = [['basics', 0], ['java', 0], ['ctf', 0], ['basics', 1], ['java', 1], ['work', 0], ['java', 2], ['basics', 2], ['playwright', 0], ['java', 3], ['sql', 0], ['java', 4], ['basics', 3], ['work', 1], ['java', 5], ['ctf', 1], ['java', 6], ['basics', 4], ['java', 7], ['playwright', 1], ['java', 8], ['sql', 1], ['work', 2], ['ctf', 2], ['basics', 5], ['sql', 2], ['java', 9], ['sql', 3], ['playwright', 2], ['ctf', 3]];
+const ROUTE = [['basics', 0], ['code', 0], ['code', 1], ['code', 2], ['code', 3], ['code', 4], ['code', 5], ['java', 0], ['ctf', 0], ['basics', 1], ['java', 1], ['work', 0], ['java', 2], ['basics', 2], ['playwright', 0], ['java', 3], ['sql', 0], ['java', 4], ['basics', 3], ['work', 1], ['java', 5], ['code', 6], ['ctf', 1], ['java', 6], ['basics', 4], ['java', 7], ['playwright', 1], ['java', 8], ['sql', 1], ['work', 2], ['ctf', 2], ['basics', 5], ['sql', 2], ['java', 9], ['code', 7], ['sql', 3], ['playwright', 2], ['ctf', 3]];
+/** Whoever has started the Java track already knows how to program, so the first modules are not suggested to them. */
 export function nextOnRoute(p) {
-  const steps = ROUTE.map(([t, c]) => ({ track: trackById(t), chapter: trackById(t).chapters[c] })).filter((s) => s.chapter);
+  const codes = missionsOf(trackById('java')).some((m) => p.labs?.[m.id]);
+  const steps = ROUTE.filter(([t, c]) => !(codes && t === 'code' && c < 6)).map(([t, c]) => ({ track: trackById(t), chapter: trackById(t).chapters[c] })).filter((s) => s.chapter);
   for (const s of steps) {
     const mission = s.chapter.missions.find((m) => !p.labs?.[m.id]);
     if (mission) return { ...s, mission };
@@ -30,6 +33,9 @@ export const routeCoversEverything = () => TRACKS.every((t) => t.chapters.every(
 const ch = (track, ...idx) => ({ track, idx });
 /** What the course covers, in the words of a job ad. A skill counts when all its chapters are done. */
 export const SKILLS = [
+  { group: 'Programming from zero', items: [
+    ['Print, variables, types, input', ch('code', 0)], ['Decisions and conditions', ch('code', 1)], ['Loops and searching', ch('code', 2)], ['Methods and first tests', ch('code', 3)],
+    ['Lists, maps and records', ch('code', 4)], ['Classes, rules and interfaces', ch('code', 5)], ['Memory, recursion, bits and decimals', ch('code', 6)], ['Algorithms for interviews', ch('code', 7)]] },
   { group: 'Java', items: [
     ['Core Java: types, conditions, loops, methods', ch('java', 0)], ['Money and numbers without rounding bugs', ch('java', 1)], ['Collections: List, Map, Set', ch('java', 2)],
     ['Object-oriented Java: classes, interfaces, enums, records', ch('java', 3)], ['Exceptions and stack traces', ch('java', 4)], ['Lambdas, streams, Optional, dates', ch('java', 5)]] },

@@ -4,9 +4,11 @@ import { progress, useProgress } from '../lib/progress.js';
 import { syncAvailable } from '../lib/sync.js';
 import { ACTIVITIES } from '../lib/activities.js';
 import Stats from './Stats.jsx';
+import { Skills } from '../course/healer/Checkup.jsx';
+import { moduleSummary } from '../course/code/learn.js';
 
 const RANKS = ['Bug Spotter', 'Junior Tester', 'Tester', 'Senior Tester', 'Test Lead', 'QA Architect', 'Quality Legend'];
-const SYNC = { syncing: 'Syncing…', synced: 'Progress synced to your account', error: 'Sync failed, will retry on the next change' };
+const SYNC = { waiting: 'Not synced yet: please read the question about your data', syncing: 'Syncing…', synced: 'Progress synced to your account', error: 'Sync failed, will retry on the next change' };
 
 // XP is derived from saved progress, so it is never stored separately and can't drift.
 export function computeXp(p) {
@@ -48,8 +50,10 @@ function download(data) {
 
 export default function Profile({ account }) {
   const p = useProgress();
-  const { user, status, signIn, signOut } = account;
+  const { user, status, askSignIn, signOut, forget } = account;
   const [confirmReset, setConfirmReset] = useState(false);
+  const [confirmForget, setConfirmForget] = useState('');
+  const modules = moduleSummary(p).filter((m) => m.done || m.runs);
   const xp = computeXp(p);
   const lvl = levelFor(xp);
   const badges = milestones(p);
@@ -80,10 +84,21 @@ export default function Profile({ account }) {
           {syncAvailable && status !== 'loading' && (user ? (
             <button className="btn ghost small" onClick={signOut}>Sign out</button>
           ) : (
-            <button className="btn small" onClick={() => signIn().catch((e) => console.error(e))}>Sign in with Google to sync</button>
+            <button className="btn small" onClick={askSignIn}>Sign in with Google to sync</button>
           ))}
         </div>
       </div>
+
+      {modules.length > 0 && (
+        <>
+          <h3 style={{ margin: '22px 0 10px' }}>Programming from zero</h3>
+          <div className="table-wrap"><table className="modules">
+            <thead><tr><th>Module</th><th>Done</th><th>Runs</th><th>Hints</th><th>Solutions opened</th></tr></thead>
+            <tbody>{modules.map((m) => <tr key={m.module}><td>{m.module}. {m.name}</td><td>{m.done} of {m.of}</td><td>{m.runs}</td><td>{m.hints}</td><td>{m.solutions}</td></tr>)}</tbody>
+          </table></div>
+          <Skills />
+        </>
+      )}
 
       <h3 style={{ margin: '22px 0 10px' }}>Badges</h3>
       <div className="badges">
@@ -114,6 +129,19 @@ export default function Profile({ account }) {
           </>
         )}
       </div>
+      {user && (
+        <div className="meta">
+          {confirmForget ? (
+            <>
+              <span>This empties your record on the server and signs you out. The progress in this browser stays.</span>
+              <button className="btn small danger" disabled={confirmForget === 'busy'} onClick={async () => { setConfirmForget('busy'); try { await forget(); setConfirmForget(''); } catch (e) { console.error(e); setConfirmForget('failed'); } }}>Yes, delete my saved data</button>
+              <button className="btn ghost small" onClick={() => setConfirmForget('')}>Cancel</button>
+              {confirmForget === 'failed' && <span role="alert">That did not work. Check your connection and try again.</span>}
+            </>
+          ) : <button className="btn ghost small" onClick={() => setConfirmForget('ask')}>Delete my saved data and sign out…</button>}
+        </div>
+      )}
+      <p className="note"><a href="#/privacy">Privacy and cookies</a> · <a href="#/terms">Terms of use</a></p>
     </>
   );
 }

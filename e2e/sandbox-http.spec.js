@@ -13,7 +13,7 @@ test.describe('ShopLite sandbox over HTTP', () => {
   for (const c of suite.cases.filter((x) => !x.before)) {
     test(`[${c.type}] ${c.group}: ${c.title}`, async ({ request }) => {
       const req = buildRequest(c.request);
-      const res = await request.fetch(`/api/v1${req.path}`, { method: req.method, headers: req.headers, data: req.body, failOnStatusCode: false });
+      const res = await request.fetch(`/api/v1${req.path}`, { method: req.method, headers: req.headers, data: typeof req.body === 'string' ? Buffer.from(req.body) : req.body, failOnStatusCode: false });
       const text = await res.text();
       let body;
       try { body = text ? JSON.parse(text) : undefined; } catch { body = text; }

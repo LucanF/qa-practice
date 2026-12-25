@@ -22,6 +22,17 @@ const RULES = [
   [/has private access/, 'This field is private. Use a method of the class.'],
   [/illegal start of expression/, 'Java did not expect this here. Look for a missing brace or bracket just above.'],
   [/bad operand types/, 'These two types do not work with this operator.'],
+  [/ran for too long/, 'This program never ends. Which line in the loop should make the condition false one day? Open **Step by step** to watch it go round.'],
+  [/no main method/, 'Java starts at `void main()`, and it is not there. Put it back.'],
+  [/cannot be applied to given types/, 'The call and the method do not fit together. Compare the number of values, their order and their types.'],
+  [/unexpected return value/, 'This method is `void`, so it gives nothing back. Write the type of the result instead of `void`.'],
+  [/'void' type not allowed/, 'This method gives nothing back, so there is nothing to print or to store.'],
+  [/NumberFormatException/, '`parseInt` got something that is not a whole number.'],
+  [/ArithmeticException/, 'You divided by 0. Ask first if the number is 0.'],
+  [/IndexOutOfBounds/, 'You asked for a place that does not exist. With 3 items the places are 0, 1 and 2.'],
+  [/StackOverflow/, 'The method calls itself and never stops. Which case should end it?'],
+  [/UnsupportedOperationException/, 'This list cannot change. Copy it first: `new ArrayList<>(...)`.'],
+  [/ConcurrentModification/, 'The list changed while you were walking through it. Build a new list instead.'],
   [/NullPointerException/, 'Something was `null`, and you called a method on it. The line number tells you where.'],
 ];
 export function explainError(text = '') {

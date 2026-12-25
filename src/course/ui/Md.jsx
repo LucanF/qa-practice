@@ -1,9 +1,11 @@
-// A very small Markdown: **bold**, `code`, lists and code blocks. Builds React nodes, never raw HTML.
+// A very small Markdown: **bold**, `code`, [[word]] with a tooltip, lists and code blocks. Builds React nodes, never raw HTML.
 import { Fragment } from 'react';
+import Word from './Word.jsx';
 
-const inline = (text) => text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((s, i) => {
+const inline = (text) => text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[\[[^\]]+\]\])/g).map((s, i) => {
   if (/^`[^`]+`$/.test(s)) return <code key={i}>{s.slice(1, -1)}</code>;
-  if (/^\*\*[^*]+\*\*$/.test(s)) return <strong key={i}>{s.slice(2, -2)}</strong>;
+  if (/^\*\*[^*]+\*\*$/.test(s)) return <strong key={i}>{inline(s.slice(2, -2))}</strong>;
+  if (/^\[\[.+\]\]$/.test(s)) { const [text, key] = s.slice(2, -2).split('|'); return <Word key={i} name={key || text}>{text}</Word>; }
   return <Fragment key={i}>{s}</Fragment>;
 });
 

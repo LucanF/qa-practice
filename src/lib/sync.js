@@ -1,6 +1,8 @@
 // Optional Google sign-in + Firestore sync. Enabled only when VITE_FIREBASE_* variables are set.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { progress, mergeProgress } from './progress.js';
+import { consentGiven, dropConsent, giveConsent, readConsent } from './consent.js';
+import { moduleSummary } from '../course/code/learn.js';
 
 const config = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -27,13 +29,16 @@ async function getServices() {
   return services;
 }
 
+/** What is stored for one person: the progress, counts per module, and what they agreed to. Never code, never a name. */
+const record = (data) => ({ data: JSON.stringify({ ...data, modules: moduleSummary(data), consent: readConsent() }), updatedAt: data.updatedAt || Date.now() });
+
 let pushTimer = null;
 function schedulePush(uid) {
   progress.setChangeHandler((data) => {
     clearTimeout(pushTimer);
     pushTimer = setTimeout(async () => {
       const { store, db } = await getServices();
-      await store.setDoc(store.doc(db, 'progress', uid), { data: JSON.stringify(data), updatedAt: data.updatedAt });
+      await store.setDoc(store.doc(db, 'progress', uid), record(data));
     }, 1500);
   });
 }
@@ -45,12 +50,33 @@ async function pullAndMerge(uid) {
   const remote = snap.exists() ? JSON.parse(snap.data().data) : null;
   const merged = remote ? mergeProgress(progress.get(), remote) : progress.get();
   progress.replace(merged);
-  await store.setDoc(ref, { data: JSON.stringify(merged), updatedAt: merged.updatedAt || Date.now() });
+  await store.setDoc(ref, record(merged));
+}
+
+/** A fresh proof of who is signed in, for our own API. */
+export async function idToken() {
+  const { authInstance } = await getServices();
+  return authInstance.currentUser?.getIdToken();
 }
 
 export function useAccount() {
   const [user, setUser] = useState(null);
   const [status, setStatus] = useState(syncAvailable ? 'loading' : 'off');
+  // null | 'new' (wants to sign in) | 'returning' (is signed in, but has not seen this text yet)
+  const [asking, setAsking] = useState(null);
+  const user$ = useRef(null);
+
+  const sync = async (u) => {
+    setStatus('syncing');
+    try {
+      await pullAndMerge(u.uid);
+      schedulePush(u.uid);
+      setStatus('synced');
+    } catch (e) {
+      console.error(e);
+      setStatus('error');
+    }
+  };
 
   useEffect(() => {
     if (!syncAvailable) return undefined;
@@ -58,16 +84,11 @@ export function useAccount() {
     getServices().then(({ auth, authInstance }) => {
       unsubscribe = auth.onAuthStateChanged(authInstance, async (u) => {
         setUser(u);
+        user$.current = u;
         if (u) {
-          setStatus('syncing');
-          try {
-            await pullAndMerge(u.uid);
-            schedulePush(u.uid);
-            setStatus('synced');
-          } catch (e) {
-            console.error(e);
-            setStatus('error');
-          }
+          // Nothing leaves this browser before the person has agreed.
+          if (consentGiven()) await sync(u);
+          else { setStatus('waiting'); setAsking('returning'); }
         } else {
           progress.setChangeHandler(null);
           setStatus('signed-out');
@@ -77,13 +98,32 @@ export function useAccount() {
     return () => unsubscribe();
   }, []);
 
-  const signIn = async () => {
-    const { auth, authInstance } = await getServices();
-    await auth.signInWithPopup(authInstance, new auth.GoogleAuthProvider());
-  };
   const signOut = async () => {
     const { auth, authInstance } = await getServices();
+    clearTimeout(pushTimer);
+    progress.setChangeHandler(null);
     await auth.signOut(authInstance);
   };
-  return { user, status, signIn, signOut };
+  const askSignIn = () => setAsking('new');
+  const agree = async () => {
+    giveConsent();
+    setAsking(null);
+    if (user$.current) { await sync(user$.current); return; }
+    const { auth, authInstance } = await getServices();
+    try { await auth.signInWithPopup(authInstance, new auth.GoogleAuthProvider()); } catch (e) { dropConsent(); if (!/popup-closed|cancelled/.test(e.code || '')) console.error(e); }
+  };
+  const decline = async () => {
+    setAsking(null);
+    if (user$.current) await signOut();
+  };
+  /** Empties the record on the server and signs out. The progress in this browser stays. */
+  const forget = async () => {
+    const { store, db } = await getServices();
+    clearTimeout(pushTimer);
+    progress.setChangeHandler(null);
+    await store.setDoc(store.doc(db, 'progress', user$.current.uid), { data: '{}', updatedAt: Date.now() });
+    dropConsent();
+    await signOut();
+  };
+  return { user, status, asking, askSignIn, agree, decline, signOut, forget };
 }

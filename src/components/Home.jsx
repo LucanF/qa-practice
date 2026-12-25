@@ -2,9 +2,11 @@ import { useMemo, useState } from 'react';
 import { QUESTIONS, CARDS, CATEGORIES, API_CASES } from '../lib/content.js';
 import { lastDays, useProgress } from '../lib/progress.js';
 import { syncAvailable } from '../lib/sync.js';
-import { TRACKS, doneIn, missionsOf, nextOnRoute, trackById } from '../course/tracks.js';
+import { TRACKS, doneIn, missionsOf, nextIn, nextOnRoute, trackById } from '../course/tracks.js';
 import { Pick } from '../course/ui/CardsMission.jsx';
 import Md from '../course/ui/Md.jsx';
+import { dayNumber, dueToday } from '../course/healer/healer.js';
+import { moduleOf } from '../course/code/learn.js';
 
 /** One question from a lesson that is already done: remembering is what makes it stick. */
 function WarmUp({ p }) {
@@ -34,6 +36,9 @@ export default function Home() {
   const done = doneIn(all, p);
   const days = lastDays(p);
   const today = days.at(-1).n;
+  const due = dueToday(p.skills, dayNumber()).length;
+  const codeNext = nextIn(trackById('code'), p);
+  const codeDone = doneIn(missionsOf(trackById('code')), p);
 
   return (
     <>
@@ -54,6 +59,14 @@ export default function Home() {
           <a href="#/map">{done} of {all.length} missions: see the map</a>
         </div>
       </section>
+      {due > 0 && <p className="due"><span aria-hidden="true">🩹</span> Daily check: {due} short question{due > 1 ? 's' : ''}, about {due} minute{due > 1 ? 's' : ''}. <a href="#/code/checkup">Start</a></p>}
+      {codeNext && !(next && next.track.id === 'code') && (
+        <section className="zero" aria-label="Programming from zero">
+          <div><h3><span aria-hidden="true">🌱</span> {codeDone ? 'Programming from zero' : 'Never written code?'}</h3>
+            <p>{codeDone ? `Module ${moduleOf(codeNext.id) + 1}: ${codeNext.title}` : 'Learn to program from zero, in Java. Code on the right, one short step on the left, and a real terminal below.'}</p></div>
+          <a className="btn" href={`#/code/${codeNext.id}`}>{codeDone ? 'Continue' : 'Write your first program'}</a>
+        </section>
+      )}
       <WarmUp p={p} />
 
       <h3 className="section-title">Or choose your own way</h3>
