@@ -67,7 +67,7 @@ test('a whole mission: guess, see, change, write, keep', async ({ page }) => {
 test('everything fits on a laptop screen without scrolling the page', async ({ page }) => {
   for (const id of ['code-print', 'code-word-count', 'code-project-log']) {
     await page.goto(`/#/code/${id}`);
-    if (id === 'code-print') await step(page, 'Guess');
+    if (id !== 'code-project-log') await step(page, 'Guess');
     await expect(page.locator('.cm-content')).toBeVisible();
     expect(await page.evaluate(() => [document.documentElement.scrollHeight <= innerHeight, document.documentElement.scrollWidth <= innerWidth])).toEqual([true, true]);
     await expect(page.locator('#ws-run')).toBeInViewport({ ratio: 1 });

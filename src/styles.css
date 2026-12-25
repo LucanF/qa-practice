@@ -795,7 +795,7 @@ dialog.ws-words > div { padding: 0 20px 20px; }
   .night-screen { flex: none; height: 230px; }
   .night-talk { overflow: visible; }
   .night-play { flex-wrap: wrap; }
-  .night-play .btn { white-space: nowrap; }
+  .night-play .btn { white-space: nowrap; padding-inline: 9px; }
   .night-play input { order: 1; flex: 1 0 100%; height: 30px; }
   .night-code { margin-top: 12px; }
   .night-code .editor { flex: none; height: 270px; }
